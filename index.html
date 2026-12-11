@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" lang-mode="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Setup Desk — Lease &amp; deposit checks for foreigners in Korea</title>
+<meta name="description" content="Independent document review for foreigners in Korea. We check your Korean lease and deposit paperwork before you pay, and give you a plain-English setup kit for your first 90 days. Fixed price, 24-hour turnaround.">
+<meta property="og:title" content="Korea Setup Desk — read your lease before the deposit leaves your account">
+<meta property="og:description" content="Lease &amp; deposit check ($24) · Korea Setup Kit ($14) · bilingual reports, 24h turnaround.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --ink:#12161c; --ink-2:#3b4450; --muted:#6b7480; --line:#e3e7ec;
+  --bg:#ffffff; --soft:#f6f7f9; --accent:#134e4a; --accent-2:#0f766e;
+  --warn:#a16207; --warn-bg:#fffbeb; --bad:#b42318; --bad-bg:#fef3f2;
+  --ok:#166534; --ok-bg:#f0fdf4;
+  --radius:14px; --max:1060px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+@media (max-width:640px){body{font-size:16px}}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-0.01em;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);font-weight:800}
+h2{font-size:clamp(24px,2.8vw,34px);font-weight:750}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 14px}
+a{color:var(--accent-2);text-underline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.tiny{font-size:12.8px;line-height:1.5}
+section{padding:64px 0}
+@media (max-width:640px){section{padding:46px 0}}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+
+/* language switch */
+html[lang-mode="en"] .L[data-l="ko"], html[lang-mode="ko"] .L[data-l="en"]{display:none!important}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:64px;max-width:var(--max);margin:0 auto;padding:0 22px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.logo{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:-.04em}
+.nav .links{display:flex;gap:20px;margin-left:auto;font-size:15px}
+.nav .links a{color:var(--ink-2);text-decoration:none}
+.nav .links a:hover{color:var(--ink)}
+@media (max-width:760px){.nav .links{display:none}}
+.switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+@media (min-width:761px){.switch{margin-left:16px}}
+.switch button{border:0;background:transparent;padding:7px 12px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:70px 0 54px;background:
+  radial-gradient(900px 320px at 12% -10%,#e8f3f1 0%,rgba(232,243,241,0) 60%),
+  linear-gradient(180deg,#fff 0%,#fff 60%,var(--soft) 100%)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--accent-2);background:#e9f4f2;border:1px solid #cfe7e3;border-radius:999px;padding:6px 12px;margin-bottom:20px}
+.hero h1{max-width:19ch}
+.hero .lede{font-size:19.5px;color:var(--ink-2);max-width:58ch;margin-top:18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:11px;font-weight:700;font-size:16.5px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#0b3f3b}
+.btn-ghost{background:#fff;color:var(--ink);border-color:#cfd6de}
+.btn-ghost:hover{border-color:#aab5c1}
+.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;padding:0;list-style:none;color:var(--ink-2);font-size:14.5px}
+.trust li{display:flex;gap:7px;align-items:flex-start}
+.tick{color:var(--accent-2);font-weight:800}
+
+/* cards */
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+.card.hi{border-color:#9fd0ca;box-shadow:0 10px 30px -18px rgba(19,78,74,.45);position:relative}
+.badge{position:absolute;top:-13px;left:22px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.03em;padding:5px 11px;border-radius:999px;text-transform:uppercase}
+.price{display:flex;align-items:baseline;gap:8px;margin:10px 0 4px}
+.price b{font-size:38px;letter-spacing:-.03em}
+.price span{color:var(--muted);font-size:14px}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--ink-2)}
+.card li{margin:7px 0}
+.card .note{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);color:var(--muted);font-size:13.5px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
+td.y{color:var(--ok);font-weight:700}
+td.n{color:var(--muted)}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius)}
+.tbl-scroll table{min-width:620px}
+.tbl-scroll thead th{background:var(--soft)}
+.only-narrow{display:none}
+@media (max-width:760px){.only-narrow{display:block}}
+
+/* sample report */
+.report{background:#fff;border:1px solid #d8dee5;border-radius:12px;padding:28px 30px;box-shadow:0 1px 0 #eef1f4;position:relative;overflow:hidden}
+.report .stamp{position:absolute;top:16px;right:-8px;transform:rotate(8deg);border:2px solid #d92d20;color:#d92d20;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.14em;padding:5px 12px;border-radius:3px;opacity:.75}
+.report h4{font-family:var(--mono);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.report .meta{font-family:var(--mono);font-size:13px;color:var(--ink-2);line-height:1.8;margin:2px 0 18px}
+.chk{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:12px 0;border-top:1px solid #eef1f4}
+.chk .mark{font-weight:800;line-height:1.5}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.chk b{display:block;font-size:15px}
+.chk .quote{font-family:var(--mono);font-size:12.8px;color:var(--ink-2);background:var(--soft);border-left:3px solid #d8dee5;padding:8px 10px;margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chk .act{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:800px){.steps{grid-template-columns:1fr}}
+.step{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:#fff}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:12px}
+
+/* form */
+.form-shell{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:30px}
+@media (max-width:640px){.form-shell{padding:20px}}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font-weight:750;font-size:15px;margin-bottom:10px;padding:0}
+.field{margin-bottom:14px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}
+label .ko{font-weight:500;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
+  width:100%;padding:11px 12px;border:1px solid #cfd6de;border-radius:9px;background:#fff;font:inherit;font-size:15.5px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #99cfc8;outline-offset:1px;border-color:#7fc0b8}
+textarea{min-height:96px;resize:vertical}
+.radios{display:grid;gap:9px}
+.radio{display:flex;gap:11px;align-items:flex-start;border:1px solid #cfd6de;background:#fff;border-radius:10px;padding:13px 14px;cursor:pointer}
+.radio input{margin-top:4px;accent-color:var(--accent)}
+.radio.sel{border-color:var(--accent-2);box-shadow:0 0 0 1px var(--accent-2) inset}
+.radio .t{display:block;font-weight:700;font-size:15.5px}
+.radio .d{display:block;margin-top:2px;font-size:13.5px;color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #cfd6de;border-radius:10px;padding:14px 16px;margin:18px 0;font-weight:700}
+.total b{font-size:24px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.form-msg{border-radius:10px;padding:12px 14px;font-size:14.5px;margin-top:14px;display:none}
+.form-msg.show{display:block}
+.form-msg.ok{background:var(--ok-bg);color:var(--ok)}
+.form-msg.err{background:var(--bad-bg);color:var(--bad)}
+
+/* faq */
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:var(--ink-2)}
+
+/* footer */
+footer{background:#0f1418;color:#c9d2db;padding:44px 0 54px;font-size:14px}
+footer a{color:#dbe4ec}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+@media (max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h5{color:#fff;font-size:14px;margin:0 0 8px;letter-spacing:.02em}
+footer p{margin:0 0 8px}
+.disclaimer{margin-top:26px;padding-top:20px;border-top:1px solid #26303a;color:#94a1ad;font-size:12.8px;line-height:1.7}
+.banner{background:var(--warn-bg);color:#7a4f04;border-bottom:1px solid #f3e2b8;font-size:14px;padding:9px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top"><span class="logo">KS</span> Korea Setup Desk</a>
+    <nav class="links">
+      <a href="#offers">Services</a>
+      <a href="#sample">Sample</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#start">Start</a>
+    </nav>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" id="btn-en" aria-pressed="true" onclick="setLang('en')">EN</button>
+      <button type="button" id="btn-ko" aria-pressed="false" onclick="setLang('ko')">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="L" data-l="en">
+      <span class="eyebrow">For foreigners &amp; students in Korea</span>
+      <h1>You're about to sign a lease you can't read. We check it before the deposit leaves your account.</h1>
+      <p class="lede">An independent, human document review for people living in Korea. Send us your Korean lease and register — get back a 3-page report in plain English: what the paperwork actually says, what looks risky, and the Korean sentences to send your landlord.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#start">Check my lease — $24</a>
+        <a class="btn btn-ghost" href="#offers">See what's included</a>
+      </div>
+      <ul class="trust">
+        <li><span class="tick">✓</span> 24-hour turnaround (12h express)</li>
+        <li><span class="tick">✓</span> English + Korean, quote-for-quote</li>
+        <li><span class="tick">✓</span> Documents deleted 7 days after delivery</li>
+        <li><span class="tick">✓</span> Fixed price — no hourly billing</li>
+      </ul>
+    </div>
+
+    <div class="L" data-l="ko">
+      <span class="eyebrow">한국에 사는 외국인·유학생을 위한 서비스</span>
+      <h1>못 읽는 계약서에 서명하기 전에, 먼저 확인하세요.</h1>
+      <p class="lede">한국에 거주하는 외국인을 위한 사람이 직접 하는 서류 검토입니다. 임대차계약서와 등기부등본을 보내 주시면 3장짜리 리포트를 돌려드립니다. 계약서에 실제로 무슨 내용이 적혀 있는지, 무엇이 위험해 보이는지, 집주인에게 보낼 한국어 문장까지 정리해 드립니다.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#start">계약서 점검 받기 — $24</a>
+        <a class="btn btn-ghost" href="#offers">무엇을 해 주는지 보기</a>
+      </div>
+      <ul class="trust">
+        <li><span class="tick">✓</span> 24시간 내 회신(긴급 12시간)</li>
+        <li><span class="tick">✓</span> 영문·국문 병기, 원문 인용</li>
+        <li><span class="tick">✓</span> 전달 후 7일 내 서류 폐기</li>
+        <li><span class="tick">✓</span> 정찰제 — 시간당 과금 없음</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ================= WHY ================= -->
+<section>
+  <div class="wrap">
+    <div class="L" data-l="en">
+      <h2>Two things go wrong most often</h2>
+      <p class="muted" style="max-width:62ch">We read public posts from foreigners in Korea across four languages — Reddit (r/korea, r/Living_in_Korea, r/teachinginkorea, r/Korean), Yahoo! Chiebukuro, Chinese and Vietnamese communities. In 42 hours of December 2026 we collected 251 posts. The top two pain areas were <b>visa &amp; admin</b> (42 posts) and <b>housing &amp; contracts</b> (29 posts) — with bank limits, phone contracts and deposits inside both.</p>
+    </div>
+    <div class="L" data-l="ko">
+      <h2>가장 자주 사고가 나는 두 곳</h2>
+      <p class="muted" style="max-width:62ch">한국에 사는 외국인들이 4개 언어로 쓴 공개 글을 직접 모아 봅니다 — 레딧(r/korea, r/Living_in_Korea, r/teachinginkorea, r/Korean), 야후 지혜부쿠로, 중국·베트남 커뮤니티. 2026년 12월 42시간 동안 251건을 수집했고, 가장 많았던 불편은 <b>비자·행정</b>(42건)과 <b>집·계약</b>(29건)이었습니다. 그 안에 은행 한도, 휴대폰 개통, 보증금 문제가 같이 들어 있습니다.</p>
+    </div>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card">
+        <h3>“The contract is 4 pages of Korean. I signed because I needed a room.”</h3>
+        <p class="muted small" style="margin-top:8px">Deposit size, mortgage on the building, who actually owns it, when the deposit comes back, who pays for repairs — none of that is obvious in a standard Korean lease, and none of it is translated for you at the 부동산.</p>
+      </div>
+      <div class="card">
+        <h3>“I got my ARC, then found out I can't move money.”</h3>
+        <p class="muted small" style="margin-top:8px">Bank accounts for new foreign residents are often capped around ₩1,000,000 a day, phone contracts need the ARC first, and NHIS enrolment arrives by post. Doing these in the wrong order costs weeks.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ================= OFFERS ================= -->
+<section id="offers" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="L" data-l="en"><h2>Three ways to buy</h2><p class="muted">Pay once. No subscription, no account, no app.</p></div>
+    <div class="L" data-l="ko"><h2>세 가지 상품</h2><p class="muted">한 번 결제로 끝. 구독·계정·앱 설치 없음.</p></div>
+
+    <div class="grid g3" style="margin-top:26px">
+
+      <!-- KIT -->
+      <div class="card">
+        <h3>Korea Setup Kit</h3>
+        <div class="price"><b>$14</b><span>one-time</span></div>
+        <p class="muted small">The order of operations for your first 90 days, written by someone who has watched people get it wrong.</p>
+        <ul>
+          <li>ARC → bank → phone → NHIS, in the right order, with what breaks if you skip a step</li>
+          <li>Why your account is capped at ~₩1M/day, and the documents branches ask for to lift it</li>
+          <li>12 Korean counter scripts (bank, 부동산, hospital, 주민센터) with romanisation</li>
+          <li>8-point checklist before you sign any lease</li>
+          <li>1–6 month housing: goshiwon, sharehouse, 단기임대 — real costs and traps</li>
+          <li>Official links: Hi Korea, NHIS, mobile ID, 1345</li>
+        </ul>
+        <div class="note">PDF + printable checklist · delivered by email within 2 hours (09:00–23:00 KST)</div>
+      </div>
+
+      <!-- LEASE CHECK -->
+      <div class="card hi">
+        <span class="badge">Most useful</span>
+        <h3>Lease &amp; Deposit Check</h3>
+        <div class="price"><b>$24</b><span>per contract</span></div>
+        <p class="muted small">Send the register (등기부등본) and the contract. Get a 3-page report before you pay the deposit.</p>
+        <ul>
+          <li>6 checks: owner match, mortgages (채권최고액) vs. your deposit, seizures/auction, building description, deposit-return clause, repair &amp; management-fee clauses</li>
+          <li>Each flag written as: what the Korean says → what it means → what to ask for</li>
+          <li>3 clauses to send your landlord, ready to copy (Korean + English)</li>
+          <li>1-page bilingual summary you can show at the 부동산</li>
+          <li>JP / CN / VI summary line on request, no extra charge</li>
+        </ul>
+        <div class="note">24h standard · +$10 for 12h express · deposits up to ₩100,000,000</div>
+      </div>
+
+      <!-- BUNDLE -->
+      <div class="card">
+        <h3>Both — the Full Start</h3>
+        <div class="price"><b>$32</b><span>save $6</span></div>
+        <p class="muted small">The kit for the next three months plus a check of the contract you're about to sign.</p>
+        <ul>
+          <li>Everything in the Korea Setup Kit</li>
+          <li>Everything in the Lease &amp; Deposit Check</li>
+          <li>Two rounds of written follow-up questions by email</li>
+          <li>Priority queue (same 24h clock, placed first)</li>
+        </ul>
+        <div class="note">Best value if you're signing a lease within the next month.</div>
+      </div>
+    </div>
+
+    <!-- compare -->
+    <div style="margin-top:30px">
+      <div class="tbl-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:46%"><span class="L" data-l="en">What you get</span><span class="L" data-l="ko">받는 것</span></th>
+              <th>Kit<br><span class="muted tiny">$14</span></th>
+              <th>Lease check<br><span class="muted tiny">$24</span></th>
+              <th>Full start<br><span class="muted tiny">$32</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="L" data-l="en">Setup order-of-operations + counter scripts</span><span class="L" data-l="ko">정착 순서 + 창구 스크립트</span></td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td></tr>
+            <tr><td><span class="L" data-l="en">Lease &amp; register review (6 checks)</span><span class="L" data-l="ko">계약서·등기부 점검(6항목)</span></td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td><span class="L" data-l="en">Clauses to send your landlord (KO + EN)</span><span class="L" data-l="ko">집주인에게 보낼 특약 문구(한·영)</span></td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td><span class="L" data-l="en">Bilingual 1-page summary for the 부동산</span><span class="L" data-l="ko">부동산에 보여줄 1장 요약(한·영)</span></td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td><span class="L" data-l="en">Written follow-up questions</span><span class="L" data-l="ko">서면 추가 질문</span></td><td class="n">—</td><td class="n">1 round</td><td class="y">2 rounds</td></tr>
+            <tr><td><span class="L" data-l="en">Turnaround</span><span class="L" data-l="ko">처리 시간</span></td><td class="n">2h</td><td class="n">24h / 12h express</td><td class="n">24h, first in queue</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tiny muted only-narrow" style="margin:8px 0 0">← <span class="L" data-l="en">swipe the table</span><span class="L" data-l="ko">표를 옆으로 밀어 보세요</span> →</p>
+    </div>
+
+    <p class="tiny muted" style="margin-top:14px">
+      <span class="L" data-l="en">Prices in USD. Approx. ₩19,000 / ₩33,000 / ₩44,000 at card rates; your bank sets the final amount. Payments are processed by Gumroad (card, Apple Pay, PayPal) — Gumroad is the merchant of record and handles taxes.</span>
+      <span class="L" data-l="ko">가격은 미국 달러 기준입니다. 카드 환율에 따라 약 19,000원 / 33,000원 / 44,000원 수준이며 최종 금액은 카드사가 정합니다. 결제는 Gumroad(카드·Apple Pay·PayPal)로 처리되고, 판매자(Merchant of Record)는 Gumroad입니다.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= SAMPLE ================= -->
+<section id="sample">
+  <div class="wrap">
+    <div class="L" data-l="en"><h2>What the report looks like</h2><p class="muted" style="max-width:60ch">A redacted sample. Every line in the real report quotes the Korean it is based on, so you can check it yourself.</p></div>
+    <div class="L" data-l="ko"><h2>리포트는 이렇게 생겼습니다</h2><p class="muted" style="max-width:60ch">개인정보를 지운 샘플입니다. 실제 리포트는 근거가 된 한국어 원문을 함께 인용하므로 직접 대조해 확인할 수 있습니다.</p></div>
+
+    <div class="report" style="margin-top:24px">
+      <span class="stamp">SAMPLE</span>
+      <h4>Lease &amp; Deposit Check · Report S-2411</h4>
+      <div class="meta">
+        Property: studio (원룸) 302, ○○-gu, Daejeon &nbsp;·&nbsp; Deposit ₩10,000,000 / Monthly ₩450,000<br>
+        Lease term: 2026-01-05 → 2027-01-04 &nbsp;·&nbsp; Reviewed: register + 4-page contract photos
+      </div>
+
+      <div class="chk"><div class="mark ok">✓</div><div>
+        <b>1. Owner on the register matches the landlord <span class="tag ok">match</span></b>
+        The register lists 김○○ as the sole owner; the contract names the same person with the same resident-number prefix. <span class="muted">(Number masked in this sample.)</span>
+      </div></div>
+
+      <div class="chk"><div class="mark warn">!</div><div>
+        <b>2. A bank mortgage sits on the building <span class="tag warn">ask first</span></b>
+        <div class="quote">[갑구] 3번 — 채권최고액 금 48,000,000원, 근저당권자 ○○은행, 2024-03-11 설정</div>
+        <b style="margin-top:8px">What it means:</b> if the landlord defaults and the building is auctioned, the bank is paid before you are. Your ₩10M deposit + ₩48M mortgage is about 61% of the last recorded sale price — it does not exceed the property value, but the mortgage is larger than your deposit, which is the point to raise.
+        <div class="act"><b>Ask for:</b> “근저당 말소 예정이 있나요? 말소 전이라면 보증금을 낮추거나, 말소 후 계약하기로 특약에 넣어 주세요.” (Is the mortgage going to be released? If not, lower the deposit or add “contract effective after release” as a special clause.)</div>
+      </div></div>
+
+      <div class="chk"><div class="mark ok">✓</div><div>
+        <b>3. No seizure, provisional seizure or auction order <span class="tag ok">clear</span></b>
+        No 가압류 / 압류 / 임의경매 entries. This is the first thing that makes a deposit unsafe, and it is clean here.
+      </div></div>
+
+      <div class="chk"><div class="mark warn">!</div><div>
+        <b>4. The contract's address does not exactly match the register <span class="tag warn">fix before signing</span></b>
+        <div class="quote">계약서: “대전 ○○구 ○○로 12, 302호” / 등기부: “대전 ○○구 ○○로 12 다세대주택 302호”</div>
+        The unit is inside a 다세대주택 (multi-household building), and the contract omits the building type and the 동. Add the full description from the register — a mismatched address is how deposit-priority claims get contested later.
+      </div></div>
+
+      <div class="chk"><div class="mark bad">✕</div><div>
+        <b>5. No deposit-return date in the contract <span class="tag bad">missing</span></b>
+        The contract says the deposit is returned “at the end of the lease” (임대차 종료 시) with no number of days. Standard practice in Korea is the deposit and the keys are exchanged on the last day; if you want a cushion, say so in writing.
+        <div class="act"><b>Add clause:</b> “임대인은 임대차 종료일로부터 14일 이내에 보증금 전액을 반환한다. 지연 시 지연이자를 가산한다.” / “The landlord returns the full deposit within 14 days of the end date, with interest for late payment.”</div>
+      </div></div>
+
+      <div class="chk"><div class="mark warn">!</div><div>
+        <b>6. Blanket “restore to original condition” clause <span class="tag warn">narrow it</span></b>
+        <div class="quote">제7조 — 임차인은 퇴거 시 원상복구 하여야 한다.</div>
+        As written, normal wear from living there can be charged to you. Narrow it to wear from ordinary use, and agree in writing who pays for what if something breaks.
+        <div class="act"><b>Add clause:</b> “통상의 사용으로 인한 마모는 원상복구 의무에서 제외한다. 수리비 부담은 항목별로 별도 합의한다.”</div>
+      </div></div>
+
+      <div class="chk"><div class="mark ok">✓</div><div>
+        <b>7. Next steps that cost nothing</b>
+        ① On move-in day, report the move-in (전입신고) at the 주민센터 and get a 확정일자 on the same visit — that is what protects deposit priority. ② Keep the register printout dated the day you sign. ③ Photograph the meter readings and every room on handover day.
+      </div></div>
+
+      <p class="tiny muted" style="margin-top:16px;border-top:1px solid #eef1f4;padding-top:12px">
+        This is document review and translation, not legal advice, and not a broker's appraisal. Clause suggestions are drafting help for you to discuss with the landlord; for disputes or claims, consult a Korean lawyer (대한법률구조공단 offers free consultation for residents, 132).
+      </p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ================= HOW ================= -->
+<section id="how" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="L" data-l="en"><h2>How it works</h2></div>
+    <div class="L" data-l="ko"><h2>진행 방식</h2></div>
+    <div class="steps" style="margin-top:24px">
+      <div class="step">
+        <div class="n">1</div>
+        <h3><span class="L" data-l="en">Send the form</span><span class="L" data-l="ko">신청서 보내기</span></h3>
+        <p class="muted small"><span class="L" data-l="en">One minute. Tell us what you're signing and when. You get the exact document list back by email — register (등기부등본, ₩700 from 인터넷등기소), contract photos, and anything the landlord gave you.</span><span class="L" data-l="ko">1분이면 됩니다. 무엇에 언제 서명하는지만 알려 주세요. 필요한 서류 목록(인터넷등기소 700원 등기부등본, 계약서 사진, 집주인이 준 서류)을 메일로 정확히 회신합니다.</span></p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3><span class="L" data-l="en">Pay once</span><span class="L" data-l="ko">한 번 결제</span></h3>
+        <p class="muted small"><span class="L" data-l="en">We email you a Gumroad payment link (card, Apple Pay or PayPal). The 24-hour clock starts when the documents arrive, not when you pay — so a slow landlord doesn't cost you.</span><span class="L" data-l="ko">Gumroad 결제 링크(카드·Apple Pay·PayPal)를 메일로 보내 드립니다. 처리 시간은 결제가 아니라 서류 도착 시점부터 계산합니다.</span></p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3><span class="L" data-l="en">Read it in English</span><span class="L" data-l="ko">영문으로 확인</span></h3>
+        <p class="muted small"><span class="L" data-l="en">PDF by email, within 24 hours. You can ask one round of follow-up questions (two in the bundle). Then we delete your documents.</span><span class="L" data-l="ko">24시간 내 PDF로 메일 발송. 추가 질문 1회(풀스타트는 2회) 가능. 이후 서류는 폐기합니다.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORM ================= -->
+<section id="start">
+  <div class="wrap">
+    <div class="L" data-l="en"><h2>Start here — takes a minute</h2><p class="muted" style="max-width:62ch">Fill this in and press send. It opens a pre-filled email in your mail app; nothing is stored on this page. If your mail app doesn't open, use the copy button.</p></div>
+    <div class="L" data-l="ko"><h2>여기서 시작하세요 — 1분</h2><p class="muted" style="max-width:62ch">작성 후 보내기를 누르면 메일 앱에 내용이 채워집니다. 이 페이지에는 아무것도 저장되지 않습니다. 메일 앱이 안 열리면 복사 버튼을 쓰세요.</p></div>
+
+    <div class="form-shell" style="margin-top:22px">
+      <form id="order-form" novalidate>
+        <fieldset>
+          <legend><span class="L" data-l="en">1. What do you need?</span><span class="L" data-l="ko">1. 필요한 상품</span></legend>
+          <div class="radios" id="services">
+            <label class="radio"><input type="radio" name="service" value="Korea Setup Kit" data-price="14" data-label="Korea Setup Kit ($14)">
+              <span><span class="t">Korea Setup Kit — $14</span><span class="d"><span class="L" data-l="en">ARC → bank → phone → NHIS, scripts, 8-point lease checklist.</span><span class="L" data-l="ko">정착 순서·창구 스크립트·계약 체크리스트.</span></span></span></label>
+            <label class="radio"><input type="radio" name="service" value="Lease &amp; Deposit Check" data-price="24" data-label="Lease &amp; Deposit Check ($24)" checked>
+              <span><span class="t">Lease &amp; Deposit Check — $24</span><span class="d"><span class="L" data-l="en">Register + contract review, 3-page report, clauses to send your landlord.</span><span class="L" data-l="ko">등기부·계약서 점검, 3장 리포트, 특약 문구.</span></span></span></label>
+            <label class="radio"><input type="radio" name="service" value="Full Start (both)" data-price="32" data-label="Full Start — both ($32)">
+              <span><span class="t">Full Start — both — $32</span><span class="d"><span class="L" data-l="en">Kit + lease check + two rounds of follow-up.</span><span class="L" data-l="ko">키트 + 계약 점검 + 추가 질문 2회.</span></span></span></label>
+          </div>
+          <label style="display:flex;gap:9px;align-items:center;margin-top:12px;font-weight:600;font-size:14.5px">
+            <input type="checkbox" id="express" style="accent-color:#134e4a">
+            <span><span class="L" data-l="en">Express: 12-hour report (+$10)</span><span class="L" data-l="ko">긴급: 12시간 내 회신 (+$10)</span></span>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="L" data-l="en">2. You</span><span class="L" data-l="ko">2. 신청인 정보</span></legend>
+          <div class="grid g2">
+            <div class="field"><label for="f-name">Full name / 이름</label><input type="text" id="f-name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Email / 이메일</label><input type="email" id="f-email" autocomplete="email" required></div>
+            <div class="field"><label for="f-country">Country / 국적</label><input type="text" id="f-country" placeholder="e.g. Vietnam, USA, Japan"></div>
+            <div class="field"><label for="f-korean">Korean level / 한국어 수준</label>
+              <select id="f-korean">
+                <option value="">—</option>
+                <option>None / 전혀</option>
+                <option>Basic / 기초</option>
+                <option>Conversational / 일상 회화</option>
+                <option>Fluent / 유창</option>
+              </select></div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="L" data-l="en">3. The contract (skip if you bought the Kit)</span><span class="L" data-l="ko">3. 계약 정보(키트만 사면 생략)</span></legend>
+          <div class="grid g2">
+            <div class="field"><label for="f-type">Property type / 주택 형태</label>
+              <select id="f-type">
+                <option value="">—</option>
+                <option>Studio (원룸)</option>
+                <option>Officetel (오피스텔)</option>
+                <option>Apartment (아파트)</option>
+                <option>Sharehouse / goshiwon (쉐어하우스·고시원)</option>
+                <option>Short-term / monthly (단기·월세)</option>
+              </select></div>
+            <div class="field"><label for="f-deposit">Deposit / 보증금 (₩)</label><input type="text" id="f-deposit" inputmode="numeric" placeholder="10,000,000"></div>
+            <div class="field"><label for="f-sign">Signing date / 계약 예정일</label><input type="date" id="f-sign"></div>
+            <div class="field"><label for="f-area">Area / 지역</label><input type="text" id="f-area" placeholder="Daejeon, ○○-gu"></div>
+          </div>
+          <div class="field"><label for="f-notes"><span class="L" data-l="en">Anything we should know? / 알려 주실 내용</span></label><textarea id="f-notes" placeholder="Deadline, what worries you, what the landlord said…"></textarea></div>
+        </fieldset>
+
+        <div class="total">
+          <span><span class="L" data-l="en">Total</span><span class="L" data-l="ko">결제 예정</span></span>
+          <b id="total">$24</b>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" required style="margin-top:3px;accent-color:#134e4a">
+          <span><span class="L" data-l="en">I understand this is document review and translation, not legal advice, and that Korea Setup Desk does not file visa applications or act as a broker.</span><span class="L" data-l="ko">이 서비스는 서류 검토·번역이며 법률 자문이 아니고, 비자 신청 대행이나 중개가 아님을 이해합니다.</span></span>
+        </label>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+          <button class="btn btn-primary" type="submit"><span class="L" data-l="en">Send my request</span><span class="L" data-l="ko">신청서 보내기</span></button>
+          <button class="btn btn-ghost" type="button" id="copy-btn"><span class="L" data-l="en">Copy instead</span><span class="L" data-l="ko">내용 복사</span></button>
+        </div>
+        <div class="form-msg" id="msg" role="status"></div>
+        <p class="hint"><span class="L" data-l="en">Sending opens your mail app with everything filled in, addressed to apnal.daebak@gmail.com. We reply within one business day (KST) with the document list and a payment link.</span><span class="L" data-l="ko">보내기를 누르면 메일 앱에 내용이 채워집니다(받는 사람 apnal.daebak@gmail.com). 영업일 기준 1일 내 준비 서류 목록과 결제 링크를 회신합니다(한국 시간).</span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<hr>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="L" data-l="en"><h2>Questions people actually ask</h2></div>
+    <div class="L" data-l="ko"><h2>자주 묻는 질문</h2></div>
+
+    <div class="L" data-l="en" style="margin-top:18px">
+      <details open><summary>Is this legal advice?</summary><p>No. We are not a law firm and we don't represent you. We translate what your documents say, point out clauses that commonly cause trouble, and draft sentences you can send yourself. For a dispute, a claim, or anything already in court, use a Korean lawyer — 대한법률구조공단 (132) gives free or low-cost consultation to residents.</p></details>
+      <details><summary>Can you help me get a visa or an ARC?</summary><p>We don't file applications, write your personal statements, or advise on your individual immigration case — that is reserved work in Korea. The Korea Setup Kit covers general, publicly documented steps (Hi Korea, 1345, NHIS) so you know what to prepare and in what order. If your case is unusual, immigration offices and 1345 are free and authoritative.</p></details>
+      <details><summary>How do I pay, and can I use a Korean card?</summary><p>Card, Apple Pay or PayPal through Gumroad checkout. Korean-issued cards work as long as international payments are enabled (most are by default; some banks need a one-time unlock in the app). Prices are charged in USD and your card converts to KRW. Gumroad is the merchant of record, so VAT/sales tax is handled at checkout.</p></details>
+      <details><summary>Is my contract safe with you?</summary><p>It's sent by email, reviewed by one person, and deleted within 7 days of delivery — you can ask for earlier deletion. We never publish, resell or share your documents. We don't ask for your resident-number back portion, bank passwords or anything we don't need; mask what you can before sending.</p></details>
+      <details><summary>What if the landlord writes the contract after I pay?</summary><p>Send the draft you have — even a photo or a KakaoTalk message. The clock starts when we have the documents, and if the final signed version differs, send it within 7 days and we note the differences at no extra charge.</p></details>
+      <details><summary>Do you cover 전세 (jeonse)?</summary><p>Up to ₩100,000,000 deposits, yes. Above that the risk math (and the mortgage priority structure) needs a licensed professional and a title insurance check; we'll tell you honestly and refund if it's beyond what we can responsibly review.</p></details>
+      <details><summary>Refunds?</summary><p>Full refund before we start. After delivery, if we missed one of the six stated checks or the report is unusable, we refund the full amount — no argument.</p></details>
+      <details><summary>Who is behind this?</summary><p>One person in Daejeon, Korea, who reads Korean paperwork daily and has watched friends lose deposits to clauses they couldn't read. Human review, not an AI dump — you'll see Korean quotes for every claim. Company details and a business registration number appear here once the store opens.</p></details>
+    </div>
+
+    <div class="L" data-l="ko" style="margin-top:18px">
+      <details open><summary>법률 자문인가요?</summary><p>아닙니다. 저희는 법무법인이 아니고 의뢰인을 대리하지 않습니다. 서류에 적힌 내용을 번역하고, 실제로 문제가 되는 조항을 짚고, 직접 보낼 수 있는 문장을 만들어 드립니다. 분쟁·소송 단계라면 대한법률구조공단(132) 상담을 권합니다.</p></details>
+      <details><summary>비자·외국인등록증 발급을 도와주나요?</summary><p>신청 대행, 사유서 작성, 개별 비자 상담은 하지 않습니다(한국에서는 행정사 업무입니다). 정착 키트에는 하이코리아·1345·건강보험 같은 공개 절차와 준비 순서만 담습니다. 예외적인 사안은 출입국·1345가 무료이고 정확합니다.</p></details>
+      <details><summary>결제는 어떻게 하나요? 국내 카드도 되나요?</summary><p>Gumroad 결제로 카드·Apple Pay·PayPal을 씁니다. 해외결제가 열려 있는 국내 카드면 됩니다(대부분 기본 허용, 일부 은행은 앱에서 한 번 해제). 결제는 달러로 청구되고 카드사가 원화로 환산합니다. Gumroad가 판매자로서 부가세를 처리합니다.</p></details>
+      <details><summary>계약서는 안전하게 보관되나요?</summary><p>메일로 받아 한 사람이 검토하고, 전달 후 7일 내 폐기합니다(더 빨리 원하시면 요청대로). 게시·판매·공유하지 않습니다. 주민등록번호 뒷자리나 계좌 비밀번호는 요구하지 않으며, 보내기 전에 가릴 수 있는 부분은 가려 주세요.</p></details>
+      <details><summary>결제 후에 집주인이 계약서를 주면요?</summary><p>가지고 계신 초안(사진·카톡 캡처도 가능)을 보내 주세요. 처리 시간은 서류가 도착한 때부터 계산합니다. 최종 서명본이 다르면 7일 내 보내 주시면 차이점을 추가 비용 없이 정리해 드립니다.</p></details>
+      <details><summary>전세도 되나요?</summary><p>보증금 1억 원까지는 가능합니다. 그 이상은 근저당 구조와 우선변제 계산에 전문가 확인이 필요해, 솔직히 안내하고 환불해 드립니다.</p></details>
+      <details><summary>환불 규정은요?</summary><p>착수 전에는 전액 환불합니다. 전달 후에도 명시한 6개 항목 중 빠진 것이 있거나 쓸 수 없는 리포트라면 전액 환불합니다.</p></details>
+      <details><summary>누가 운영하나요?</summary><p>대전에 사는 한 사람이 운영합니다. 매일 한국어 서류를 읽고, 못 읽는 조항 때문에 보증금을 잃는 사람들을 봐 왔습니다. AI가 뽑아 주는 답변이 아니라 사람이 검토하며, 모든 판단에 한국어 원문을 함께 인용합니다. 사업자 정보와 등록번호는 스토어 오픈 시 이 자리에 표시합니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section style="background:var(--soft);padding:54px 0">
+  <div class="wrap" style="text-align:center">
+    <h2><span class="L" data-l="en">The deposit is the expensive part. The check is $24.</span><span class="L" data-l="ko">비싼 건 보증금입니다. 점검은 $24입니다.</span></h2>
+    <p class="muted" style="margin-top:10px"><span class="L" data-l="en">Send the form now — you'll get the document list back today.</span><span class="L" data-l="ko">지금 신청서를 보내면 오늘 안에 준비 서류 목록을 받습니다.</span></p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn btn-primary" href="#start"><span class="L" data-l="en">Start my request</span><span class="L" data-l="ko">신청 시작하기</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h5>Korea Setup Desk</h5>
+        <p>Independent document review for foreigners living in Korea.<br>Daejeon, Republic of Korea</p>
+        <p><a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a></p>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <p><a href="#offers">Korea Setup Kit — $14</a><br>
+           <a href="#offers">Lease &amp; Deposit Check — $24</a><br>
+           <a href="#offers">Full Start — $32</a></p>
+      </div>
+      <div>
+        <h5>Before you buy</h5>
+        <p><a href="#sample">Sample report</a><br><a href="#faq">FAQ</a><br><a href="#start">Request form</a></p>
+      </div>
+    </div>
+    <div class="disclaimer">
+      Korea Setup Desk is not a law firm, a licensed real-estate broker (공인중개사), or a registered immigration agent (행정사). We provide document translation, clause summaries and drafting suggestions; we do not give legal advice, negotiate, sign, or file anything on your behalf. Information is general and may change — always confirm with the issuing office. Payments are processed by Gumroad, which acts as merchant of record. © 2026 Korea Setup Desk.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- config ---------- */
+const CONFIG = {
+  contactEmail: "apnal.daebak@gmail.com",   // <- 실제 운영 메일로 바꿔 주세요
+  paymentUrl: "",                              // <- Gumroad 상품 URL. 비어 있으면 메일 접수로 동작
+  expressFee: 10
+};
+window.KSD_CONFIG = CONFIG;
+
+/* ---------- language ---------- */
+function setLang(mode){
+  document.documentElement.setAttribute("lang-mode", mode);
+  document.documentElement.setAttribute("lang", mode);
+  document.getElementById("btn-en").setAttribute("aria-pressed", mode === "en");
+  document.getElementById("btn-ko").setAttribute("aria-pressed", mode === "ko");
+  try{ localStorage.setItem("ksd-lang", mode); }catch(e){}
+}
+try{
+  const saved = localStorage.getItem("ksd-lang");
+  if(saved === "ko" || saved === "en") setLang(saved);
+}catch(e){}
+
+/* ---------- price ---------- */
+function currentPrice(){
+  const sel = document.querySelector('input[name="service"]:checked');
+  let p = sel ? Number(sel.dataset.price) : 0;
+  if(document.getElementById("express").checked) p += CONFIG.expressFee;
+  return p;
+}
+function paintPrice(){
+  document.getElementById("total").textContent = "$" + currentPrice();
+  document.querySelectorAll(".radio").forEach(r=>{
+    r.classList.toggle("sel", r.querySelector("input").checked);
+  });
+}
+document.querySelectorAll('input[name="service"], #express').forEach(el=>{
+  el.addEventListener("change", paintPrice);
+});
+paintPrice();
+
+/* ---------- request text ---------- */
+function buildRequest(){
+  const sel = document.querySelector('input[name="service"]:checked');
+  const g = id => (document.getElementById(id).value || "").trim();
+  const express = document.getElementById("express").checked;
+  const lines = [
+    "Korea Setup Desk — service request",
+    "",
+    "Service: " + (sel ? sel.value : "(none selected)"),
+    "Express 12h: " + (express ? "yes (+$10)" : "no"),
+    "Total: $" + currentPrice() + " USD",
+    "",
+    "Name: " + g("f-name"),
+    "Email: " + g("f-email"),
+    "Country: " + g("f-country"),
+    "Korean level: " + g("f-korean"),
+    "",
+    "Property type: " + g("f-type"),
+    "Deposit (KRW): " + g("f-deposit"),
+    "Planned signing date: " + g("f-sign"),
+    "Area: " + g("f-area"),
+    "",
+    "Notes:",
+    g("f-notes") || "-",
+    "",
+    "— sent from koreasetupdesk sales page"
+  ];
+  return lines.join("\n");
+}
+function validate(){
+  const name = document.getElementById("f-name").value.trim();
+  const email = document.getElementById("f-email").value.trim();
+  const consent = document.getElementById("consent").checked;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const msg = document.getElementById("msg");
+  msg.className = "form-msg";
+  if(!name){ return showMsg("err","Please add your name. / 이름을 적어 주세요."); }
+  if(!emailOk){ return showMsg("err","Please add a valid email. / 올바른 이메일을 적어 주세요."); }
+  if(!consent){ return showMsg("err","Please tick the consent box. / 동의 항목에 체크해 주세요."); }
+  return true;
+}
+function showMsg(kind, text){
+  const msg = document.getElementById("msg");
+  msg.className = "form-msg show " + kind;
+  msg.textContent = text;
+  return false;
+}
+
+document.getElementById("order-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(!validate()) return;
+  const sel = document.querySelector('input[name="service"]:checked');
+  const subject = "Service request — " + (sel ? sel.value : "Korea Setup Desk");
+  const body = buildRequest();
+  // 결제 링크가 연결되면 결제 페이지로 보낸다. 없으면 메일 접수.
+  if(CONFIG.paymentUrl){
+    window.open(CONFIG.paymentUrl, "_blank", "noopener");
+  }
+  window.location.href = "mailto:" + CONFIG.contactEmail
+    + "?subject=" + encodeURIComponent(subject)
+    + "&body=" + encodeURIComponent(body);
+  showMsg("ok","Your mail app should open now. / 메일 앱이 열립니다. 열리지 않으면 ‘Copy instead’를 눌러 주세요.");
+});
+
+document.getElementById("copy-btn").addEventListener("click", async function(){
+  if(!validate()) return;
+  const text = buildRequest();
+  try{
+    await navigator.clipboard.writeText(text);
+    showMsg("ok","Request copied — paste it into an email to " + CONFIG.contactEmail + " / 내용을 복사했습니다.");
+  }catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+    showMsg("ok","Request copied. / 내용을 복사했습니다.");
+  }
+});
+</script>
+</body>
+</html>
