@@ -95,8 +95,10 @@ table.f{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
 table.f td{padding:7px 0;border-bottom:1px solid #eef2f5;vertical-align:top}
 table.f tr:last-child td{border-bottom:0}
 table.f td.r{width:40px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:6px}
-table.f td.i{width:152px;padding-right:10px;color:var(--ink);overflow-wrap:anywhere}
-table.f td.m{overflow-wrap:anywhere}
+table.f td.l{width:56px;white-space:nowrap}
+table.f td.i{width:140px;padding-right:10px;color:var(--ink);overflow-wrap:anywhere}
+table.f td.m{overflow-wrap:anywhere;color:var(--ink)}
+table.f .m-note{color:var(--sub);display:block;margin-top:2px;line-height:1.6}
 .lv{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;margin-right:5px;vertical-align:1px}
 .lv.ERROR{background:#fdecea;color:var(--err)}
 .lv.WARN{background:#fff4e2;color:var(--warn)}
@@ -423,13 +425,12 @@ footer.site .dim{color:#6f8393}
       shown.slice(0, 14).forEach(function (x) {
         var tr = el("tr");
         tr.appendChild(el("td", "r", x.row ? String(x.row) : "全体"));
-        var ti = el("td", "i");
-        ti.appendChild(el("span", "lv " + x.level, x.level === "ERROR" ? "エラー" : "警告"));
-        ti.appendChild(document.createTextNode(x.column || x.item || "-"));
-        tr.appendChild(ti);
+        tr.appendChild(el("td", "l"));
+        tr.lastChild.appendChild(el("span", "lv " + x.level, x.level === "ERROR" ? "エラー" : "警告"));
+        tr.appendChild(el("td", "i", x.column || x.item || "-"));
         var tm = el("td", "m");
         tm.appendChild(document.createTextNode(x.message));
-        if (x.fix) tm.appendChild(el("span", "m", "→ " + x.fix));
+        if (x.fix) tm.appendChild(el("span", "m-note", "→ " + x.fix));
         tr.appendChild(tm);
         tb.appendChild(tr);
       });
