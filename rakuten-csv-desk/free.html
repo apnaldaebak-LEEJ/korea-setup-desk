@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楽天RMS 商品CSV 無料チェッカー（10行・修正版つき）｜CSV点検デスク</title>
+<meta name="description" content="楽天RMSの商品CSV（normal-item.csv）をアップロード前に点検。先頭10行まで無料でエラー確認と自動修正（Shift_JIS変換・全角数字の正規化・絵文字除去）を行い、修正版CSVを保存できます。データはサーバーに送信しません。">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/najeon-32.png">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/najeon-128.png">
+<link rel="apple-touch-icon" href="assets/najeon-180.png">
+<style>
+:root{
+  --ink:#111a23; --sub:#5d6b78; --line:#e4e9ee; --bg:#fff; --soft:#f7f9fa;
+  --navy:#12283a; --navy-2:#1b3b53; --teal:#0d6e6a; --teal-soft:#eef6f5;
+  --ok:#0e7a53; --warn:#9a5a00; --err:#b3261e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.8;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Meiryo",sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1;letter-spacing:.005em}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+code{background:#f0f3f5;border-radius:4px;padding:1px 5px;font-size:.92em}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(8px);z-index:20}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink);font-size:15px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand img{width:28px;height:28px;border-radius:7px;display:block;box-shadow:0 1px 2px rgba(17,26,35,.22)}
+nav.top{display:flex;gap:20px;align-items:center;font-size:13px}
+nav.top a{color:var(--sub)}
+nav.top a.on{color:var(--ink);font-weight:700}
+nav.top a.cta{padding:7px 13px;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:12.5px}
+nav.top a.cta:hover{background:var(--navy-2);text-decoration:none}
+@media(max-width:680px){nav.top a.on{display:none}}
+
+.hero{padding:52px 0 0}
+.eyebrow{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(25px,3.5vw,34px);line-height:1.45;margin:10px 0 14px;letter-spacing:-.02em;font-weight:800;max-width:720px}
+.lead{font-size:15.5px;color:var(--sub);max-width:700px;margin:0 0 8px}
+.lead strong{color:var(--ink);font-weight:700}
+.facts{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:14px 0 24px}
+.facts span::before{content:"✓";color:var(--teal);font-weight:800;margin-right:5px}
+
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:10px;
+  font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;font-family:inherit;letter-spacing:-.01em}
+.btn.primary{background:var(--navy);color:#fff;border-color:#0b1f2e;box-shadow:0 6px 16px rgba(18,40,58,.16)}
+.btn.primary:hover{background:var(--navy-2)}
+.btn.primary:disabled{opacity:.7;cursor:default}
+.btn.ghost{background:#fff;border-color:#cfd8df;color:var(--ink);font-size:14px;padding:12px 18px}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+.btn.small{padding:10px 16px;font-size:13.5px;border-radius:9px}
+.hint{font-size:12.5px;color:var(--sub)}
+
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff;margin:22px 0 0}
+.drop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px}
+.drop .txt strong{display:block;font-size:14px}
+.drop .txt span{font-size:12.5px;color:var(--sub)}
+.drop.over{border-color:var(--teal);background:var(--teal-soft);border-radius:12px}
+.filebtn{display:inline-flex;align-items:center;padding:9px 15px;border-radius:8px;border:1px solid #cfd8df;
+  background:#fff;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink);white-space:nowrap}
+.filebtn:hover{border-color:var(--teal);color:var(--teal)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+.privacy{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:#245c58;
+  background:#f2f9f8;border:1px solid #d3e8e5;border-radius:10px;padding:12px 15px;margin:14px 0 0;line-height:1.7}
+.privacy b{color:#0a5551}
+
+/* 結果 */
+#result{margin:22px 0 0}
+.hidden{display:none}
+.res{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;
+  box-shadow:0 10px 28px rgba(18,40,58,.06)}
+.res-top{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.pill{font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px}
+.pill.ng{background:#fdecea;color:var(--err);border:1px solid #f2c9c4}
+.pill.ok{background:#e9f7f0;color:var(--ok);border:1px solid #bfe5d2}
+.res-top .file{font-size:12.5px;color:var(--sub);word-break:break-all}
+.res-top .nums{margin-left:auto;display:flex;gap:14px;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.res-top .nums b{color:var(--ink);font-size:13.5px}
+
+.res-body{display:grid;grid-template-columns:1.35fr 1fr;gap:0}
+@media(max-width:780px){.res-body{grid-template-columns:1fr}}
+.res-col{padding:16px 18px}
+.res-col + .res-col{border-left:1px solid var(--line);background:#fbfcfd}
+@media(max-width:780px){.res-col + .res-col{border-left:0;border-top:1px solid var(--line)}}
+.res-col h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.04em;color:var(--sub);font-weight:800}
+
+table.f{width:100%;border-collapse:collapse;font-size:12.5px}
+table.f td{padding:7px 0;border-bottom:1px solid #eef2f5;vertical-align:top}
+table.f tr:last-child td{border-bottom:0}
+table.f td.r{width:44px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+table.f td.i{width:118px;color:var(--ink)}
+.lv{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;margin-right:5px;vertical-align:1px}
+.lv.ERROR{background:#fdecea;color:var(--err)}
+.lv.WARN{background:#fff4e2;color:var(--warn)}
+table.f .m{color:var(--sub);display:block;margin-top:2px;line-height:1.6}
+.fixlist{margin:0;padding:0;list-style:none;font-size:12.5px;color:var(--sub)}
+.fixlist li{padding:6px 0;border-bottom:1px solid #eef2f5;line-height:1.6}
+.fixlist li:last-child{border-bottom:0}
+.fixlist b{color:var(--ink);font-weight:700}
+.fixsum{font-size:13px;color:var(--ink);background:var(--teal-soft);border:1px solid #d5eae7;
+  border-radius:9px;padding:10px 12px;margin:0 0 12px;line-height:1.7}
+.dlrow{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.note-s{font-size:11.5px;color:var(--sub);line-height:1.6}
+
+.paid{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+  padding:15px 18px;border-top:1px solid var(--line);background:#fbfcfd}
+.paid .t{font-size:13px;line-height:1.65}
+.paid .t b{font-size:13.5px}
+.paid .t span{color:var(--sub)}
+
+section{padding:44px 0 0;margin-top:44px;border-top:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 6px;letter-spacing:-.015em;font-weight:800}
+.sub{color:var(--sub);font-size:14px;margin:0 0 20px;max-width:700px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:680px){.twocol{grid-template-columns:1fr;gap:18px}}
+h3.sm{font-size:13px;margin:0 0 8px;letter-spacing:.02em;color:var(--sub);font-weight:800}
+ul.plain{margin:0;padding:0;list-style:none;font-size:13.5px}
+ul.plain li{position:relative;padding-left:18px;margin:7px 0;color:#2e3a45;line-height:1.7}
+ul.plain li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--teal)}
+ul.plain.muted li{color:var(--sub)}
+ul.plain.muted li::before{background:#b9c4cc}
+
+table.price{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.price th,table.price td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.price thead th{background:var(--soft);font-size:12px;color:var(--sub);font-weight:700}
+table.price tbody th{width:34%;font-weight:700}
+table.price tr:last-child th,table.price tr:last-child td{border-bottom:0}
+table.price .jp{font-size:22px;font-weight:800;letter-spacing:-.02em}
+table.price .jp small{font-size:12px;font-weight:600;color:var(--sub);margin-left:3px}
+table.price .d{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:4px}
+.soon{display:inline-block;font-size:11px;font-weight:800;color:#8a5a00;background:#fff4e2;border:1px solid #f0dcc0;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.micro{font-size:12px;color:var(--sub);margin-top:12px;line-height:1.7}
+
+details{border-bottom:1px solid var(--line)}
+details summary{cursor:pointer;font-weight:700;font-size:14px;padding:14px 0;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";color:var(--teal);font-weight:800;margin-right:10px}
+details[open] summary::before{content:"−"}
+details p{margin:0 0 14px;color:var(--sub);font-size:13.5px;line-height:1.75}
+
+.kr{font-size:13px;color:#3a4650;line-height:1.9;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kr p{margin:0 0 8px}
+.kr p:last-child{margin:0}
+footer.site{background:#0e1b25;color:#9fb0bd;padding:28px 0 40px;font-size:12.5px;margin-top:44px}
+footer.site .wrap{display:flex;flex-direction:column;gap:7px}
+footer.site a{color:#cfe3e1}
+footer.site .fb{display:flex;align-items:center;gap:9px;color:#fff;font-weight:700;font-size:14px;margin-bottom:2px}
+footer.site .fb img{width:24px;height:24px;border-radius:6px;display:block}
+footer.site .dim{color:#6f8393}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/najeon-48.png" width="28" height="28" alt="">CSV点検デスク</a>
+    <nav class="top">
+      <a href="free.html" class="on">無料チェック</a>
+      <a href="#price">料金</a>
+      <a class="cta" href="./#contact">相談する</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">楽天RMS 商品CSV（normal-item.csv）</div>
+    <h1>アップロード前に、エラーを見つけて直す。</h1>
+    <p class="lead">
+      文字コード・列ずれ・必須項目・バイト数・絵文字・危険なタグを自動で点検し、直せるものは直します。
+      <strong>先頭10行までは無料で、修正版CSV（Shift_JIS）まで保存できます。</strong>
+    </p>
+    <div class="facts">
+      <span>登録不要</span>
+      <span>データは送信しません</span>
+      <span>10行まで無料</span>
+      <span>オフライン版あり</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="trySampleA" type="button">サンプルで今すぐ試す</button>
+      <a class="btn ghost" href="rakuten-csv-checker-free.html" download>オフライン版をダウンロード</a>
+    </div>
+    <p class="hint">サンプルは架空の商品データです。ダウンロード・入力は不要で、1クリックで結果が出ます。</p>
+
+    <div class="panel">
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="CSVファイルを選ぶ">
+        <div class="txt">
+          <strong>お手元のCSVで試す</strong>
+          <span>ここにドラッグ＆ドロップ（.csv / .txt、8MBまで）</span>
+        </div>
+        <label class="filebtn" for="fileInput">ファイルを選ぶ</label>
+        <input type="file" id="fileInput" accept=".csv,.txt,text/csv">
+      </div>
+    </div>
+
+    <div class="privacy">
+      <span>🔒</span>
+      <span><b>CSVはこのブラウザの中で処理します。</b>サーバーへの送信・保存・解析は行いません（通信も発生しません）。ページを閉じれば結果は消えます。</span>
+    </div>
+
+    <div id="result" class="hidden" aria-live="polite"></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>何をしてくれるか</h2>
+    <p class="sub">RMSの取込でよく起きる崩れ方に絞って点検します。自動で直せるものと、判断が必要で報告だけするものを分けています。</p>
+    <div class="twocol">
+      <div>
+        <h3 class="sm">自動で直す（修正版CSVに反映）</h3>
+        <ul class="plain">
+          <li>文字コードを Shift_JIS に変換</li>
+          <li>全角数字・桁区切り・通貨記号を半角数字に</li>
+          <li>絵文字・Shift_JISで扱えない文字を除去</li>
+          <li>script / iframe / on〜属性などのタグを除去</li>
+          <li>商品管理番号・SKU番号・日時の形式を正規化</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sm">報告のみ（自動では直さない）</h3>
+        <ul class="plain muted">
+          <li>列数が合わない行（値の位置がずれるため）</li>
+          <li>必須項目の空欄（正しい値は店舗様の判断）</li>
+          <li>商品名255バイトなどの上限超過</li>
+          <li>商品行・SKU行の並びや重複</li>
+        </ul>
+      </div>
+    </div>
+    <p class="micro">ジャンルごとの必須商品属性など、RMSにログインしないと確認できない項目は判定しません（有料版でも「要確認」として区別します）。楽天グループの公式サービスではなく、取込結果を保証するものではありません。</p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2>料金</h2>
+    <p class="sub">無料版で10行分の「確認と修正」を試し、うまくいけば全50行の修正完了本を依頼できます。</p>
+    <table class="price">
+      <thead><tr><th></th><th>内容</th><th>価格</th></tr></thead>
+      <tbody>
+        <tr>
+          <th>無料チェッカー<span class="soon">このページ</span></th>
+          <td>
+            <div>先頭10行の点検レポート</div>
+            <div class="d">自動修正を反映した修正版CSV（Shift_JIS）の保存つき。オフライン版も同じ10行まで。</div>
+          </td>
+          <td class="jp">0<small>円</small></td>
+        </tr>
+        <tr>
+          <th>体験パック<span class="soon">準備中</span></th>
+          <td>
+            <div><strong>50行の修正完了本の納品＋再点検1回</strong></div>
+            <div class="d">文字コード変換・自動修正を反映した状態でお渡しします。1商品あたり約40円（商品登録代行の一般的な相場より小さく試せます）。</div>
+          </td>
+          <td class="jp">1,980<small>円</small></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="micro">
+      体験パックは準備中のため、現在このページからお支払いは発生しません。販売開始時に正式な価格と特定商取引法に基づく表記を掲載します。
+      個人情報（氏名・住所・電話番号・注文情報・カード情報）を含むCSVはお預かりしません。
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <details><summary>アップロードしたCSVはどこかに送られますか？</summary>
+      <p>いいえ。点検と修正はすべてこのページのブラウザ内で行い、ファイルを送信する通信はありません。結果はページを閉じると消えます。</p></details>
+    <details><summary>無料版の修正版CSVをそのままRMSに登録できますか？</summary>
+      <p>先頭10行だけのファイルなので、全商品を登録する用途には足りません。書き出し形式の確認や、10行分の試験登録に使うのがおすすめです。全行が必要な場合は体験パック（準備中）をご利用ください。</p></details>
+    <details><summary>「10行」はどう数えますか？</summary>
+      <p>ヘッダーを除いたデータ行で数えます。SKU対応版は1商品が複数行になるため、10行目で商品の途中になる場合は、その商品の行までを表示します。</p></details>
+    <details><summary>旧形式（item.csv / select.csv）でも見てもらえますか？</summary>
+      <p>このページは SKU対応版の <code>normal-item.csv</code> を対象にしています。旧形式は列構成が違うため、そのままの変換は行いません。</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>한국어 요약</h2>
+    <div class="kr">
+      <p>라쿠텐 RMS 상품 CSV(normal-item.csv)를 업로드 전에 점검하고, 고칠 수 있는 부분은 고친 <strong>수정본 CSV</strong>로 만들어 줍니다. 파일은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.</p>
+      <p>무료 버전은 <strong>앞 10행까지</strong> 점검 + 자동수정(Shift_JIS 변환·전각 숫자 정규화·이모지 제거·태그 제거) + 수정본 저장까지 가능합니다. 50행 전체 수정 완료본과 재점검 1회는 체험팩(1,980엔 예정, 준비 중)에서 제공합니다.</p>
+      <p style="color:#6b7686;font-size:12.5px">※ 라쿠텐 공식 서비스가 아니며, 업로드 결과를 보장하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fb"><img src="assets/najeon-48.png" alt="" width="24" height="24">CSV点検デスク</div>
+    <div>楽天RMS 商品CSV アップロード前点検／お問い合わせ：<a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a></div>
+    <div>公開されている仕様をもとにした事前点検ツールです。楽天市場の公式チェックではなく、取込結果を保証するものではありません。</div>
+    <div class="dim">楽天、楽天市場、RMSは楽天グループ株式会社の商標または登録商標です。本サービスは楽天グループとは関係ありません。© 2026 CSV点検デスク</div>
+  </div>
+</footer>
+
+<script src="checker-core.js"></script>
+<script>
+(function () {
+  "use strict";
+  var FREE_ROWS = 10;
+  var MAX_BYTES = 8 * 1024 * 1024;
+  var LOG_LABELS = {
+    unsupported_chars_removed: "絵文字・Shift_JISで扱えない文字を除去",
+    dangerous_tags_removed: "script などのタグを除去",
+    number_normalized: "全角数字・通貨記号を半角数字に",
+    id_normalized: "商品管理番号・SKU番号を半角に",
+    datetime_normalized: "日時を YYYY/MM/DD HH:MM に",
+    control_chars: "制御文字を除去",
+    trimmed: "前後の空白を除去",
+    truncated: "バイト上限に合わせて短縮",
+    rows_not_repaired: "列数が崩れた行（未修復）"
+  };
+  var KIND_LABELS = { removed: "文字を除去", tag_removed: "タグを除去", normalized: "値を正規化", over_limit: "上限超過（未修正）", not_repaired: "列数不一致のため未修復" };
+
+  var resultBox = document.getElementById("result");
+  var drop = document.getElementById("drop");
+  var fileInput = document.getElementById("fileInput");
+  var btnA = document.getElementById("trySampleA");
+  var lastFix = null;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function showMessage(kind, text) {
+    resultBox.classList.remove("hidden");
+    resultBox.innerHTML = "";
+    var box = el("div", "privacy");
+    if (kind === "err") {
+      box.style.background = "#fdf1f0";
+      box.style.borderColor = "#f2cfcb";
+      box.style.color = "#5c2420";
+    }
+    box.appendChild(el("span", null, kind === "err" ? "!" : "i"));
+    var s = el("span");
+    s.textContent = text;
+    box.appendChild(s);
+    resultBox.appendChild(box);
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function downloadFixed() {
+    if (!lastFix) return;
+    var bytes;
+    try {
+      bytes = RakutenCsvCheck.encodeCsvCp932(lastFix.header, lastFix.rows).bytes;
+    } catch (e) {
+      showMessage("err", "修正版CSVの作成に失敗しました。ページを再読み込みしてお試しください。");
+      return;
+    }
+    var blob = new Blob([bytes], { type: "text/csv" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "normal-item_fixed.csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+
+  function render(name, bytes) {
+    var res = RakutenCsvCheck.checkAndFix(bytes, name, FREE_ROWS);
+    var sum = res.summary, fix = res.fix, all = res.findings;
+
+    var shown = [], hidden = 0;
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].row === 0 || all[i].row <= 1 + FREE_ROWS) shown.push(all[i]);
+      else hidden++;
+    }
+
+    resultBox.classList.remove("hidden");
+    resultBox.innerHTML = "";
+    var box = el("div", "res");
+
+    var top = el("div", "res-top");
+    top.appendChild(el("span", "pill " + (sum.errors ? "ng" : "ok"),
+      sum.errors ? ("要修正 " + sum.errors + "件") : "重大なエラーなし"));
+    top.appendChild(el("span", "file", sum.file + "　／　" + sum.encoding));
+    var nums = el("div", "nums");
+    [["行", sum.rows], ["商品", sum.products], ["エラー", sum.errors], ["警告", sum.warnings]].forEach(function (p) {
+      var d = el("span");
+      d.appendChild(document.createTextNode(p[0] + " "));
+      d.appendChild(el("b", null, String(p[1])));
+      nums.appendChild(d);
+    });
+    top.appendChild(nums);
+    box.appendChild(top);
+
+    var body = el("div", "res-body");
+
+    /* 左：指摘一覧 */
+    var left = el("div", "res-col");
+    left.appendChild(el("h4", null, "指摘（先頭10行）"));
+    if (shown.length) {
+      var table = el("table", "f");
+      var tb = el("tbody");
+      shown.slice(0, 14).forEach(function (x) {
+        var tr = el("tr");
+        tr.appendChild(el("td", "r", x.row ? String(x.row) : "全体"));
+        var ti = el("td", "i");
+        ti.appendChild(el("span", "lv " + x.level, x.level === "ERROR" ? "エラー" : "警告"));
+        ti.appendChild(document.createTextNode(x.column || x.item || "-"));
+        tr.appendChild(ti);
+        var tm = el("td");
+        tm.appendChild(document.createTextNode(x.message));
+        if (x.fix) tm.appendChild(el("span", "m", "→ " + x.fix));
+        tr.appendChild(tm);
+        tb.appendChild(tr);
+      });
+      table.appendChild(tb);
+      left.appendChild(table);
+      if (shown.length > 14) left.appendChild(el("p", "note-s", "ほか " + (shown.length - 14) + " 件（先頭10行内）"));
+    } else {
+      left.appendChild(el("p", "note-s", "先頭10行では指摘事項はありませんでした。"));
+    }
+    if (hidden) {
+      left.appendChild(el("p", "note-s", "11行目以降にも " + hidden + " 件の指摘があります（無料版では非表示）。"));
+    }
+    body.appendChild(left);
+
+    /* 右：自動修正 */
+    var right = el("div", "res-col");
+    right.appendChild(el("h4", null, "自動修正した結果（先頭10行）"));
+    var changed = fix ? fix.details : [];
+    var logKeys = fix ? Object.keys(fix.log) : [];
+    var summaryText = [];
+    if (sum.encoding !== "Shift_JIS (cp932)" && sum.encoding !== "ASCII互換 (Shift_JISとして読込)") {
+      summaryText.push("文字コード " + sum.encoding + " → Shift_JIS");
+    }
+    logKeys.forEach(function (k) {
+      if (LOG_LABELS[k]) summaryText.push(LOG_LABELS[k] + "（" + fix.log[k] + "件）");
+    });
+    if (!summaryText.length) {
+      summaryText.push("10行分の確認が終わりました。自動修正が必要な箇所はありませんでした。");
+    }
+    var fs = el("p", "fixsum");
+    fs.textContent = summaryText.join(" ／ ");
+    right.appendChild(fs);
+
+    var detailShown = changed.filter(function (d) { return d.kind !== "over_limit"; }).slice(0, 5);
+    if (detailShown.length) {
+      var ul = el("ul", "fixlist");
+      detailShown.forEach(function (d) {
+        var li = el("li");
+        var b = el("b", null, d.row + "行目 " + d.name);
+        li.appendChild(b);
+        var t = KIND_LABELS[d.kind] || "修正";
+        if (d.kind === "normalized" && d.extra) t = d.extra;
+        li.appendChild(document.createTextNode("　" + t));
+        ul.appendChild(li);
+      });
+      right.appendChild(ul);
+    }
+
+    var dl = el("div", "dlrow");
+    var b2 = el("button", "btn primary small", "修正版CSV（先頭10行・Shift_JIS）を保存");
+    b2.type = "button";
+    b2.addEventListener("click", downloadFixed);
+    dl.appendChild(b2);
+    dl.appendChild(el("span", "note-s", fix && fix.truncated
+      ? "先頭10行のみのファイルです。全行が必要な場合は体験パック（準備中）をご利用ください。"
+      : "このファイルの全行（" + (fix ? fix.total : 0) + "行）を修正しました。"));
+    if (fix) {
+      lastFix = { header: fix.header, rows: fix.rows };
+    } else {
+      lastFix = null;
+    }
+    right.appendChild(dl);
+    body.appendChild(right);
+    box.appendChild(body);
+
+    var paid = el("div", "paid");
+    var t = el("div", "t");
+    t.appendChild(el("b", null, "全行（50行まで）の修正完了本が必要な場合"));
+    t.appendChild(document.createElement("br"));
+    t.appendChild(el("span", null, "体験パック・1,980円（予定・準備中）：50行の修正完了本＋再点検1回。今はお支払いは発生しません。"));
+    paid.appendChild(t);
+    var mail = el("a", "btn ghost small", "メールで相談する");
+    mail.href = "mailto:apnal.daebak@gmail.com?subject=" + encodeURIComponent("CSV点検の相談（無料チェッカー利用）") +
+      "&body=" + encodeURIComponent("CSV点検デスク ご担当者さま\n\n無料チェッカーで10行分を確認しました。全行（50行まで）の修正完了本について相談したいです。\n\n・店舗名（任意）：\n・データ行数：\n・困っている症状（例：文字化けする／列数が合わない）：\n");
+    paid.appendChild(mail);
+    box.appendChild(paid);
+
+    resultBox.appendChild(box);
+    resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function runSample(which) {
+    var s = RakutenCsvCheck.samples[which];
+    try {
+      render(s.name, s.bytes());
+    } catch (e) {
+      showMessage("err", "サンプルの読み込みに失敗しました。ページを再読み込みしてお試しください。");
+    }
+  }
+
+  function handleFile(file) {
+    if (!file) return;
+    if (file.size > MAX_BYTES) {
+      showMessage("err", "ファイルが大きすぎます（8MBまで）。CSVを分割してお試しください。");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onerror = function () {
+      showMessage("err", "ファイルを読み取れませんでした。別のファイルでお試しください。");
+    };
+    reader.onload = function () {
+      var bytes = new Uint8Array(reader.result);
+      if (!bytes.length) { showMessage("err", "ファイルが空です。"); return; }
+      try {
+        render(file.name, bytes);
+      } catch (e) {
+        showMessage("err", "点検中にエラーが発生しました。CSVファイルかご確認ください。");
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  btnA.addEventListener("click", function () {
+    btnA.disabled = true;
+    var before = btnA.textContent;
+    btnA.textContent = "点検中…";
+    setTimeout(function () {
+      runSample("a");
+      btnA.disabled = false;
+      btnA.textContent = before;
+    }, 30);
+  });
+
+  fileInput.addEventListener("change", function () {
+    if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+  });
+
+  ["dragenter", "dragover"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave", "drop"].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function (e) {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  drop.addEventListener("click", function (e) {
+    if (e.target === drop) fileInput.click();
+  });
+  drop.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+  });
+})();
+</script>
+</body>
+</html>
