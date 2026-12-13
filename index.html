@@ -164,6 +164,16 @@ footer h5{color:#fff;font-size:14px;margin:0 0 8px;letter-spacing:.02em}
 footer p{margin:0 0 8px}
 .disclaimer{margin-top:26px;padding-top:20px;border-top:1px solid #26303a;color:#94a1ad;font-size:12.8px;line-height:1.7}
 .banner{background:var(--warn-bg);color:#7a4f04;border-bottom:1px solid #f3e2b8;font-size:14px;padding:9px 0}
+.banner a{color:#7a4f04;font-weight:700}
+.acct-box{background:#fff;border:1px solid #cfd6de;border-radius:10px;padding:14px 16px;margin:14px 0}
+.acct{font-family:var(--mono);font-size:23px;font-weight:700;letter-spacing:.02em;margin-top:2px}
+.pay-tbl{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.pay-tbl td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.pay-tbl td:last-child{text-align:right;white-space:nowrap}
+.pay-steps{margin:16px 0 0;padding-left:20px;color:var(--ink-2);font-size:15px}
+.pay-steps li{margin:8px 0}
+.fraud{margin-top:18px;background:var(--bad-bg);border:1px solid #f5c2bd;color:#7a1c15;border-radius:10px;padding:12px 14px;font-size:14px}
+.fraud b{color:#7a1c15}
 </style>
 </head>
 <body>
@@ -173,6 +183,7 @@ footer p{margin:0 0 8px}
     <a class="brand" href="#top"><span class="logo">KS</span> Korea Setup Desk</a>
     <nav class="links">
       <a href="#offers">Services</a>
+      <a href="#pay">Pay</a>
       <a href="#sample">Sample</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
@@ -184,6 +195,11 @@ footer p{margin:0 0 8px}
     </div>
   </div>
 </header>
+
+<div class="banner"><div class="wrap" style="text-align:center">
+  <span class="L" data-l="en">Korean bank transfer is open now — 토스뱅크 <b>1000-3749-9281</b> · <a href="#pay">how to pay</a></span>
+  <span class="L" data-l="ko">국내 계좌이체로 바로 결제할 수 있습니다 — 토스뱅크 <b>1000-3749-9281</b> · <a href="#pay">결제 방법</a></span>
+</div></div>
 
 <main id="top">
 
@@ -274,6 +290,7 @@ footer p{margin:0 0 8px}
           <li>Official links: Hi Korea, NHIS, mobile ID, 1345</li>
         </ul>
         <div class="note">PDF + printable checklist · delivered by email within 2 hours (09:00–23:00 KST)</div>
+        <a class="btn btn-ghost pick" data-service="Korea Setup Kit" href="#start" style="width:100%;margin-top:14px">Order by email — ₩19,000 / $14</a>
       </div>
 
       <!-- LEASE CHECK -->
@@ -290,6 +307,7 @@ footer p{margin:0 0 8px}
           <li>JP / CN / VI summary line on request, no extra charge</li>
         </ul>
         <div class="note">24h standard · +$10 for 12h express · deposits up to ₩100,000,000</div>
+        <a class="btn btn-primary pick" data-service="Lease &amp; Deposit Check" href="#start" style="width:100%;margin-top:14px">Order by email — ₩33,000 / $24</a>
       </div>
 
       <!-- BUNDLE -->
@@ -304,6 +322,7 @@ footer p{margin:0 0 8px}
           <li>Priority queue (same 24h clock, placed first)</li>
         </ul>
         <div class="note">Best value if you're signing a lease within the next month.</div>
+        <a class="btn btn-ghost pick" data-service="Full Start (both)" href="#start" style="width:100%;margin-top:14px">Order by email — ₩44,000 / $32</a>
       </div>
     </div>
 
@@ -333,9 +352,84 @@ footer p{margin:0 0 8px}
     </div>
 
     <p class="tiny muted" style="margin-top:14px">
-      <span class="L" data-l="en">Prices in USD. Approx. ₩19,000 / ₩33,000 / ₩44,000 at card rates; your bank sets the final amount. Payments are processed by Gumroad (card, Apple Pay, PayPal) — Gumroad is the merchant of record and handles taxes.</span>
-      <span class="L" data-l="ko">가격은 미국 달러 기준입니다. 카드 환율에 따라 약 19,000원 / 33,000원 / 44,000원 수준이며 최종 금액은 카드사가 정합니다. 결제는 Gumroad(카드·Apple Pay·PayPal)로 처리되고, 판매자(Merchant of Record)는 Gumroad입니다.</span>
+      <span class="L" data-l="en">By Korean bank transfer you send a fixed KRW amount — ₩19,000 / ₩33,000 / ₩44,000, express +₩14,000 — so no exchange-rate surprise. Card checkout in USD (Gumroad: card, Apple Pay, PayPal) is being switched on; there Gumroad is the merchant of record and handles taxes.</span>
+      <span class="L" data-l="ko">국내 계좌이체는 원화 고정 금액입니다 — 19,000원 / 33,000원 / 44,000원, 긴급 +14,000원. 환율 변동이 없습니다. 카드 결제(달러, Gumroad: 카드·Apple Pay·PayPal)는 연결 중이며, 카드 결제 시 판매자(Merchant of Record)는 Gumroad입니다.</span>
     </p>
+  </div>
+</section>
+
+<!-- ================= PAY ================= -->
+<section id="pay" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="L" data-l="en">
+      <h2>How to pay — the Korean account works today</h2>
+      <p class="muted" style="max-width:66ch">Card checkout through Gumroad (card, Apple Pay, PayPal) is still being connected. Until it opens, pay by <b>Korean bank transfer</b>: no international card needed, no exchange-rate surprise, and a transfer record on your side.</p>
+    </div>
+    <div class="L" data-l="ko">
+      <h2>결제 방법 — 국내 계좌는 지금 바로 됩니다</h2>
+      <p class="muted" style="max-width:66ch">Gumroad 카드 결제(카드·Apple Pay·PayPal)는 아직 연결 중입니다. 그 전까지는 <b>국내 계좌이체</b>로 결제하세요 — 해외결제 카드가 필요 없고, 환율 변동이 없으며, 보내신 쪽에 이체 기록이 남습니다.</p>
+    </div>
+
+    <div class="grid g2" style="margin-top:24px">
+
+      <div class="card hi">
+        <span class="badge">Open now</span>
+        <h3><span class="L" data-l="en">Korean bank transfer</span><span class="L" data-l="ko">국내 계좌이체</span></h3>
+
+        <div class="acct-box">
+          <div class="tiny muted">Toss Bank · 토스뱅크</div>
+          <div class="acct" id="acct-no">1000-3749-9281</div>
+          <div class="tiny muted" style="margin-top:6px">
+            <span class="L" data-l="en">We send the account-holder name in the confirmation email, so you can check it against the name your banking app shows before you send.</span>
+            <span class="L" data-l="ko">예금주 이름은 회신 메일로 알려 드립니다. 송금 전에 은행 앱에 표시되는 예금주가 그 이름과 같은지 확인하세요.</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost" type="button" id="acct-copy" onclick="copyAcct()" style="padding:9px 14px;font-size:14px">Copy number / 계좌번호 복사</button>
+
+        <table class="pay-tbl">
+          <tbody>
+            <tr><td>Korea Setup Kit</td><td><b>₩19,000</b></td></tr>
+            <tr><td>Lease &amp; Deposit Check</td><td><b>₩33,000</b></td></tr>
+            <tr><td>Full Start <span class="muted">(both)</span></td><td><b>₩44,000</b></td></tr>
+            <tr><td>Express 12h <span class="muted">(add-on)</span></td><td><b>+₩14,000</b></td></tr>
+          </tbody>
+        </table>
+
+        <ol class="pay-steps">
+          <li><span class="L" data-l="en">Send the form below, or email the product name and your details. You get back an order number, the exact amount and the account-holder name.</span><span class="L" data-l="ko">아래 신청서를 보내거나 상품명과 인적사항을 메일로 보내세요. 주문번호·정확한 금액·예금주 이름을 회신합니다.</span></li>
+          <li><span class="L" data-l="en">Transfer the amount, then reply with the sender name, time and amount — a screenshot is fine.</span><span class="L" data-l="ko">금액을 이체한 뒤 보낸 사람 이름·시각·금액을 회신해 주세요. 캡처도 됩니다.</span></li>
+          <li><span class="L" data-l="en">We start when your documents arrive. The 24-hour clock does not run while you wait for the landlord.</span><span class="L" data-l="ko">서류가 도착하면 시작합니다. 집주인을 기다리는 시간은 24시간에 넣지 않습니다.</span></li>
+        </ol>
+
+        <a class="btn btn-primary" href="mailto:apnal.daebak@gmail.com?subject=Order%20%E2%80%94%20Korea%20Setup%20Desk&body=Product%3A%20%0D%0AName%3A%20%0D%0AEmail%3A%20%0D%0ACountry%3A%20%0D%0AKorean%20level%3A%20%0D%0ASigning%20date%3A%20%0D%0ANotes%3A%20%0D%0A%0D%0APayment%3A%20Korean%20bank%20transfer%20%28Toss%201000-3749-9281%29" style="width:100%;margin-top:18px">
+          <span class="L" data-l="en">Email my order now</span><span class="L" data-l="ko">지금 메일로 주문하기</span>
+        </a>
+        <div class="tiny muted" style="margin-top:10px">
+          <span class="L" data-l="en">Opens your mail app with the fields filled in. Replies within one business day (KST).</span>
+          <span class="L" data-l="ko">메일 앱에 내용이 채워집니다. 영업일 1일 내 회신합니다(한국 시간).</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="L" data-l="en">Card · Apple Pay · PayPal</span><span class="L" data-l="ko">카드 · Apple Pay · PayPal</span></h3>
+        <p class="muted small"><span class="L" data-l="en">Through Gumroad checkout. It needs the store's payout account verified first, so card payment opens shortly. Send the form meanwhile and we email the payment link the day it goes live.</span><span class="L" data-l="ko">Gumroad 결제로 처리합니다. 판매자 정산 계좌 확인이 끝나면 곧 열립니다. 그동안 신청서를 보내 주시면 결제 링크가 열리는 날 메일로 보내 드립니다.</span></p>
+        <ul class="muted small">
+          <li><span class="L" data-l="en">USD: $14 / $24 / $32, express +$10. Your card issuer converts to KRW.</span><span class="L" data-l="ko">달러 청구: $14 / $24 / $32, 긴급 +$10. 원화 환산은 카드사가 합니다.</span></li>
+          <li><span class="L" data-l="en">Korean-issued cards work when international payments are enabled (most are by default; some banks need a one-time unlock in the app).</span><span class="L" data-l="ko">해외결제가 열려 있는 국내 카드면 됩니다(대부분 기본 허용, 일부 은행은 앱에서 한 번 해제).</span></li>
+          <li><span class="L" data-l="en">Same refund rule either way: full refund before we start; full refund after delivery if a stated check is missing or the report is unusable.</span><span class="L" data-l="ko">환불 규정은 같습니다. 착수 전 전액 환불, 전달 후 명시한 항목이 빠졌거나 쓸 수 없는 리포트면 전액 환불.</span></li>
+        </ul>
+        <div class="note">
+          <span class="L" data-l="en">Both routes bill the same service. Pick whichever your wallet allows.</span>
+          <span class="L" data-l="ko">어느 쪽으로 결제해도 같은 서비스입니다. 되는 쪽으로 하세요.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fraud">
+      <b><span class="L" data-l="en">Before you send money</span><span class="L" data-l="ko">송금 전 확인</span></b><br>
+      <span class="L" data-l="en">토스뱅크 1000-3749-9281 is the only account we use. We never ask you to pay a different account number, a personal account, or a link sent in a DM or KakaoTalk. If anyone does, or the amount or account-holder name differs from our email, stop and write to <a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a> before you send anything.</span>
+      <span class="L" data-l="ko">저희가 쓰는 계좌는 토스뱅크 1000-3749-9281 하나뿐입니다. 다른 계좌번호나 개인 계좌, DM·카톡으로 받은 링크로 결제를 요구하지 않습니다. 그런 요구를 받거나 금액·예금주가 회신 메일과 다르면, 보내기 전에 <a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a>으로 먼저 확인하세요.</span>
+    </div>
   </div>
 </section>
 
@@ -428,7 +522,7 @@ footer p{margin:0 0 8px}
       <div class="step">
         <div class="n">2</div>
         <h3><span class="L" data-l="en">Pay once</span><span class="L" data-l="ko">한 번 결제</span></h3>
-        <p class="muted small"><span class="L" data-l="en">We email you a Gumroad payment link (card, Apple Pay or PayPal). The 24-hour clock starts when the documents arrive, not when you pay — so a slow landlord doesn't cost you.</span><span class="L" data-l="ko">Gumroad 결제 링크(카드·Apple Pay·PayPal)를 메일로 보내 드립니다. 처리 시간은 결제가 아니라 서류 도착 시점부터 계산합니다.</span></p>
+        <p class="muted small"><span class="L" data-l="en">Korean bank transfer (토스뱅크 1000-3749-9281, fixed KRW amount) now, or a Gumroad card link once it opens. The 24-hour clock starts when the documents arrive, not when you pay — so a slow landlord doesn't cost you.</span><span class="L" data-l="ko">지금은 국내 계좌이체(토스뱅크 1000-3749-9281, 원화 고정 금액), 카드 결제는 열리면 Gumroad 링크로. 처리 시간은 결제가 아니라 서류 도착 시점부터 계산합니다.</span></p>
       </div>
       <div class="step">
         <div class="n">3</div>
@@ -459,7 +553,7 @@ footer p{margin:0 0 8px}
           </div>
           <label style="display:flex;gap:9px;align-items:center;margin-top:12px;font-weight:600;font-size:14.5px">
             <input type="checkbox" id="express" style="accent-color:#134e4a">
-            <span><span class="L" data-l="en">Express: 12-hour report (+$10)</span><span class="L" data-l="ko">긴급: 12시간 내 회신 (+$10)</span></span>
+            <span><span class="L" data-l="en">Express: 12-hour report (+$10 / +₩14,000)</span><span class="L" data-l="ko">긴급: 12시간 내 회신 (+$10 / +14,000원)</span></span>
           </label>
         </fieldset>
 
@@ -514,7 +608,7 @@ footer p{margin:0 0 8px}
           <button class="btn btn-ghost" type="button" id="copy-btn"><span class="L" data-l="en">Copy instead</span><span class="L" data-l="ko">내용 복사</span></button>
         </div>
         <div class="form-msg" id="msg" role="status"></div>
-        <p class="hint"><span class="L" data-l="en">Sending opens your mail app with everything filled in, addressed to apnal.daebak@gmail.com. We reply within one business day (KST) with the document list and a payment link.</span><span class="L" data-l="ko">보내기를 누르면 메일 앱에 내용이 채워집니다(받는 사람 apnal.daebak@gmail.com). 영업일 기준 1일 내 준비 서류 목록과 결제 링크를 회신합니다(한국 시간).</span></p>
+        <p class="hint"><span class="L" data-l="en">Sending opens your mail app with everything filled in, addressed to apnal.daebak@gmail.com. We reply within one business day (KST) with the document list, the amount and how to pay — bank transfer now, card link when it opens.</span><span class="L" data-l="ko">보내기를 누르면 메일 앱에 내용이 채워집니다(받는 사람 apnal.daebak@gmail.com). 영업일 기준 1일 내 준비 서류 목록·금액·결제 방법(지금은 계좌이체, 카드는 열리면 링크)을 회신합니다.</span></p>
       </form>
     </div>
   </div>
@@ -531,7 +625,7 @@ footer p{margin:0 0 8px}
     <div class="L" data-l="en" style="margin-top:18px">
       <details open><summary>Is this legal advice?</summary><p>No. We are not a law firm and we don't represent you. We translate what your documents say, point out clauses that commonly cause trouble, and list questions you can ask in your own conversation with the landlord. We don't write, draft or revise your contract, and we don't act on your behalf. For a dispute, a claim, or anything already in court, use a Korean lawyer — 대한법률구조공단 (132) gives free or low-cost consultation to residents.</p></details>
       <details><summary>Can you help me get a visa or an ARC?</summary><p>We don't file applications, write your personal statements, or advise on your individual immigration case — that is reserved work in Korea. The Korea Setup Kit covers general, publicly documented steps (Hi Korea, 1345, NHIS) so you know what to prepare and in what order. If your case is unusual, immigration offices and 1345 are free and authoritative.</p></details>
-      <details><summary>How do I pay, and can I use a Korean card?</summary><p>Card, Apple Pay or PayPal through Gumroad checkout. Korean-issued cards work as long as international payments are enabled (most are by default; some banks need a one-time unlock in the app). Prices are charged in USD and your card converts to KRW. Gumroad is the merchant of record, so VAT/sales tax is handled at checkout.</p></details>
+      <details><summary>How do I pay, and can I use a Korean card?</summary><p>Two ways. <b>Korean bank transfer now</b> — 토스뱅크 1000-3749-9281, fixed KRW amounts (₩19,000 / ₩33,000 / ₩44,000, express +₩14,000); send the form and we reply with an order number and the account-holder name. <b>Card, Apple Pay or PayPal</b> through Gumroad checkout once it opens — Korean-issued cards work when international payments are enabled (most are by default; some banks need a one-time unlock in the app), charged in USD and converted by your card issuer. Under either route, the bank-transfer account above is the only account we use.</p></details>
       <details><summary>Is my contract safe with you?</summary><p>It's sent by email, reviewed by one person, and deleted within 7 days of delivery — you can ask for earlier deletion. We never publish, resell or share your documents. We don't ask for your resident-number back portion, bank passwords or anything we don't need; mask what you can before sending.</p></details>
       <details><summary>What if the landlord writes the contract after I pay?</summary><p>Send the draft you have — even a photo or a KakaoTalk message. The clock starts when we have the documents, and if the final signed version differs, send it within 7 days and we note the differences at no extra charge.</p></details>
       <details><summary>Do you cover 전세 (jeonse)?</summary><p>Up to ₩100,000,000 deposits, yes. Above that the risk math (and the mortgage priority structure) needs a licensed professional and a title insurance check; we'll tell you honestly and refund if it's beyond what we can responsibly review.</p></details>
@@ -542,7 +636,7 @@ footer p{margin:0 0 8px}
     <div class="L" data-l="ko" style="margin-top:18px">
       <details open><summary>법률 자문인가요?</summary><p>아닙니다. 저희는 법무법인이 아니고 의뢰인을 대리하지 않습니다. 서류에 적힌 내용을 번역하고, 실제로 문제가 되는 조항을 짚고, 집주인과 직접 이야기할 때 쓸 질문 예시를 정리해 드립니다. 계약서 조항을 대신 쓰거나 고쳐 드리지는 않습니다. 분쟁·소송 단계라면 대한법률구조공단(132) 상담을 권합니다.</p></details>
       <details><summary>비자·외국인등록증 발급을 도와주나요?</summary><p>신청 대행, 사유서 작성, 개별 비자 상담은 하지 않습니다(한국에서는 행정사 업무입니다). 정착 키트에는 하이코리아·1345·건강보험 같은 공개 절차와 준비 순서만 담습니다. 예외적인 사안은 출입국·1345가 무료이고 정확합니다.</p></details>
-      <details><summary>결제는 어떻게 하나요? 국내 카드도 되나요?</summary><p>Gumroad 결제로 카드·Apple Pay·PayPal을 씁니다. 해외결제가 열려 있는 국내 카드면 됩니다(대부분 기본 허용, 일부 은행은 앱에서 한 번 해제). 결제는 달러로 청구되고 카드사가 원화로 환산합니다. Gumroad가 판매자로서 부가세를 처리합니다.</p></details>
+      <details><summary>결제는 어떻게 하나요? 국내 카드도 되나요?</summary><p>두 가지입니다. <b>국내 계좌이체는 지금 바로</b> — 토스뱅크 1000-3749-9281, 원화 고정 금액(19,000원 / 33,000원 / 44,000원, 긴급 +14,000원). 신청서를 보내면 주문번호와 예금주 이름을 회신합니다. <b>카드·Apple Pay·PayPal</b>은 Gumroad 결제가 열리면 쓸 수 있고, 해외결제가 열려 있는 국내 카드면 됩니다(일부 은행은 앱에서 한 번 해제). 달러로 청구되고 카드사가 원화로 환산합니다. 어느 쪽이든 저희가 쓰는 계좌는 위 토스뱅크 하나뿐입니다.</p></details>
       <details><summary>계약서는 안전하게 보관되나요?</summary><p>메일로 받아 한 사람이 검토하고, 전달 후 7일 내 폐기합니다(더 빨리 원하시면 요청대로). 게시·판매·공유하지 않습니다. 주민등록번호 뒷자리나 계좌 비밀번호는 요구하지 않으며, 보내기 전에 가릴 수 있는 부분은 가려 주세요.</p></details>
       <details><summary>결제 후에 집주인이 계약서를 주면요?</summary><p>가지고 계신 초안(사진·카톡 캡처도 가능)을 보내 주세요. 처리 시간은 서류가 도착한 때부터 계산합니다. 최종 서명본이 다르면 7일 내 보내 주시면 차이점을 추가 비용 없이 정리해 드립니다.</p></details>
       <details><summary>전세도 되나요?</summary><p>보증금 1억 원까지는 가능합니다. 그 이상은 근저당 구조와 우선변제 계산에 전문가 확인이 필요해, 솔직히 안내하고 환불해 드립니다.</p></details>
@@ -592,6 +686,10 @@ footer p{margin:0 0 8px}
 
 <script>
 /* ---------- config ---------- */
+/* ---------- KRW (bank transfer) ---------- */
+const KRW = {"Korea Setup Kit": 19000, "Lease & Deposit Check": 33000, "Full Start (both)": 44000};
+const KRW_EXPRESS = 14000;
+
 const CONFIG = {
   contactEmail: "apnal.daebak@gmail.com",   // <- 실제 운영 메일로 바꿔 주세요
   paymentUrl: "",                              // <- Gumroad 상품 URL. 비어 있으면 메일 접수로 동작
@@ -619,8 +717,15 @@ function currentPrice(){
   if(document.getElementById("express").checked) p += CONFIG.expressFee;
   return p;
 }
+function currentKrw(){
+  const sel = document.querySelector('input[name="service"]:checked');
+  let k = sel ? (KRW[sel.value] || 0) : 0;
+  if(document.getElementById("express").checked) k += KRW_EXPRESS;
+  return k;
+}
 function paintPrice(){
-  document.getElementById("total").textContent = "$" + currentPrice();
+  const krw = currentKrw();
+  document.getElementById("total").textContent = "$" + currentPrice() + (krw ? " · ₩" + krw.toLocaleString("ko-KR") : "");
   document.querySelectorAll(".radio").forEach(r=>{
     r.classList.toggle("sel", r.querySelector("input").checked);
   });
@@ -629,6 +734,25 @@ document.querySelectorAll('input[name="service"], #express').forEach(el=>{
   el.addEventListener("change", paintPrice);
 });
 paintPrice();
+
+/* ---------- product pick from cards ---------- */
+document.querySelectorAll("a.pick").forEach(function(a){
+  a.addEventListener("click", function(){
+    const v = a.getAttribute("data-service");
+    document.querySelectorAll('input[name="service"]').forEach(function(i){
+      if(i.value === v){ i.checked = true; }
+    });
+    paintPrice();
+  });
+});
+
+/* ---------- copy account ---------- */
+function copyAcct(){
+  const no = "1000-3749-9281";
+  try{ if(navigator.clipboard){ navigator.clipboard.writeText(no); } }catch(e){}
+  const btn = document.getElementById("acct-copy");
+  if(btn){ const old = btn.innerHTML; btn.textContent = "Copied / 복사됨"; setTimeout(function(){ btn.innerHTML = old; }, 1600); }
+}
 
 /* ---------- request text ---------- */
 function buildRequest(){
@@ -640,7 +764,7 @@ function buildRequest(){
     "",
     "Service: " + (sel ? sel.value : "(none selected)"),
     "Express 12h: " + (express ? "yes (+$10)" : "no"),
-    "Total: $" + currentPrice() + " USD",
+    "Total: $" + currentPrice() + " USD / ₩" + currentKrw().toLocaleString("ko-KR") + " by Korean bank transfer",
     "",
     "Name: " + g("f-name"),
     "Email: " + g("f-email"),
