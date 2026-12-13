@@ -53,9 +53,9 @@ h1{font-size:clamp(25px,3.5vw,34px);line-height:1.45;margin:10px 0 14px;letter-s
 .btn.ghost{background:#fff;border-color:#cfd8df;color:var(--ink);font-size:14px;padding:12px 18px}
 .btn.ghost:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
 .btn.small{padding:10px 16px;font-size:13.5px;border-radius:9px}
-.hint{font-size:12.5px;color:var(--sub)}
+.hint{font-size:12.5px;color:var(--sub);margin:4px 0 16px}
 
-.panel{border:1px solid var(--line);border-radius:12px;background:#fff;margin:22px 0 0}
+.panel{border:1px solid var(--line);border-radius:12px;background:#fff;margin:0}
 .drop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 18px}
 .drop .txt strong{display:block;font-size:14px}
 .drop .txt span{font-size:12.5px;color:var(--sub)}
@@ -89,11 +89,12 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 @media(max-width:780px){.res-col + .res-col{border-left:0;border-top:1px solid var(--line)}}
 .res-col h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.04em;color:var(--sub);font-weight:800}
 
-table.f{width:100%;border-collapse:collapse;font-size:12.5px}
+table.f{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
 table.f td{padding:7px 0;border-bottom:1px solid #eef2f5;vertical-align:top}
 table.f tr:last-child td{border-bottom:0}
-table.f td.r{width:44px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
-table.f td.i{width:118px;color:var(--ink)}
+table.f td.r{width:40px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:6px}
+table.f td.i{width:152px;padding-right:10px;color:var(--ink);overflow-wrap:anywhere}
+table.f td.m{overflow-wrap:anywhere}
 .lv{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:4px;margin-right:5px;vertical-align:1px}
 .lv.ERROR{background:#fdecea;color:var(--err)}
 .lv.WARN{background:#fff4e2;color:var(--warn)}
@@ -109,6 +110,13 @@ table.f .m{color:var(--sub);display:block;margin-top:2px;line-height:1.6}
 
 .paid{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
   padding:15px 18px;border-top:1px solid var(--line);background:#fbfcfd}
+@media(max-width:520px){
+  table.f td.i{width:112px}
+  .res-top .nums{width:100%;margin-left:0;justify-content:space-between;gap:8px}
+  .res-col{padding:14px}
+  h1{font-size:24px}
+  .actions .btn{width:100%}
+}
 .paid .t{font-size:13px;line-height:1.65}
 .paid .t b{font-size:13.5px}
 .paid .t span{color:var(--sub)}
@@ -130,7 +138,9 @@ table.price th,table.price td{padding:16px 18px;border-bottom:1px solid var(--li
 table.price thead th{background:var(--soft);font-size:12px;color:var(--sub);font-weight:700}
 table.price tbody th{width:34%;font-weight:700}
 table.price tr:last-child th,table.price tr:last-child td{border-bottom:0}
-table.price .jp{font-size:22px;font-weight:800;letter-spacing:-.02em}
+table.price .jp{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;text-align:right}
+table.price tbody td:last-child{width:118px;text-align:right;white-space:nowrap}
+table.price thead th:last-child{text-align:right}
 table.price .jp small{font-size:12px;font-weight:600;color:var(--sub);margin-left:3px}
 table.price .d{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:4px}
 .soon{display:inline-block;font-size:11px;font-weight:800;color:#8a5a00;background:#fff4e2;border:1px solid #f0dcc0;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
@@ -199,7 +209,9 @@ footer.site .dim{color:#6f8393}
     </div>
 
     <div class="privacy">
-      <span>🔒</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d6e6a" stroke-width="2" stroke-linecap="round" style="flex:0 0 auto;margin-top:4px" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+      </svg>
       <span><b>CSVはこのブラウザの中で処理します。</b>サーバーへの送信・保存・解析は行いません（通信も発生しません）。ページを閉じれば結果は消えます。</span>
     </div>
 
@@ -1370,7 +1382,7 @@ footer.site .dim{color:#6f8393}
         ti.appendChild(el("span", "lv " + x.level, x.level === "ERROR" ? "エラー" : "警告"));
         ti.appendChild(document.createTextNode(x.column || x.item || "-"));
         tr.appendChild(ti);
-        var tm = el("td");
+        var tm = el("td", "m");
         tm.appendChild(document.createTextNode(x.message));
         if (x.fix) tm.appendChild(el("span", "m", "→ " + x.fix));
         tr.appendChild(tm);
