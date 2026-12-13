@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楽天RMS 商品CSV アップロード前点検｜CSV点検デスク</title>
+<meta name="description" content="楽天RMSの商品CSV（normal-item.csv）をアップロード前に点検。文字化け・列ずれ・必須項目・バイト数・SKU行の構造・価格や在庫の形式を確認し、修正版CSVとレポートをお返しします。">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --ink:#15181d; --sub:#5a6472; --line:#e3e7ee; --bg:#ffffff; --soft:#f6f8fb;
+  --accent:#1f4fd8; --accent-soft:#eef2fe; --ok:#0e7a53; --warn:#a35a00; --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.8;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(8px);z-index:10}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.brand .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#1f4fd8,#4c8dff);
+  display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800}
+nav.top{display:flex;gap:18px;font-size:13px;color:var(--sub)}
+nav.top a{color:var(--sub)}
+@media(max-width:640px){nav.top{display:none}}
+
+.hero{padding:56px 0 40px;background:
+  radial-gradient(1000px 300px at 15% -10%, #eef2fe 0%, transparent 60%),var(--bg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--accent);
+  background:var(--accent-soft);border:1px solid #dbe4fd;padding:5px 11px;border-radius:999px;font-weight:600}
+h1{font-size:clamp(26px,4.2vw,40px);line-height:1.4;margin:18px 0 14px;letter-spacing:.01em}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,#d9e3ff 62%)}
+.lead{font-size:16px;color:var(--sub);max-width:720px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:700;
+  font-size:15px;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.primary:hover{background:#1740b4;text-decoration:none}
+.btn.ghost{border-color:#c9d3e6;color:var(--ink);background:#fff}
+.btn.ghost:hover{border-color:#9fb2d6;text-decoration:none}
+.micro{font-size:12px;color:var(--sub);margin-top:12px}
+
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:22px;margin:0 0 8px;letter-spacing:.01em}
+h2 .num{color:var(--accent);font-size:13px;font-weight:700;display:block;letter-spacing:.18em;margin-bottom:6px}
+.sub2{color:var(--sub);font-size:14px;margin:0 0 22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px}
+.card h3{margin:0 0 8px;font-size:15px}
+.card p{margin:0;font-size:13.5px;color:var(--sub)}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--sub)}
+.card li{margin:3px 0}
+
+ul.pain{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.pain li{background:#fff;border:1px solid var(--line);border-left:3px solid #ffb4a8;border-radius:8px;
+  padding:10px 14px;font-size:14px}
+ul.pain li b{font-weight:700}
+ul.pain li span{display:block;color:var(--sub);font-size:12.5px;margin-top:2px}
+
+.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:16px 18px 16px 58px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;
+  border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:800;display:grid;place-items:center;font-size:14px}
+.steps b{display:block;font-size:14.5px}
+.steps span{color:var(--sub);font-size:13.5px}
+
+table.spec{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table.spec th,table.spec td{padding:11px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.spec th{background:var(--soft);font-size:12.5px;color:var(--sub);font-weight:700;white-space:nowrap}
+table.spec tr:last-child td{border-bottom:none}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;margin-right:6px}
+.tag.auto{background:#e6f5ee;color:var(--ok)}
+.tag.manual{background:#fff2e0;color:var(--warn)}
+
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.planbox{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff;position:relative}
+.planbox.feature{border-color:#bcd0ff;box-shadow:0 8px 24px rgba(31,79,216,.07)}
+.planbox .name{font-weight:700;font-size:15px}
+.planbox .price{font-size:28px;font-weight:800;margin:8px 0 2px;letter-spacing:-.01em}
+.planbox .price small{font-size:13px;font-weight:600;color:var(--sub);margin-left:4px}
+.planbox .note{font-size:12px;color:var(--sub)}
+.planbox ul{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
+.planbox .badge{position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;color:var(--accent);
+  background:var(--accent-soft);border:1px solid #d5e0ff;padding:3px 9px;border-radius:999px}
+
+.callout{background:var(--accent-soft);border:1px solid #d7e1fd;border-radius:var(--radius);padding:18px 20px;font-size:14px}
+.callout b{display:block;margin-bottom:4px}
+.warnbox{background:#fffaf2;border:1px solid #f0dcc0;border-radius:var(--radius);padding:16px 18px;font-size:13.5px;color:#5c4a2e}
+.warnbox h3{margin:0 0 6px;font-size:14px;color:#7a5410}
+
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+details p{margin:10px 0 0;color:var(--sub);font-size:13.5px}
+
+.kr{background:#fbfcfe;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:13.5px;color:#39434f}
+.kr b{color:var(--ink)}
+footer.site{border-top:1px solid var(--line);padding:28px 0 48px;font-size:12.5px;color:var(--sub)}
+footer.site .wrap{display:flex;flex-direction:column;gap:8px}
+.footmeta{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><span class="mark">CSV</span>CSV点検デスク</div>
+    <nav class="top">
+      <a href="#about">サービス</a>
+      <a href="#spec">点検項目</a>
+      <a href="#sample">サンプル</a>
+      <a href="#price">料金</a>
+      <a href="#contact">お申し込み</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">楽天RMS 商品CSV（normal-item.csv）専用</span>
+    <h1>CSVをアップロードする前に、<em>エラーの原因を減らす</em>。</h1>
+    <p class="lead">
+      楽天RMSの商品CSV（SKU対応版 <code>normal-item.csv</code>）を、アップロード前に点検します。
+      文字化け（Shift_JIS）・列ずれ・必須項目・バイト数・商品/SKU行の構造・価格や在庫の形式・絵文字まで確認し、
+      自動で直せる箇所を反映した<strong>修正版CSV（Shift_JIS・有料プラン）</strong>と<strong>点検レポート</strong>をお返しします。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#contact">無料サンプル診断（5行まで）</a>
+      <a class="btn ghost" href="#sample">サンプルレポートを見る</a>
+    </div>
+    <p class="micro">現在は無料サンプル診断のみ受付中です（有料プランは準備中。このページからお支払いは発生しません）。<br>
+      無料診断は<strong>エラー一覧のレポートのみ</strong>で、修正版CSVは含みません。楽天公式のサービスではなく、取込結果を保証するものではありません。</p>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2><span class="num">BACKGROUND</span>2027年1月から、CSV一括編集が全店舗の標準機能に</h2>
+    <p class="sub2">楽天市場は2026年9月17日、2027年1月利用分から「CSV商品一括編集機能」を全店舗の標準機能として無料提供すると発表しました（従来は月額1万円・税別の有料オプション）。CSVで商品を一括編集する店舗が増える可能性がある一方、CSVの作り方で迷う場面も出てきます。</p>
+    <div class="callout" style="margin-bottom:16px">
+      <b>はじめてCSVを使う店舗ほど、アップロード前の確認が効きます</b>
+      <span>文字コード・列ずれ・行構造のミスは、アップロード後にエラー行として返ってくることがあります。事前に点検しておくと、原因調査の時間を減らせます。</span>
+    </div>
+    <p class="micro">出典：<a href="https://www.rakuten.co.jp/ec/sellinjapan/ichiba_notice_202608/" target="_blank" rel="noopener">楽天グループ「楽天市場の新たな取り組みと基本出店料（月額出店料）改定について」（2026年9月17日）</a>／<a href="https://www.nikkei.com/article/DGXZQOUC178EI0X10C26A9000000/" target="_blank" rel="noopener">日本経済新聞（2026年9月17日）</a>／<a href="https://www.itmedia.co.jp/news/article/2609/18/2000001608/" target="_blank" rel="noopener">ITmedia（2026年9月18日）</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">PROBLEM</span>よくある「CSVで止まる」原因</h2>
+    <p class="sub2">RMSの一括登録は、CSVの作り方でつまずきやすいいくつかのポイントがあります。事前に点検すると、差し戻しの手戻りを減らせます。</p>
+    <ul class="pain">
+      <li><b>文字コードがUTF-8のまま</b><span>Excelの「CSV UTF-8」で保存すると、Shift_JIS指定の取込で文字化け・エラーになります。</span></li>
+      <li><b>「項目数が合っていません」</b><span>商品説明文にカンマや改行が入り、列がずれる代表的なエラーです。</span></li>
+      <li><b>商品名が規定バイトを超えている</b><span>全角文字は1文字2バイトとして数えるため、見た目の文字数より早く上限に達します。</span></li>
+      <li><b>絵文字・機種依存文字が混ざっている</b><span>取込時に除去・変換・エラー終了のいずれかになり、原因が分かりにくいことがあります。</span></li>
+      <li><b>商品行とSKU行の組み合わせミス</b><span>SKU対応版は1商品が複数行。行の種類を間違えると別商品として扱われたり、エラーになります。</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">HOW IT WORKS</span>3ステップで完了</h2>
+    <p class="sub2">CSVをメールに添付してお送りください。点検と修正はローカル環境で行い、結果だけをお返しします。</p>
+    <ol class="steps">
+      <li><b>CSVを送る</b><span>RMSからダウンロードしたCSV、または作成中のCSVをメール添付で。店舗名や商品数をお知らせください。</span></li>
+      <li><b>点検・修正</b><span>文字コード、列数、必須項目、バイト数、行構造、価格・在庫の形式をチェック。自動で直せるものは修正します。</span></li>
+      <li><b>レポートと修正版を受け取る</b><span>エラー一覧（行・項目・修正案）と、Shift_JISの修正版CSVをお返しします。取込結果の確認はRMS側でお願いします。</span></li>
+    </ol>
+    <p class="micro">返送は通常24時間以内を目標にしています（混雑時は前後することがあります）。</p>
+  </div>
+</section>
+
+<section id="spec">
+  <div class="wrap">
+    <h2><span class="num">CHECK ITEMS</span>点検する項目</h2>
+    <p class="sub2">公開されている仕様と現場でよく起きる崩れ方をもとに点検します。自動で直せるものは修正版に反映します。</p>
+    <table class="spec">
+      <thead><tr><th>項目</th><th>内容</th><th>対応</th></tr></thead>
+      <tbody>
+        <tr><td>文字コード</td><td>Shift_JIS（cp932）か、BOM付きUTF-8か、読めないバイト列がないか</td><td><span class="tag auto">自動修正</span>Shift_JISに変換</td></tr>
+        <tr><td>列数・列ずれ</td><td>ヘッダーとの列数一致、空の行・余分な列</td><td><span class="tag manual">報告</span>列がずれた行は自動修正せず、修正箇所をご案内</td></tr>
+        <tr><td>必須項目</td><td>商品管理番号・商品名・ジャンルID・SKU管理番号・販売価格・在庫数など</td><td><span class="tag manual">報告</span>正しい値は店舗様にご確認いただきます</td></tr>
+        <tr><td>バイト数</td><td>商品名255・キャッチコピー174・説明文10,240など、Shift_JIS換算</td><td><span class="tag manual">報告</span>短縮案を提示（自動短縮はご依頼時のみ）</td></tr>
+        <tr><td>商品・SKU行の構造</td><td>商品レベル／商品オプションレベル／SKUレベルの判定、SKUの重複・分断</td><td><span class="tag manual">報告</span>行の組み替え案を提示</td></tr>
+        <tr><td>価格・在庫の形式</td><td>全角数字、桁区切り、通貨記号、有効範囲かどうか</td><td><span class="tag auto">自動修正</span>半角数字に正規化（範囲外は報告のみ）</td></tr>
+        <tr><td>日時</td><td>販売期間などの書式（秒指定はエラー）</td><td><span class="tag auto">自動修正</span>YYYY/MM/DD HH:MM</td></tr>
+        <tr><td>使用できない文字</td><td>絵文字、Shift_JISで扱えない文字、制御文字</td><td><span class="tag auto">自動修正</span>除去（除去した文字はレポートに記載）</td></tr>
+        <tr><td>危険なHTML</td><td>script・iframe・form・on〜属性など</td><td><span class="tag auto">自動修正</span>除去（変更点はレポートに記載）</td></tr>
+        <tr><td>画像パス</td><td>拡張子がgif/jpg/pngか</td><td><span class="tag manual">報告</span></td></tr>
+      </tbody>
+    </table>
+    <p class="micro">ジャンルごとの必須商品属性など、公式マニュアル（RMSログインが必要）でしか確認できない項目は「要確認」としてレポートに記載します。判断できない項目を「問題なし」と扱うことはしません。</p>
+  </div>
+</section>
+
+<section id="sample">
+  <div class="wrap">
+    <h2><span class="num">SAMPLE REPORT</span>実際の出力イメージ</h2>
+    <p class="sub2">架空の店舗データ（20商品・うち10商品にわざと不備を入れたもの）を点検したサンプルです。数値・商品名はすべてサンプル用です。</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>点検前 → 点検後</h3>
+        <p>ヘッダーを除く41行・20商品を点検し、13件のエラーを検出。うち自動で直せる7件を修正版に反映し、手作業が必要な6件は行番号と修正案をレポートに記載しています。</p>
+        <ul>
+          <li>文字コード UTF-8 → Shift_JIS へ変換</li>
+          <li>全角数字・通貨記号の正規化</li>
+          <li>絵文字・scriptタグの除去</li>
+          <li>列ずれ行は自動修正せず、そのまま報告</li>
+          <li>変更した箇所は変換レポートに全て記載</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>サンプルレポート（HTML）</h3>
+        <p>行番号・項目・内容・修正案を一覧にしたレポートです。</p>
+        <p style="margin-top:12px">
+          <a class="btn ghost" href="sample-report.html">サンプル点検レポートを開く</a>
+        </p>
+        <p class="micro" style="margin-top:10px">※架空データのため、実在の商品・店舗・個人情報は含まれていません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2><span class="num">PRICING</span>料金</h2>
+    <p class="sub2">現在は<strong>無料サンプル診断（5行まで）</strong>のみ受付中です。以下は販売開始時の予定価格で、いまは請求されません。</p>
+    <div class="plan">
+      <div class="planbox">
+        <div class="name">無料サンプル診断</div>
+        <div class="price">0<small>円</small></div>
+        <div class="note">ヘッダーを除く5行まで／1ファイル</div>
+        <ul>
+          <li>エラー一覧レポート</li>
+          <li>修正版CSVは対象外</li>
+          <li>メールで返送</li>
+        </ul>
+      </div>
+      <div class="planbox feature">
+        <span class="badge">準備中</span>
+        <div class="name">体験パック（予定）</div>
+        <div class="price">1,980<small>円</small></div>
+        <div class="note">ヘッダーを除く50行まで／1ファイル</div>
+        <ul>
+          <li>点検レポート</li>
+          <li>修正版CSV（Shift_JIS）</li>
+          <li>1回の再点検つき</li>
+        </ul>
+      </div>
+      <div class="planbox">
+        <div class="name">スタンダード（予定）</div>
+        <div class="price">5,980<small>円</small></div>
+        <div class="note">300行まで／1ファイル</div>
+        <ul>
+          <li>点検レポート</li>
+          <li>修正版CSV（Shift_JIS）</li>
+          <li>再点検2回まで</li>
+        </ul>
+      </div>
+    </div>
+    <p class="micro">表示価格は税込・予定価格です。販売開始時に正式な価格と特定商取引法に基づく表記を掲載します。</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2><span class="num">CONTACT</span>無料サンプル診断のお申し込み</h2>
+    <div class="callout">
+      <b>メールでお送りください</b>
+      <span>宛先：<a href="mailto:apnal.daebak@gmail.com?subject=%E7%84%A1%E6%96%99%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E8%A8%BA%E6%96%AD%E3%81%AE%E4%BE%9D%E9%A0%BC">apnal.daebak@gmail.com</a><br>
+      件名：「無料サンプル診断の依頼」／本文：店舗名（任意）・行数・困っている症状（例：文字化けする）</span>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="warnbox">
+        <h3>送らないでください</h3>
+        お客様の氏名・住所・電話番号・メールアドレス・注文情報・カード情報など、個人情報を含むCSVは送らないでください。商品情報だけのファイルでお願いします。
+      </div>
+      <div class="warnbox">
+        <h3>データの扱い</h3>
+        お預かりしたファイルは<strong>点検と修正の目的にのみ</strong>使い、返送後すみやかに削除します（遅くとも7日以内）。<br>
+        やり取りはメールで行うため、当方のメールボックスおよびメール事業者の保存分についても、同じ期間を目安に削除します。端末のバックアップに残る複製は順次上書きされます。第三者への提供は行いません。<br>
+        元ファイルの保管・バックアップは店舗様の側でお願いします。
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">FAQ</span>よくある質問</h2>
+    <details><summary>楽天の公式サービスですか？</summary>
+      <p>いいえ。楽天グループとは関係のない独立した点検サービスです。公開されている仕様をもとにした事前点検で、楽天側の取込結果を保証するものではありません。</p></details>
+    <details><summary>アップロードしてエラーにならないことを保証できますか？</summary>
+      <p>保証はできません。ジャンルごとの必須商品属性など、RMSにログインしないと確認できない項目があるためです。点検で見つかった点と、判定できなかった点を分けてレポートに記載します。</p></details>
+    <details><summary>旧形式（item.csv / select.csv）でも見てもらえますか？</summary>
+      <p>旧形式はSKU対応版と構造が違うため、そのままの変換は行いません。まずは現在の <code>normal-item.csv</code> をご用意ください。旧形式からの移行が必要な場合はご相談ください。</p></details>
+    <details><summary>無料診断に修正版CSVは含まれますか？</summary>
+      <p>含まれません。無料診断はエラー一覧のレポートのみです。修正版CSV（Shift_JIS）と再点検は有料プラン（準備中）でお渡しします。</p></details>
+    <details><summary>「5行まで」の行はどう数えますか？</summary>
+      <p>ヘッダーを除いたデータ行で数えます。SKU対応版は1商品が複数行になるため、1商品の行が途中で切れないようにこちらで調整します。商品数が多い場合は分割してお送りください。</p></details>
+    <details><summary>商品数が多い場合は？</summary>
+      <p>行数が多い場合は分割してお送りください。300行を超える場合は事前にご相談ください。</p></details>
+    <details><summary>日本語以外でも対応できますか？</summary>
+      <p>日本語・韓国語でやり取りできます。レポートは日本語で作成します。</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">한국어 요약</span>서비스 요약 (Korean)</h2>
+    <div class="kr">
+      <p><b>라쿠텐 RMS 상품 CSV(</b><code>normal-item.csv</code><b>) 업로드 전 점검 서비스입니다.</b></p>
+      <p>문자코드(Shift_JIS) 깨짐, 열 밀림, 필수 항목 누락, 바이트 초과, 상품/SKU 행 구조, 가격·재고 형식, 이모지·사용 불가 문자를 자동 점검하고, 고칠 수 있는 것은 고친 <b>수정본 CSV</b>와 <b>점검 리포트</b>를 돌려드립니다.</p>
+      <p>현재는 <b>무료 샘플 진단(5행까지)</b>만 접수 중이며, 유료 플랜(체험팩 1,980엔 예정)은 준비 중입니다. 문의: <a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a> (한국어 가능)</p>
+      <p style="color:#6b7686;font-size:12.5px;margin-bottom:0">※ 라쿠텐 공식 서비스가 아니며, 업로드 결과를 보장하지 않습니다. 고객 개인정보가 포함된 CSV는 받지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="operator">
+  <div class="wrap">
+    <h2><span class="num">OPERATOR</span>運営者情報・特定商取引法に基づく表記</h2>
+    <table class="spec">
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>サービス名</td><td>CSV点検デスク（楽天RMS 商品CSV アップロード前点検）</td></tr>
+        <tr><td>運営</td><td>個人事業（大韓民国・大田広域市を拠点にオンラインで提供）</td></tr>
+        <tr><td>連絡先</td><td><a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a>（メールのみ）</td></tr>
+        <tr><td>販売価格</td><td>現在は無料サンプル診断のみ（お支払いは発生しません）。有料プランは「予定価格」として表示しており、販売開始時に正式価格を掲載します。</td></tr>
+        <tr><td>代金の支払時期・方法</td><td>有料販売の開始時に掲載します（現在は該当なし）。</td></tr>
+        <tr><td>役務の提供時期</td><td>有料販売の開始時に掲載します（現在は無料診断のみ、通常24時間以内の返送を目標）。</td></tr>
+        <tr><td>返品・キャンセル</td><td>有料販売の開始時に、役務の性質に応じた条件を掲載します。</td></tr>
+        <tr><td>事業者氏名・所在地</td><td>有料販売の開始時に、特定商取引法に基づき掲載します。</td></tr>
+      </tbody>
+    </table>
+    <p class="micro">現在は無料の診断のみを受け付けており、クレジットカード等の決済手段は一切取得していません。</p>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footmeta">
+      <span><strong>CSV点検デスク</strong>（楽天RMS 商品CSV アップロード前点検）</span>
+      <span>お問い合わせ：<a href="mailto:apnal.daebak@gmail.com">apnal.daebak@gmail.com</a></span>
+    </div>
+    <div>楽天、楽天市場、RMSは楽天グループ株式会社の商標または登録商標です。本サービスは楽天グループとは関係ありません。</div>
+    <div>特定商取引法に基づく表記：上記「運営者情報」のとおり、有料販売の開始時に氏名・所在地等を掲載します（現在は無料診断のみで、お支払いは発生しません）。</div>
+    <div style="color:#8a94a3">© 2026 CSV点検デスク</div>
+  </div>
+</footer>
+
+</body>
+</html>

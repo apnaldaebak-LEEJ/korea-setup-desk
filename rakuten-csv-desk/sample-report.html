@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>楽天商品CSV 点検レポート — normal-item_sample20_utf8.csv</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--line:#2a2f3a;--tx:#e8ebf0;--dim:#9aa4b2;
+--err:#ff6b6b;--warn:#ffc861;--ok:#5ee0a0;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+font-family:-apple-system,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:24px}
+.kicker{color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:26px;margin:6px 0 4px}
+h2{font-size:17px;margin:32px 0 12px;padding-left:10px;border-left:3px solid #4c7dff}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card .k{color:var(--dim);font-size:12px}
+.card .v{font-size:18px;font-weight:600;margin-top:2px}
+.verdict{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);
+border-radius:10px;padding:16px 18px;margin:16px 0}
+.verdict .badge{font-weight:700;padding:6px 12px;border-radius:6px;font-size:14px}
+.badge.ok{background:rgba(94,224,160,.14);color:var(--ok);border:1px solid rgba(94,224,160,.4)}
+.badge.ng{background:rgba(255,107,107,.14);color:var(--err);border:1px solid rgba(255,107,107,.4)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:12px;white-space:nowrap}
+tr:hover td{background:#1b1f28}
+.lv{font-weight:700;font-size:11px;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.lv.ERROR{background:rgba(255,107,107,.16);color:var(--err)}
+.lv.WARN{background:rgba(255,200,97,.16);color:var(--warn)}
+.lv.INFO{background:rgba(120,170,255,.16);color:#8fb4ff}
+.note{color:var(--dim);font-size:12px}
+ul{padding-left:20px}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px}
+code{background:#222734;padding:1px 5px;border-radius:4px;font-size:12px}
+.small{font-size:12px}
+</style></head>
+<body><div class="wrap">
+<header>
+<div class="kicker">Rakuten RMS / normal-item.csv / pre-upload check</div>
+<h1>楽天商品CSV 点検レポート</h1>
+<div class="small note">対象ファイル: <code>normal-item_sample20_utf8.csv</code></div>
+</header>
+
+<div class="verdict">
+<span class="badge ng">要修正（13件）</span>
+<span class="small">エラー 13件 ・ 警告 0件 ・ データ行 41行</span>
+</div>
+
+<div class="meta">
+<div class="card"><div class="k">文字コード</div><div class="v">UTF-8</div></div>
+<div class="card"><div class="k">商品数</div><div class="v">20</div></div>
+<div class="card"><div class="k">SKU数</div><div class="v">21</div></div>
+<div class="card"><div class="k">点検日時</div><div class="v" style="font-size:14px">2026-12-14 01:16</div></div>
+</div>
+<p class='small note'>UTF-8として読み込みました。楽天の商品CSVはShift_JIS指定です。</p>
+
+<h2>検出内容</h2>
+<table><thead><tr><th>#</th><th>行</th><th>区分</th><th>項目</th><th>内容</th><th>修正案</th></tr></thead>
+<tbody><tr><td>1</td><td>-</td><td><span class='lv ERROR'>ERROR</span></td><td>文字コード</td><td>文字コードが UTF-8 です（楽天の商品CSVはShift_JIS）。文字化けや取込エラーの原因になります。</td><td class='small'>convertコマンドでShift_JISに変換してください。</td></tr>
+<tr><td>2</td><td>22</td><td><span class='lv ERROR'>ERROR</span></td><td>販売期間指定（開始日時）</td><td>「販売期間指定（開始日時）」に秒が入っています（秒指定はエラー）。</td><td class='small'>分まで（YYYY/MM/DD HH:MM）にしてください。</td></tr>
+<tr><td>3</td><td>23</td><td><span class='lv ERROR'>ERROR</span></td><td>通常購入販売価格</td><td>販売価格「１９８０円」が半角数字（0〜999,999,999）になっていません。</td><td class='small'>桁区切り・通貨記号・全角数字を外し、半角数字のみにしてください。</td></tr>
+<tr><td>4</td><td>25</td><td><span class='lv ERROR'>ERROR</span></td><td>在庫数</td><td>在庫数「１２」が数値になっていません。</td><td class='small'>半角数字で入力してください（増減指定は +12 / -3 のように先頭記号）。</td></tr>
+<tr><td>5</td><td>26</td><td><span class='lv ERROR'>ERROR</span></td><td>商品名</td><td>「商品名」が353バイトです（上限255バイト・Shift_JIS換算）。</td><td class='small'>文言を短くするか、説明文を分割してください。</td></tr>
+<tr><td>6</td><td>28</td><td><span class='lv ERROR'>ERROR</span></td><td>商品名</td><td>Shift_JISで扱えない文字/絵文字が含まれています（U+1F381 WRAPPED PRESENT）。</td><td class='small'>該当文字を削除するか、別の表記に置き換えてください（変換コマンドで自動除去できます）。</td></tr>
+<tr><td>7</td><td>28</td><td><span class='lv ERROR'>ERROR</span></td><td>商品画像名（ALT）1</td><td>Shift_JISで扱えない文字/絵文字が含まれています（U+1F381 WRAPPED PRESENT）。</td><td class='small'>該当文字を削除するか、別の表記に置き換えてください（変換コマンドで自動除去できます）。</td></tr>
+<tr><td>8</td><td>30</td><td><span class='lv ERROR'>ERROR</span></td><td>列数不一致</td><td>列数が 571 で、ヘッダーの 565 列と一致しません（説明文のカンマ・改行・引用符の崩れが原因のことが多い）。</td><td class='small'>該当行の商品説明文のカンマ・改行を確認し、フィールド全体を二重引用符で囲んでください。</td></tr>
+<tr><td>9</td><td>32</td><td><span class='lv ERROR'>ERROR</span></td><td>ジャンルID</td><td>ジャンルIDが空です（新規登録では必須）。</td><td class='small'>RMSで該当ジャンルのIDを確認して入力してください。</td></tr>
+<tr><td>10</td><td>34</td><td><span class='lv ERROR'>ERROR</span></td><td>PC用商品説明文</td><td>商品ページに影響するタグ・属性（&lt;script&gt;）が含まれています。</td><td class='small'>script/iframe/form/style と on〜 属性、javascript: は使用できません。削除してください。</td></tr>
+<tr><td>11</td><td>34</td><td><span class='lv ERROR'>ERROR</span></td><td>スマートフォン用商品説明文</td><td>商品ページに影響するタグ・属性（&lt;script&gt;）が含まれています。</td><td class='small'>script/iframe/form/style と on〜 属性、javascript: は使用できません。削除してください。</td></tr>
+<tr><td>12</td><td>37</td><td><span class='lv ERROR'>ERROR</span></td><td>選択肢タイプ/SKU管理番号</td><td>選択肢タイプとSKU管理番号が同じ行に入っています（エラーになる組合せ）。</td><td class='small'>商品オプションレベル行とSKUレベル行を分けてください。</td></tr>
+<tr><td>13</td><td>41</td><td><span class='lv ERROR'>ERROR</span></td><td>SKU管理番号</td><td>同じ商品内でSKU管理番号「sku-2009」が重複しています（40行目）。</td><td class='small'>SKU管理番号を一意にしてください。</td></tr>
+<tr><td>14</td><td>42</td><td><span class='lv ERROR'>ERROR</span></td><td>商品管理番号（商品URL）</td><td>同じ商品管理番号の行が離れた位置に分かれています（SKUは商品ごとに連続させる必要があります）。</td><td class='small'>同一商品の行をまとめて並べてください。</td></tr></tbody></table>
+
+<h2>本ツールで判定しない項目（要確認）</h2>
+<ul class="small">
+<li>ジャンル別の必須商品属性（商品属性の「必須」「いずれか必須」）</li>
+<li>セット商品用カタログID、頒布会の127バイト区分、定期購入価格の条件</li>
+<li>楽天側の取込結果（RMS「CSV処理結果」のエラー行）との照合</li>
+</ul>
+
+<h2>点検の基準</h2>
+<ul class="small">
+<li>文字コードは Shift_JIS（cp932）前提。UTF-8・BOM付きはエラーとして扱います。</li>
+<li>列は「名前」で判定します（列順の変更を検出しても順序自体は要求しません）。</li>
+<li>半角カナはEUC換算で1文字2バイトとして計算します。</li>
+<li>商品・商品オプション・SKUの3種類の行構造と、SKUの連続性・重複を確認します。</li>
+</ul>
+
+<footer>
+本レポートは公開資料から確認できた規則に基づく<strong>事前点検</strong>です。楽天市場の公式チェックではなく、
+アップロード後の取込結果を保証するものではありません。最終的な登録内容の確認は店舗様の責任で行ってください。<br>
+楽天CSV点検ツール (rakuten-csv-checker) v0.9.0 ・ 2026-12-14 01:16 ・ SHA-256: dd77c0f8031f1188
+</footer>
+</div></body></html>
