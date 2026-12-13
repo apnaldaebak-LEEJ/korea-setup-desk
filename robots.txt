@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apnaldaebak-leej.github.io/korea-setup-desk/sitemap.xml
