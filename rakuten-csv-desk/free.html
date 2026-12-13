@@ -84,12 +84,12 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events
 .res-top .nums{margin-left:auto;display:flex;gap:14px;font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
 .res-top .nums b{color:var(--ink);font-size:13.5px}
 
-.res-body{display:grid;grid-template-columns:1.35fr 1fr;gap:0}
-@media(max-width:780px){.res-body{grid-template-columns:1fr}}
-.res-col{padding:16px 18px}
-.res-col + .res-col{border-left:1px solid var(--line);background:#fbfcfd}
-@media(max-width:780px){.res-col + .res-col{border-left:0;border-top:1px solid var(--line)}}
-.res-col h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.04em;color:var(--sub);font-weight:800}
+.res-sec{padding:16px 18px}
+.res-sec h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.04em;color:var(--sub);font-weight:800}
+.fixband{border-top:1px solid var(--line);background:#fbfcfd;padding:16px 18px;
+  display:grid;grid-template-columns:1fr 1.05fr;gap:26px}
+@media(max-width:800px){.fixband{grid-template-columns:1fr;gap:16px}}
+.fixband h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.04em;color:var(--sub);font-weight:800}
 
 table.f{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
 table.f td{padding:7px 0;border-bottom:1px solid #eef2f5;vertical-align:top}
@@ -117,7 +117,7 @@ table.f .m{color:var(--sub);display:block;margin-top:2px;line-height:1.6}
 @media(max-width:520px){
   table.f td.i{width:112px}
   .res-top .nums{width:100%;margin-left:0;justify-content:space-between;gap:8px}
-  .res-col{padding:14px}
+  .res-sec,.fixband{padding:14px}
   h1{font-size:24px}
   .actions .btn{width:100%}
 }
@@ -414,10 +414,10 @@ footer.site .dim{color:#6f8393}
     top.appendChild(nums);
     box.appendChild(top);
 
-    var body = el("div", "res-body");
+    var body = el("div");
 
     /* 左：指摘一覧 */
-    var left = el("div", "res-col");
+    var left = el("div", "res-sec");
     left.appendChild(el("h4", null, "指摘（先頭10行）"));
     if (shown.length) {
       var table = el("table", "f");
@@ -445,8 +445,9 @@ footer.site .dim{color:#6f8393}
     }
     body.appendChild(left);
 
-    /* 右：自動修正 */
-    var right = el("div", "res-col");
+    /* 自動修正 */
+    var band = el("div", "fixband");
+    var right = el("div");
     right.appendChild(el("h4", null, "自動修正した結果（先頭10行）"));
     var changed = fix ? fix.details : [];
     var logKeys = fix ? Object.keys(fix.log) : [];
@@ -464,7 +465,9 @@ footer.site .dim{color:#6f8393}
     fs.textContent = summaryText.join(" ／ ");
     right.appendChild(fs);
 
-    var detailShown = changed.filter(function (d) { return d.kind !== "over_limit"; }).slice(0, 5);
+    var changesCol = el("div");
+    changesCol.appendChild(el("h4", null, "変更した箇所"));
+    var detailShown = changed.filter(function (d) { return d.kind !== "over_limit"; }).slice(0, 6);
     if (detailShown.length) {
       var ul = el("ul", "fixlist");
       detailShown.forEach(function (d) {
@@ -476,7 +479,9 @@ footer.site .dim{color:#6f8393}
         li.appendChild(document.createTextNode("　" + t));
         ul.appendChild(li);
       });
-      right.appendChild(ul);
+      changesCol.appendChild(ul);
+    } else {
+      changesCol.appendChild(el("p", "note-s", "自動で変更した値はありません。"));
     }
 
     var dl = el("div", "dlrow");
@@ -493,7 +498,9 @@ footer.site .dim{color:#6f8393}
       lastFix = null;
     }
     right.appendChild(dl);
-    body.appendChild(right);
+    band.appendChild(right);
+    band.appendChild(changesCol);
+    body.appendChild(band);
     box.appendChild(body);
 
     var paid = el("div", "paid");
