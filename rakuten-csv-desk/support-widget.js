@@ -17,7 +17,7 @@
       placeholder: "ご質問を入力（例：無料は何行まで？）",
       send: "送信",
       typing: "回答を作成しています…",
-      note: "AIによる自動回答です。確実な回答が必要な場合はメールでご連絡ください。個人情報（氏名・住所・電話・カード情報）は入力しないでください。入力内容は回答作成のため当方サーバーで処理され、品質確認のため30日以内保存されます。",
+      note: "AIによる自動回答です。確実な回答が必要な場合はメールでご連絡ください。個人情報（氏名・住所・電話・カード情報）は入力しないでください。入力内容は回答作成のため韓国所在の当方サーバーで処理され、品質確認のため30日以内保存されます（削除のご希望はメールでご連絡ください）。",
       chips: ["無料チェックは何行まで？", "CSVはサーバーに送られますか？", "50行の修正完了本の料金は？"],
       error: "いまAIサポートに接続できませんでした。お手数ですがメール（" + EMAIL + "）でご連絡ください。",
       offline: "接続がタイムアウトしました。しばらくして再度お試しいただくか、メール（" + EMAIL + "）でご連絡ください。",
@@ -35,7 +35,7 @@
       placeholder: "질문을 입력하세요 (예: 무료는 몇 행까지?)",
       send: "보내기",
       typing: "답변을 만들고 있습니다…",
-      note: "AI 자동 답변입니다. 확실한 답이 필요하면 메일로 문의해 주세요. 이름·주소·전화·카드 정보 같은 개인정보는 입력하지 마세요. 입력 내용은 답변 작성에 사용하기 위해 당사 서버에서 처리되고, 품질 확인을 위해 30일 이내 저장됩니다.",
+      note: "AI 자동 답변입니다. 확실한 답이 필요하면 메일로 문의해 주세요. 이름·주소·전화·카드 정보 같은 개인정보는 입력하지 마세요. 입력 내용은 답변 작성에 사용하기 위해 한국에 있는 당사 서버에서 처리되고, 품질 확인을 위해 30일 이내 저장됩니다(삭제를 원하시면 메일로 알려 주세요).",
       chips: ["무료 점검은 몇 행까지인가요?", "CSV가 서버로 전송되나요?", "50행 수정 완본 요금은?"],
       error: "지금 AI 상담에 연결하지 못했습니다. 번거롭지만 메일(" + EMAIL + ")로 문의해 주세요.",
       offline: "연결이 시간 초과되었습니다. 잠시 후 다시 시도하시거나 메일(" + EMAIL + ")로 문의해 주세요.",
@@ -53,7 +53,7 @@
       placeholder: "请输入问题（例：免费能检查多少行？）",
       send: "发送",
       typing: "正在生成回答…",
-      note: "本回答由AI自动生成。如需确定答复请用邮件联系。请勿输入个人信息（姓名、地址、电话、卡号）。输入内容会为生成回答在本方服务器处理，并为质量确认保存不超过30天。",
+      note: "本回答由AI自动生成。如需确定答复请用邮件联系。请勿输入个人信息（姓名、地址、电话、卡号）。输入内容会为生成回答在韩国的本方服务器处理，并为质量确认保存不超过30天（如需删除，请用邮件联系）。",
       chips: ["免费检查能检查多少行？", "CSV会上传到服务器吗？", "50行修正版的价格？"],
       error: "目前无法连接AI客服，请通过邮件（" + EMAIL + "）联系。",
       offline: "连接超时。请稍后重试，或用邮件（" + EMAIL + "）联系。",
@@ -71,7 +71,7 @@
       placeholder: "Nhập câu hỏi (ví dụ: miễn phí bao nhiêu dòng?)",
       send: "Gửi",
       typing: "Đang soạn câu trả lời…",
-      note: "Đây là câu trả lời tự động của AI. Nếu cần xác nhận chắc chắn, vui lòng liên hệ email. Không nhập thông tin cá nhân (tên, địa chỉ, điện thoại, thẻ). Nội dung được xử lý trên máy chủ của chúng tôi để tạo câu trả lời và lưu tối đa 30 ngày để kiểm tra chất lượng.",
+      note: "Đây là câu trả lời tự động của AI. Nếu cần xác nhận chắc chắn, vui lòng liên hệ email. Không nhập thông tin cá nhân (tên, địa chỉ, điện thoại, thẻ). Nội dung được xử lý trên máy chủ của chúng tôi (đặt tại Hàn Quốc) để tạo câu trả lời và lưu tối đa 30 ngày để kiểm tra chất lượng (muốn xóa, vui lòng gửi email).",
       chips: ["Miễn phí bao nhiêu dòng?", "Tệp CSV có bị gửi lên máy chủ?", "Giá bản sửa 50 dòng?"],
       error: "Hiện không kết nối được trợ lý AI. Vui lòng liên hệ email (" + EMAIL + ").",
       offline: "Kết nối quá thời gian. Vui lòng thử lại sau hoặc email (" + EMAIL + ").",
@@ -82,6 +82,24 @@
       copy: "Sao chép địa chỉ",
       copied: "Đã sao chép",
       footer: "Chỉ trả lời câu hỏi về dịch vụ này (kiểm tra CSV sản phẩm Rakuten RMS trước khi tải lên)."
+    },
+    en: {
+      label: "AI support",
+      greet: "Hello, this is the CSV Check Desk AI support. Ask about the free check range, pricing, or how your data is handled.",
+      placeholder: "Type your question (e.g. how many rows are free?)",
+      send: "Send",
+      typing: "Drafting an answer…",
+      note: "Automated AI answer. For a confirmed answer, please email us. Do not enter personal information (name, address, phone, card). Your message is processed on our server in Korea to draft the answer and kept for up to 30 days for quality checks (email us to have it deleted).",
+      chips: ["How many rows are free?", "Is my CSV uploaded to a server?", "Price of the 50-row corrected file?"],
+      error: "The AI support could not be reached. Please email us at " + EMAIL + ".",
+      offline: "The connection timed out. Please try again shortly, or email " + EMAIL + ".",
+      rate: "Too many questions for now. Please try again in a minute, or email " + EMAIL + ".",
+      emailTitle: "Ask by email",
+      emailBody: "Estimates, custom requests and attached files go by email. Put “修正完了本の相談” in the subject and tell us your shop name (optional), number of data rows and the symptom (e.g. mojibake).",
+      emailBtn: "Write an email",
+      copy: "Copy address",
+      copied: "Copied",
+      footer: "Answers only questions about this service (pre-upload checking of Rakuten RMS product CSV files)."
     }
   };
 
@@ -131,10 +149,10 @@
     ".sdw-float{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--sdw-navy,#12283a);color:#fff;padding:12px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(18,40,58,.32)}",
     ".sdw-float:hover{background:#1b3b53}",
     ".sdw-float b{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:#4fd1a5;color:#0b2233;font-size:11px}",
-    "@media(max-width:520px){.sdw-float{right:12px;bottom:12px;padding:10px 13px}.sdw-log{height:320px}}"
+    "@media(max-width:520px){.sdw-float{right:12px;bottom:12px;padding:10px 13px}.sdw-log{height:320px}.sdw-lang{padding:4px 6px;font-size:10.5px}}"
   ].join("");
 
-  var LABELS = ["ja", "ko", "zh", "vi"];
+  var LABELS = ["ja", "ko", "zh", "en", "vi"];
   var state = { lang: "ja", busy: false, history: [] };
 
   function el(tag, cls, text) {
@@ -150,8 +168,8 @@
     var nav = (navigator.language || "ja").toLowerCase();
     if (nav.indexOf("ko") === 0) { return "ko"; }
     if (nav.indexOf("zh") === 0) { return "zh"; }
-    if (nav.indexOf("vi") === 0) { return "vi"; }
-    if (nav.indexOf("ja") === 0) { return "ja"; }
+    if (nav.indexOf("vi") === 0) { return "vi"; }    if (nav.indexOf("ja") === 0) { return "ja"; }
+    if (nav.indexOf("en") === 0) { return "en"; }
     return "ja";
   }
 
@@ -173,7 +191,7 @@
     var langs = el("div", "sdw-langs");
     var langBtns = {};
     LABELS.forEach(function (code) {
-      var b = el("button", "sdw-lang", code === "ja" ? "日本語" : code === "ko" ? "한국어" : code === "zh" ? "中文" : "EN");
+      var b = el("button", "sdw-lang", code === "ja" ? "日本語" : code === "ko" ? "한국어" : code === "zh" ? "中文" : code === "en" ? "EN" : "VI");
       b.type = "button";
       b.setAttribute("aria-pressed", "false");
       b.addEventListener("click", function () { setLang(code); });
