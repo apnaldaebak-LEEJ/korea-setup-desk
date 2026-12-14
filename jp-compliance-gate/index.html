@@ -340,6 +340,35 @@ footer.site .disc2 p+p{margin-top:6px}
 footer.site .cr{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#7f97a7}
 @media(max-width:700px){footer.site .top{flex-direction:column;gap:18px}}
 
+/* ---------- payment security & trust ---------- */
+.paysec{margin-top:16px;border:1px solid var(--line-2);background:var(--paper);padding:14px 15px 13px}
+.paysec-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.03em;color:#22323f}
+.paysec-h>svg{width:15px;height:15px;flex:0 0 auto;color:var(--teal)}
+.paysec-h .mono{margin-left:auto;font-size:9px;letter-spacing:.14em}
+.paysec p{margin-top:7px;font-size:11.8px;line-height:1.75;color:#4a5a67;text-wrap:pretty}
+.paysec p b{color:#22323f;font-weight:700}
+.pm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:11px}
+.pm span{display:inline-flex;align-items:center;justify-content:center;height:27px;min-width:58px;padding:0 8px;
+  border:1px solid var(--line-2);background:#fff;color:#2b3d4b}
+.pm span svg{display:block}
+.paysec p.pmnote{margin-top:8px;font-size:10.5px;line-height:1.65;color:var(--faint)}
+
+.trust3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line-2);background:#fff;margin-top:16px}
+.t3{padding:18px 18px 20px;border-right:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.t3:last-child{border-right:0}
+.t3 .ic{flex:0 0 auto;width:30px;height:30px;border:1px solid #cfe6e3;background:var(--teal-soft);border-radius:3px;
+  display:flex;align-items:center;justify-content:center;color:var(--teal)}
+.t3 .ic svg{width:17px;height:17px}
+.t3 .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--faint)}
+.t3 b{display:block;font-size:13px;font-weight:700;color:#1d2b36;margin-top:2px;letter-spacing:.01em}
+.t3 i{display:block;font-style:normal;font-size:11.5px;line-height:1.7;color:var(--sub);margin-top:3px}
+@media(max-width:860px){.trust3{grid-template-columns:1fr}.t3{border-right:0;border-bottom:1px solid var(--line)}
+  .t3:last-child{border-bottom:0}}
+
+.locked-foot .payline{flex:1 1 100%;display:flex;align-items:flex-start;gap:7px;margin-top:2px;
+  font-size:11px;line-height:1.65;color:#a9c0cf}
+.locked-foot .payline svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px;color:#83bcb6}
+
 /* ---------- small screens ---------- */
 @media(max-width:560px){
   .wrap{padding:0 16px}
@@ -367,6 +396,11 @@ footer.site .cr{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-
   .locked-h,.locked-foot,.li{padding-left:14px;padding-right:14px}
   .csvband{padding:14px}
   .price-cards,.pcard{padding:20px 16px}
+  .paysec{padding:13px 13px 12px}
+  .paysec-h .mono{display:none}
+  .pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .pm span{min-width:0;height:26px;padding:0 4px}
+  .t3{padding:16px 14px 17px}
   .sec-head{margin-bottom:24px}
   section.block{padding:48px 0}
   .tfx{padding:14px}
@@ -599,6 +633,10 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
               <a class="btn light" href="https://jarvis-hq.tail55a5c5.ts.net/api/support-chat?page=paid&amp;lang=ja" target="_blank" rel="noopener"><span class="ja">購入者サポート窓口</span><span class="zh">购买者支持窗口</span></a>
               <button type="button" class="btn light js-open-disclosure"><span class="ja">開示請求フォーム</span><span class="zh">披露请求表单</span></button>
             </div>
+            <div class="payline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.6" width="15.6" height="9.6" rx="1.6"/><path d="M8.2 10.6V7.9a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.8v1.6"/></svg>
+              <span><span class="ja">このボタンは米国Gumroad社のSSL/TLS決済ページを開きます。カード情報は当社に保存されません。30日以内なら理由を問わず全額返金します。</span><span class="zh">该按钮会打开美国 Gumroad 的 SSL/TLS 结算页，卡号信息不会保存在我方。30 天内无论理由全额退款。</span></span>
+            </div>
           </div>
         </div>
 
@@ -731,6 +769,51 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
           <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">
             <a class="btn primary" href="https://daebak7.gumroad.com/l/hyogen-risk-gate-880" target="_blank" rel="noopener"><span class="ja">買い切り版を購入する（¥880）</span><span class="zh">购买买断版（¥880）</span></a>
             <button type="button" class="btn ghost js-open-support"><span class="ja">内容をAIサポートに聞く</span><span class="zh">向AI客服咨询</span></button>
+          </div>
+          <div class="paysec">
+            <div class="paysec-h">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="10.6" width="15.6" height="9.6" rx="1.6"/><path d="M8.2 10.6V7.9a3.8 3.8 0 0 1 7.6 0v2.7"/><path d="M12 14.8v1.6"/></svg>
+              <span><span class="ja">安全な決済</span><span class="zh">安全结算</span></span>
+              <span class="mono">SSL / TLS</span>
+            </div>
+            <p><span class="ja">「購入」ボタンは<b>米国Gumroad社（Merchant of Record）</b>の決済ページを開きます。通信は<b>SSL/TLSで暗号化</b>され、<b>カード情報が当社に保存されることはありません</b>。</span>
+              <span class="zh">「购买」按钮会打开<b>美国 Gumroad 公司（Merchant of Record）</b>的结算页面。通信经 <b>SSL/TLS 加密</b>，<b>卡号信息不会保存在我方</b>。</span></p>
+            <div class="pm">
+              <span><svg viewBox="0 0 36 12" width="27" height="10" role="img" aria-label="Visa"><text x="18" y="9.4" text-anchor="middle" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-size="10.5" font-style="italic" font-weight="700" letter-spacing="0.3" fill="currentColor">VISA</text></svg></span>
+              <span><svg viewBox="0 0 36 16" width="30" height="13" role="img" aria-label="Mastercard"><circle cx="13.6" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="22.4" cy="8" r="6.1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span><svg viewBox="0 0 40 14" width="36" height="13" role="img" aria-label="American Express"><rect x="0.6" y="0.6" width="38.8" height="12.8" rx="1.4" fill="currentColor"/><text x="20" y="10.3" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="8" font-weight="700" letter-spacing="0.7" fill="#ffffff">AMEX</text></svg></span>
+              <span><svg viewBox="0 0 44 14" width="36" height="12" role="img" aria-label="PayPal"><text x="0.8" y="11" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="currentColor">Pay</text><text x="20.9" y="11" font-family="Helvetica,Arial,sans-serif" font-size="11.5" font-weight="700" fill="currentColor" fill-opacity="0.45">Pal</text></svg></span>
+              <span><svg viewBox="0 0 52 14" width="42" height="12" role="img" aria-label="Apple Pay"><text x="0.8" y="11" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="500" fill="currentColor">Apple</text><text x="31" y="11" font-family="Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" fill="currentColor">Pay</text></svg></span>
+              <span><svg viewBox="0 0 58 14" width="46" height="12" role="img" aria-label="Google Pay"><text x="0.8" y="11" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="500" fill="currentColor">Google</text><text x="34" y="11" font-family="Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700" fill="currentColor">Pay</text></svg></span>
+            </div>
+            <p class="pmnote"><span class="ja">表示される決済手段は、お客様の地域・端末により異なります（Gumroad公式ヘルプに準拠）。</span><span class="zh">实际显示的支付方式因地区与设备而异（依据 Gumroad 官方帮助）。</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="trust3">
+        <div class="t3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 4.8 5.5v5.2c0 4 3 7 7.2 8.5 4.2-1.5 7.2-4.5 7.2-8.5V5.5L12 2.8Z"/><path d="m8.9 11.6 2.2 2.2 4.2-4.3"/></svg></span>
+          <div>
+            <div class="k">01 / REFUND</div>
+            <b><span class="ja">30日間 全額返金保証</span><span class="zh">30 天内全额退款</span></b>
+            <i><span class="ja">理由を問わず、購入日から30日以内なら全額。デジタル商品のため返品・返送は不要です。</span><span class="zh">自购买日起 30 天内，无论理由全额退款；数字商品无需退货或寄回。</span></i>
+          </div>
+        </div>
+        <div class="t3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2v10.2"/><path d="m7.6 9.4 4.4 4.4 4.4-4.4"/><path d="M4 17.4v1.4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-1.4"/></svg></span>
+          <div>
+            <div class="k">02 / DELIVERY</div>
+            <b><span class="ja">決済後すぐに自動ダウンロード</span><span class="zh">付款后立即自动下载</span></b>
+            <i><span class="ja">決済完了と同時にオフライン版（HTMLファイル1つ）を取得できます。GumroadのLibraryからいつでも再取得できます。</span><span class="zh">付款完成即可取得离线版（单个 HTML 文件），也可随时从 Gumroad Library 重新下载。</span></i>
+          </div>
+        </div>
+        <div class="t3">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.4 17.6h9.1a3.6 3.6 0 0 0 .5-7.2 5.1 5.1 0 0 0-9.8-1.3 4.1 4.1 0 0 0 .2 8.5Z"/><path d="m4 4 16 16"/></svg></span>
+          <div>
+            <div class="k">03 / OFFLINE</div>
+            <b><span class="ja">オフライン実行（外部送信 0%）</span><span class="zh">离线运行（外部传输 0%）</span></b>
+            <i><span class="ja">入力した商品文はブラウザ内だけで判定され、当社を含む外部へ送信されません。</span><span class="zh">输入的商品文案只在浏览器内判定，不会发送到我方或任何外部服务器。</span></i>
           </div>
         </div>
       </div>
