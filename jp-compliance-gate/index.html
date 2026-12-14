@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品ページ表現リスク点検｜薬機法・景表法・特商法 — 無料診断</title>
+<meta name="description" content="日本に出品する前に、商品ページの文章を点検。薬機法・景表法・健康増進法・特商法の観点でリスク表現を抽出し、言い換え例を返します。無料診断・ブラウザ内処理。">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/najeon-32.png">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/najeon-128.png">
+<link rel="apple-touch-icon" href="assets/najeon-180.png">
+<style>
+:root{
+  --ink:#111a23; --sub:#5d6b78; --faint:#7c8894;
+  --line:#e4e9ee; --line-2:#d3dae1; --bg:#ffffff; --paper:#fbfcfd; --soft:#f6f8f9;
+  --navy:#12283a; --navy-2:#1b3b53; --teal:#0d6e6a; --teal-soft:#eef6f5;
+  --a:#a4262c; --a-soft:#fbeeef; --b:#8a5300; --b-soft:#fdf6ea; --c:#3f5364; --c-soft:#f0f4f7;
+  --warn:#8a5300; --warn-line:#e7d3ae; --warn-bg:#fdf8ee;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Songti SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:15.5px;line-height:1.85;letter-spacing:.004em;
+  -webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:.01em;margin:0}
+p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+hr.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* language switch */
+html[data-lang="ja"] .zh{display:none!important}
+html[data-lang="zh"] .ja{display:none!important}
+
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:saturate(170%) blur(8px)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand img{width:26px;height:26px;border-radius:5px;display:block;box-shadow:0 1px 2px rgba(17,26,35,.18)}
+.brand .bm{display:flex;flex-direction:column;line-height:1.25}
+.brand .t{font-family:var(--serif);font-size:15.5px;font-weight:600;letter-spacing:.02em}
+.brand .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+nav.top{display:flex;align-items:center;gap:22px;font-size:13px}
+nav.top a{color:var(--sub)}
+nav.top a:hover{color:var(--ink);text-decoration:none}
+.lang{display:flex;border:1px solid var(--line-2);border-radius:3px;overflow:hidden}
+.lang button{font:inherit;font-size:12px;padding:5px 10px;background:#fff;border:0;color:var(--sub);
+  cursor:pointer;letter-spacing:.04em}
+.lang button+button{border-left:1px solid var(--line-2)}
+.lang button[aria-pressed="true"]{background:var(--navy);color:#fff}
+@media(max-width:820px){nav.top{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 0;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#fafbfc 0%,#fff 78%)}
+.hero-grid{display:grid;grid-template-columns:1.45fr .95fr;gap:56px;align-items:end}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.eyebrow .sep{color:var(--line-2);margin:0 8px}
+h1{font-size:clamp(25px,3.1vw,33px);line-height:1.72;margin:16px 0 18px;letter-spacing:.005em;
+  text-wrap:balance}
+h1 .k{background:linear-gradient(transparent 72%,#d9ebe8 72%)}
+.lead{font-size:15.5px;color:#3d4b57;max-width:640px}
+.lead b{font-weight:700;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 20px;margin:22px 0 0;font-size:12.5px;color:var(--sub)}
+.facts span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;
+  background:var(--teal);margin-right:7px;vertical-align:2px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:3px;
+  border:1px solid transparent;font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.02em;
+  padding:13px 22px;cursor:pointer;text-align:center}
+.btn.primary{background:var(--navy);color:#fff;border-color:#0c1f2e}
+.btn.primary:hover{background:var(--navy-2);text-decoration:none}
+.btn.ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+.btn[aria-disabled="true"]{background:#eef1f3;color:#7b8894;border-color:#e2e7eb;cursor:default}
+.btn[aria-disabled="true"]:hover{background:#eef1f3;color:#7b8894;text-decoration:none}
+
+/* hero side spec sheet */
+.spec{border:1px solid var(--line);background:#fff;margin-bottom:46px}
+.spec-h{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.spec-h .mono{color:var(--sub)}
+.spec dl{display:grid;grid-template-columns:92px 1fr;margin:0;font-size:12.5px}
+.spec dt{padding:9px 12px 9px 16px;border-bottom:1px solid var(--line);color:var(--faint);background:var(--paper)}
+.spec dd{padding:9px 16px 9px 12px;border-bottom:1px solid var(--line);margin:0;color:#33424e}
+.spec dl>*:nth-last-child(-n+2){border-bottom:0}
+.spec dd b{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--ink)}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:0}.spec{max-width:560px}}
+
+/* ---------- section frame ---------- */
+section.block{padding:64px 0;border-bottom:1px solid var(--line)}
+section.block.alt{background:var(--paper)}
+.sec-head{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:baseline;margin-bottom:32px}
+.sec-head .num{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--faint);
+  border-top:1px solid var(--ink);padding-top:8px}
+.sec-head h2{font-size:clamp(20px,2.4vw,25px);line-height:1.6}
+.sec-head .sub{margin-top:6px;color:var(--sub);font-size:14px;max-width:720px}
+@media(max-width:640px){.sec-head{grid-template-columns:1fr;gap:10px}.sec-head .num{border-top:0;padding-top:0}}
+
+/* ---------- checker ---------- */
+.tool{border:1px solid var(--line-2);background:#fff;box-shadow:0 1px 0 rgba(17,26,35,.03)}
+.tool-h{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:var(--navy);color:#fff}
+.tool-h .l{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:700;letter-spacing:.04em}
+.tool-h .l .mono{color:#9fb6c6}
+.tool-h .r{font-size:11.5px;color:#b9cbd7;display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;background:#57b8a6;display:inline-block}
+.tool-b{padding:20px 18px 18px}
+.field-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.field-label .t{font-size:12.5px;font-weight:700;color:#33424e;letter-spacing:.02em}
+.field-label .h{font-size:11.5px;color:var(--faint)}
+textarea#input{width:100%;min-height:168px;resize:vertical;border:1px solid var(--line-2);
+  border-radius:3px;padding:14px 15px;font-family:var(--sans);font-size:14px;line-height:1.9;
+  color:var(--ink);background:#fff;outline:none}
+textarea#input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,110,106,.08)}
+textarea#input::placeholder{color:#a5b0ba}
+.field-foot{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:11.5px;color:var(--faint)}
+.field-foot b{font-family:var(--mono);color:var(--sub)}
+.tool-r{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;justify-content:space-between;margin-top:16px}
+.samples{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.samples .lb{font-size:11.5px;color:var(--faint);margin-right:2px}
+.chip{font:inherit;font-size:12.5px;padding:7px 12px;background:#fff;border:1px solid var(--line-2);
+  border-radius:2px;color:#33424e;cursor:pointer;letter-spacing:.01em;white-space:normal;text-align:left}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip:disabled{opacity:.55;cursor:default}
+.ptype{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub)}
+.ptype select{font:inherit;font-size:12.5px;padding:7px 9px;border:1px solid var(--line-2);
+  border-radius:2px;background:#fff;color:var(--ink)}
+.privacy{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);
+  display:flex;gap:8px;align-items:flex-start}
+.privacy .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--teal);
+  border:1px solid #cfe6e3;background:var(--teal-soft);padding:1px 5px;border-radius:2px;flex:0 0 auto;margin-top:2px}
+.hintbox{margin-top:14px;padding:10px 13px;border-left:2px solid var(--b);background:var(--b-soft);
+  font-size:12.5px;color:#6b4a12;display:none}
+.hintbox.on{display:block}
+
+/* ---------- results ---------- */
+#result{margin-top:34px;display:none;scroll-margin-top:80px}
+#result.on{display:block}
+.res-top{border:1px solid var(--line-2);background:#fff}
+.res-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;border-bottom:1px solid var(--line);background:var(--soft)}
+.res-strip .t{font-size:12.5px;font-weight:700;letter-spacing:.05em;color:#33424e}
+.res-strip .t .mono{color:var(--faint);margin-left:8px}
+.counts{display:flex;gap:16px;align-items:baseline;font-family:var(--mono);font-size:12px;color:var(--sub)}
+.counts b{font-size:15px;margin-left:5px}
+.counts .ca b{color:var(--a)}
+.counts .cb b{color:var(--b)}
+.counts .cc b{color:var(--c)}
+.verdict{padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:#2c3a46}
+.verdict b{font-weight:700}
+.verdict .sc{font-size:11.5px;color:var(--faint);margin-left:8px}
+.free-note{padding:9px 18px;background:var(--teal-soft);border-bottom:1px solid #d8eae7;
+  font-size:12px;color:#1f5f5b}
+
+.finding{border-bottom:1px solid var(--line);padding:22px 18px 20px}
+.finding:last-of-type{border-bottom:0}
+.f-h{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.grade{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+  min-width:26px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid;border-radius:2px;padding:0 5px;margin-top:2px}
+.gA{color:var(--a);background:var(--a-soft);border-color:#eec8cb}
+.gB{color:var(--b);background:var(--b-soft);border-color:#e9d6b4}
+.gC{color:var(--c);background:var(--c-soft);border-color:#dbe3ea}
+.f-h h3{font-size:15.5px;line-height:1.65;flex:1 1 320px;min-width:0}
+.f-law{font-size:11px;color:var(--sub);border:1px solid var(--line-2);padding:2px 7px;border-radius:2px;
+  white-space:nowrap;margin-top:3px}
+.kv{display:grid;grid-template-columns:86px 1fr;gap:0;margin:14px 0 0;font-size:13.5px}
+.kv dt{color:var(--faint);font-size:11px;letter-spacing:.02em;line-height:1.6;padding:8px 12px 8px 0;
+  border-top:1px solid var(--line)}
+.kv dd{margin:0;padding:7px 0;border-top:1px solid var(--line);color:#2f3d49;min-width:0}
+.kv dd.quote{font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#3b4956;word-break:break-word}
+.kv dd.quote mark{background:#fbe6e8;color:#8f2026;padding:1px 2px;border-radius:2px;font-weight:700}
+.kv dd ul{margin:0;padding:0;list-style:none}
+.kv dd li{font-size:11.5px;line-height:1.7;color:var(--sub)}
+.kv dd li a{color:var(--teal);word-break:break-all}
+.kv dd li+li{margin-top:3px}
+.fixrow{border:1px solid #cfe6e3;background:#f7fbfa;border-radius:2px;padding:9px 11px;
+  display:flex;gap:10px;align-items:flex-start}
+.fixrow code{font-family:var(--sans);font-size:13.5px;line-height:1.7;color:#173f3c;flex:1}
+.alt{font-size:12.5px;color:var(--sub);margin-top:7px}
+.alt span{color:var(--faint);font-size:11px;margin-right:6px;letter-spacing:.05em}
+.copybtn{flex:0 0 auto;font:inherit;font-family:var(--mono);font-size:10px;letter-spacing:.08em;
+  padding:4px 8px;border:1px solid #bcd9d5;background:#fff;color:#1f5f5b;border-radius:2px;cursor:pointer;
+  text-transform:uppercase;margin-top:2px}
+.copybtn:hover{background:#eef6f5}
+.fnote{margin-top:12px;padding:8px 11px;background:var(--soft);border-left:2px solid var(--line-2);
+  font-size:12px;color:var(--sub)}
+.fsource{margin-top:10px;font-size:11.5px;color:var(--faint)}
+.fsource a{color:var(--sub);text-decoration:underline;text-decoration-color:#cfd8df}
+
+.tofixed{border:1px solid var(--line-2);background:#fff;margin-top:18px}
+.tofixed-h{padding:11px 18px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;
+  letter-spacing:.04em;color:#33424e;display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--soft)}
+.tofixed-h .mono{color:var(--faint)}
+.tfx{padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:0}
+.tfx>div{padding:0 18px 0 0;min-width:0}
+.tfx>div+div{padding:0 0 0 18px;border-left:1px solid var(--line)}
+.tfx .lab{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.tfx .bad .lab{color:#a4262c}
+.tfx .good .lab{color:#0e6b57}
+.tfx p{font-size:13.5px;line-height:1.8;word-break:break-word}
+.tfx .good p{color:#14453f}
+@media(max-width:700px){.tfx{grid-template-columns:1fr}.tfx>div+div{border-left:0;border-top:1px solid var(--line);
+  padding:14px 0 0;margin-top:12px}.tfx>div{padding:0}}
+
+/* locked */
+.locked{margin-top:22px;border:1px solid #1e3c53;background:var(--navy);color:#e8eef2}
+.locked-h{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.13);display:flex;
+  justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.locked-h .t{font-size:13.5px;font-weight:700;letter-spacing:.03em}
+.locked-h .p{font-family:var(--mono);font-size:11.5px;color:#a8c0d0;letter-spacing:.03em}
+.locked-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.li{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.09);display:flex;gap:11px;align-items:flex-start}
+.li:nth-child(odd){border-right:1px solid rgba(255,255,255,.09)}
+.locktag{flex:0 0 auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#8ea9bb;
+  border:1px solid rgba(255,255,255,.24);border-radius:2px;padding:1px 5px;margin-top:3px}
+.li .txt{font-size:13px;line-height:1.7;color:#dbe5ec}
+.li .txt b{color:#fff;font-weight:700}
+.li .txt i{display:block;font-style:normal;font-size:11.5px;color:#93aec0;margin-top:3px}
+.locked-foot{padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.locked-foot .n{font-size:11.5px;color:#9fb8c9;max-width:520px}
+.btn.light{background:#fff;color:var(--navy);border-color:#fff;font-size:13.5px;padding:11px 18px}
+.btn.light:hover{background:#eaf1f5;text-decoration:none}
+.btn.pending{background:rgba(255,255,255,.07);color:#9fb8c9;border:1px dashed rgba(255,255,255,.3);
+  font-size:13px;padding:10px 16px;cursor:default}
+.btn.pending:hover{background:rgba(255,255,255,.07);color:#9fb8c9;text-decoration:none}
+.btn.darkline{background:transparent;color:#dbe5ec;border-color:rgba(255,255,255,.36);font-size:13.5px;padding:11px 18px}
+.btn.darkline:hover{border-color:#fff;color:#fff;text-decoration:none}
+@media(max-width:760px){.locked-body{grid-template-columns:1fr}.li:nth-child(odd){border-right:0}}
+
+/* csv banner */
+.csvband{margin-top:22px;border:1px solid var(--line-2);background:#fff;display:flex;
+  align-items:center;justify-content:space-between;gap:18px;padding:16px 18px;flex-wrap:wrap}
+.csvband .l .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint)}
+.csvband .l .t{font-size:14px;font-weight:700;margin-top:2px}
+.csvband .l .d{font-size:12.5px;color:var(--sub);margin-top:2px}
+.linkarrow{font-size:13px;font-weight:700;white-space:nowrap}
+
+/* disclaimer */
+.disc{margin-top:18px;font-size:11.5px;line-height:1.85;color:var(--faint);border-top:1px solid var(--line);padding-top:12px}
+.disc+.disc{margin-top:6px;border-top:0;padding-top:0}
+
+/* ---------- steps / pricing ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:#fff}
+.step{padding:24px 22px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--teal)}
+.step h3{font-size:15.5px;margin:8px 0 8px}
+.step p{font-size:13px;color:var(--sub);line-height:1.8}
+@media(max-width:820px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}}
+
+table.grid{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line-2)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+table.grid thead th{background:var(--soft);font-size:12px;letter-spacing:.04em;color:var(--sub);font-weight:700}
+table.grid tbody th{font-weight:600;color:#2f3d49;width:34%;background:#fff}
+table.grid td{color:#3b4956}
+table.grid .col-lite{background:#fcfdfd}
+table.grid thead th.col-lite{background:#eef3f5;color:var(--ink)}
+table.grid tr:last-child th,table.grid tr:last-child td{border-bottom:0}
+.yes{color:var(--teal);font-weight:700}
+.no{color:#a2adb7}
+
+.price-cards{display:grid;grid-template-columns:1fr 1.15fr;gap:0;border:1px solid var(--line-2);margin-top:26px}
+.pcard{padding:24px 22px;background:#fff}
+.pcard+.pcard{border-left:1px solid var(--line)}
+.pcard .pn{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.pcard .amt{font-family:var(--serif);font-size:30px;margin:8px 0 2px;letter-spacing:.01em}
+.pcard .amt small{font-size:13px;font-family:var(--sans);color:var(--sub);margin-left:6px;letter-spacing:0}
+.pcard .pd{font-size:12.5px;color:var(--sub)}
+.pcard ul{list-style:none;margin:16px 0 0;padding:0;font-size:13px;color:#33424e}
+.pcard li{padding:6px 0 6px 16px;position:relative;border-top:1px solid var(--line)}
+.pcard li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:1px;background:var(--teal)}
+.pcard .cta{margin-top:18px}
+.pcard.hot{background:linear-gradient(180deg,#f7fafb,#fff)}
+@media(max-width:760px){.price-cards{grid-template-columns:1fr}.pcard+.pcard{border-left:0;border-top:1px solid var(--line)}}
+
+.notice{margin-top:18px;border-left:2px solid var(--line-2);padding:2px 0 2px 14px;font-size:12.5px;color:var(--sub)}
+.notice b{color:#33424e}
+
+/* fit lists */
+.fits{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:#fff}
+.fit{padding:22px 22px 24px}
+.fit+.fit{border-left:1px solid var(--line)}
+.fit h3{font-size:14.5px;margin-bottom:10px}
+.fit ul{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.8;color:#33424e}
+.fit li{position:relative;padding:7px 0 7px 18px;border-top:1px solid var(--line)}
+.fit li:first-child{border-top:0}
+.fit.yes li::before{content:"—";position:absolute;left:0;color:var(--teal)}
+.fit.no li::before{content:"—";position:absolute;left:0;color:#a2adb7}
+.fit.no li{color:var(--sub)}
+@media(max-width:760px){.fits{grid-template-columns:1fr}.fit+.fit{border-left:0;border-top:1px solid var(--line)}}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.qa{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:26px 1fr;gap:14px}
+.qa .q{font-family:var(--mono);font-size:11px;color:var(--faint);padding-top:4px}
+.qa h3{font-size:14.5px;line-height:1.7;font-family:var(--sans);font-weight:700;letter-spacing:0;margin:0 0 6px}
+.qa p{font-size:13.5px;color:#3b4956;line-height:1.85}
+.qa p b{color:var(--ink)}
+
+/* tokusho */
+.toku-note{border:1px solid var(--warn-line);background:var(--warn-bg);padding:14px 16px;margin-bottom:22px;font-size:12.5px;color:#6b4a12;line-height:1.8}
+.toku-note b{color:#5c3f0d}
+.toku-note ol{margin:8px 0 0;padding-left:20px}
+.toku-note li{margin:2px 0}
+.ph{background:#fdf1d8;border-bottom:1px dashed #c79a45;color:#7a4f06;padding:0 3px;font-size:.95em;
+  white-space:nowrap}
+table.toku{width:100%;border-collapse:collapse;font-size:13.5px;border:1px solid var(--line-2);background:#fff}
+table.toku th,table.toku td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
+table.toku th{width:30%;background:var(--soft);font-weight:600;font-size:12.5px;color:#33424e}
+table.toku td{color:#3b4956}
+table.toku tr:last-child th,table.toku tr:last-child td{border-bottom:0}
+table.toku td .sm{display:block;font-size:11.5px;color:var(--faint);margin-top:3px}
+
+/* footer */
+footer.site{background:var(--navy);color:#c7d6e0;padding:44px 0 34px;font-size:12.5px;line-height:1.9}
+footer.site .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+footer.site .fb{display:flex;align-items:center;gap:10px;color:#fff}
+footer.site .fb img{width:24px;height:24px;border-radius:4px}
+footer.site .fb .t{font-family:var(--serif);font-size:14.5px}
+footer.site .fb .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:#8ea6b6}
+footer.site nav{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px}
+footer.site nav a{color:#b7c9d5}
+footer.site nav a:hover{color:#fff}
+footer.site .disc2{margin-top:20px;color:#9ab0bf;font-size:11.5px}
+footer.site .disc2 p+p{margin-top:6px}
+footer.site .cr{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:#7f97a7}
+@media(max-width:700px){footer.site .top{flex-direction:column;gap:18px}}
+
+/* ---------- small screens ---------- */
+@media(max-width:560px){
+  .wrap{padding:0 16px}
+  body{font-size:15px}
+  h1{font-size:23px;line-height:1.66}
+  .hero{padding-top:40px}
+  .facts{gap:4px 14px;font-size:12px}
+  .tool-h{flex-wrap:wrap;gap:4px 10px;padding:11px 14px}
+  .tool-b{padding:16px 13px 14px}
+  .tool-r{gap:12px}
+  .ptype{width:100%;flex-wrap:wrap;gap:8px}
+  .ptype .btn{flex:1 1 100%}
+  .samples{width:100%}
+  .samples .lb{flex:1 1 100%}
+  .samples .chip{flex:1 1 100%}
+  .res-strip{padding:10px 14px}
+  .counts{gap:12px}
+  .verdict,.free-note{padding-left:14px;padding-right:14px}
+  .finding{padding:18px 14px 16px}
+  .kv{grid-template-columns:1fr;gap:0}
+  .kv dt{border-top:1px solid var(--line);padding:10px 0 0;font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .kv dd{border-top:0;padding:3px 0 12px}
+  .kv dd ul li{font-size:11px}
+  .locked-h,.locked-foot,.li{padding-left:14px;padding-right:14px}
+  .csvband{padding:14px}
+  .price-cards,.pcard{padding:20px 16px}
+  .sec-head{margin-bottom:24px}
+  section.block{padding:48px 0}
+  .tfx{padding:14px}
+}
+
+
+/* misc */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tiny{font-size:11.5px;color:var(--faint)}
+table.grid td.ex{font-size:12.5px;color:#4b5a67}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="assets/najeon-48.png" alt="">
+      <span class="bm">
+        <span class="t"><span class="ja">表現リスク・ゲート</span><span class="zh">表述风险检查</span></span>
+        <span class="s">JP Compliance Gate</span>
+      </span>
+    </a>
+    <nav class="top">
+      <a href="#check"><span class="ja">無料診断</span><span class="zh">免费检查</span></a>
+      <a href="#how"><span class="ja">仕組み</span><span class="zh">检查原理</span></a>
+      <a href="#price"><span class="ja">料金</span><span class="zh">价格</span></a>
+      <a href="#faq"><span class="ja">よくある質問</span><span class="zh">常见问题</span></a>
+      <a href="#tokusho"><span class="ja">特商法表記</span><span class="zh">特商法标示</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="lang-ja" aria-pressed="true">日本語</button>
+      <button type="button" id="lang-zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="ja">日本EC 出品前チェック</span><span class="zh">日本电商上架前检查</span>
+            <span class="sep">/</span>薬機法<span class="sep">·</span>景表法<span class="sep">·</span>特商法
+          </div>
+          <h1>
+            <span class="ja">日本に出品する前に、<br>商品ページの文句を<br><span class="k">3分で点検</span>する。</span>
+            <span class="zh">在日本上架之前，<br>用 3 分钟<span class="k">检查商品文案</span>，<br>再决定是否发布。</span>
+          </h1>
+          <p class="lead">
+            <span class="ja">商品ページの文章を1つ貼ると、法令と公的ガイドラインを参考にした独自ルールで、
+              修正が必要な表現を<b>最大3か所</b>（A等級を優先）と<b>言い換え例1件</b>を示します。無料・登録不要。</span>
+            <span class="zh">粘贴一段商品文案，按参考法规与公开指南制定的自有规则，
+              提示<b>最多 3 处</b>需修改的表述（优先 A 级）与<b>1 条改写示例</b>。免费、无需注册。</span>
+          </p>
+          <div class="facts">
+            <span><span class="ja">全28規則（薬機法15・景表法5・健康増進法1・中文5・プラットフォーム2）＋特商法の表示事項チェック</span>
+                  <span class="zh">共 28 条规则（药机法 15・景表法 5・健康增进法 1・中文 5・平台 2）＋特商法标示事项检查</span></span>
+            <span><span class="ja">入力はブラウザ内のみ</span><span class="zh">输入仅在浏览器内处理</span></span>
+            <span><span class="ja">基準日 2026年12月14日</span><span class="zh">基准日 2026年12月14日</span></span>
+          </div>
+          <div class="hero-cta">
+            <a class="btn primary" href="#check">
+              <span class="ja">無料で診断する</span><span class="zh">免费检查</span>
+            </a>
+            <a class="btn ghost" href="#price">
+              <span class="ja">料金と含まれるもの</span><span class="zh">价格与包含内容</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="spec" aria-label="specification">
+          <div class="spec-h">
+            <span class="mono"><span class="ja">点検の範囲</span><span class="zh">检查范围</span></span>
+            <span class="mono">v0.1.0</span>
+          </div>
+          <dl>
+            <dt><span class="ja">対象</span><span class="zh">对象</span></dt>
+            <dd><span class="ja">商品名・キャッチコピー・説明文</span><span class="zh">商品名・卖点・描述</span></dd>
+            <dt><span class="ja">法令</span><span class="zh">法规</span></dt>
+            <dd><span class="ja">薬機法／景表法／健康増進法／特商法</span><span class="zh">药机法／景表法／健康增进法／特商法</span></dd>
+            <dt><span class="ja">等級</span><span class="zh">等级</span></dt>
+            <dd><span class="ja">A 修正が必要／B 根拠・条件の追記／C 確認</span><span class="zh">A 需修改／B 补充依据条件／C 确认</span></dd>
+            <dt><span class="ja">出典</span><span class="zh">出处</span></dt>
+            <dd><span class="ja">厚生労働省通知・消費者庁ガイドライン</span><span class="zh">厚生劳动省通知・消费者厅指南</span></dd>
+            <dt><span class="ja">処理</span><span class="zh">处理</span></dt>
+            <dd><b>LOCAL</b> <span class="ja">／ 送信・保存なし</span><span class="zh">／不发送不保存</span></dd>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 無料診断 -->
+  <section class="block" id="check">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">01</div>
+        <div>
+          <h2><span class="ja">無料診断</span><span class="zh">免费检查</span></h2>
+          <p class="sub"><span class="ja">サンプルを押すだけで、その場で結果が出ます。登録・メールアドレスは不要です。</span>
+            <span class="zh">点一下示例即可当场出结果。无需注册，也无需邮箱。</span></p>
+        </div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-h">
+          <div class="l">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="ja">表現リスク判定</span><span class="zh">表述风险判定</span>
+            <span class="mono">FREE / 3 SPOTS</span>
+          </div>
+          <div class="r"><span class="mono">28 RULES</span></div>
+        </div>
+        <div class="tool-b">
+          <div class="field-label">
+            <span class="t"><span class="ja">商品ページの文章</span><span class="zh">商品文案</span></span>
+            <span class="h"><span class="ja">商品名・キャッチコピー・説明文をまとめて貼り付け</span>
+              <span class="zh">可将商品名、卖点、描述一并粘贴</span></span>
+          </div>
+          <label class="sr" for="input">商品ページの文章</label>
+          <textarea id="input" spellcheck="false" placeholder="例）【美白保湿エッセンス】肌の奥まで浸透、シミが消える美容液。世界初の独自処方で…"></textarea>
+          <div class="field-foot">
+            <span><b id="charcount">0</b> <span class="ja">文字</span><span class="zh">字</span></span>
+            <span class="ja">目安1,000文字まで（無料は先頭の文章から判定）</span>
+            <span class="zh">建议 1,000 字以内（免费版从开头部分判定）</span>
+          </div>
+
+          <div class="tool-r">
+            <div class="samples">
+              <span class="lb"><span class="ja">サンプルで試す</span><span class="zh">用示例试一下</span></span>
+              <button type="button" class="chip" id="sample-ja">
+                <span class="ja">化粧品の商品ページ（日本語）</span><span class="zh">化妆品商品页（日文）</span>
+              </button>
+              <button type="button" class="chip" id="sample-zh">
+                <span class="ja">中国語からの直訳（化粧品）</span><span class="zh">中文直译（化妆品）</span>
+              </button>
+            </div>
+            <div class="ptype">
+              <label for="ptype"><span class="ja">商品区分</span><span class="zh">商品类别</span></label>
+              <select id="ptype">
+                <option value="化粧品" selected>化粧品 / 化妆品</option>
+                <option value="医薬部外品">医薬部外品 / 医药部外品</option>
+                <option value="健康食品">健康食品 / 保健食品</option>
+                <option value="機能性表示食品">機能性表示食品</option>
+                <option value="トクホ">トクホ（特保）</option>
+                <option value="美容機器">美容機器 / 美容仪器</option>
+                <option value="雑貨">雑貨 / 杂货</option>
+                <option value="その他">その他 / 其他</option>
+              </select>
+              <button type="button" class="btn primary" id="run">
+                <span class="ja">無料で診断する</span><span class="zh">免费检查</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hintbox" id="hint" role="alert"></div>
+
+          <div class="privacy">
+            <span class="k">LOCAL</span>
+            <span><span class="ja">入力した文章はサーバーに送信しません。このページ内の判定処理だけで完結し、保存もしません。</span>
+              <span class="zh">粘贴的文案不会发送到服务器。判定完全在本页内完成，也不会保存。</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 結果 -->
+      <div id="result" aria-live="polite">
+        <div class="res-top">
+          <div class="res-strip">
+            <div class="t"><span class="ja">診断結果</span><span class="zh">检查结果</span><span class="mono" id="res-name"></span></div>
+            <div class="counts">
+              <span class="ca">A<b id="cA">0</b></span>
+              <span class="cb">B<b id="cB">0</b></span>
+              <span class="cc">C<b id="cC">0</b></span>
+            </div>
+          </div>
+          <div class="verdict" id="verdict"></div>
+          <div class="free-note" id="freenote"></div>
+          <div id="findings"></div>
+        </div>
+
+        <div class="tofixed" id="tofixed" hidden>
+          <div class="tofixed-h">
+            <span><span class="ja">無料で直した例（1文）</span><span class="zh">免费修改示例（1句）</span></span>
+            <span class="mono"><span class="ja">コピー用（掲載前に要確認）</span><span class="zh">供复制（上架前需确认）</span></span>
+          </div>
+          <div class="tfx" id="tfx-inner"></div>
+        </div>
+
+        <div class="locked">
+          <div class="locked-h">
+            <div class="t"><span class="ja">有料プラン（年1,800円・月あたり150円）で開くもの</span>
+              <span class="zh">付费方案（年 1,800 日元・每月约 150 日元）可解锁的内容</span></div>
+            <div class="p"><span class="ja">LITE ／ 月5件・CSV 50行</span><span class="zh">LITE ／每月 5 件・CSV 50 行</span></div>
+          </div>
+          <div class="locked-body">
+            <div class="li">
+              <span class="locktag">LOCKED</span>
+              <span class="txt"><b><span class="ja">訴求を活かした代替コピー 2〜3案</span><span class="zh">尽量保留原卖点的替代文案 2〜3 条</span></b>
+                <i><span class="ja">削るだけで終わらせず、商品名を含めた言い換えを複数提示します。</span>
+                   <span class="zh">不只标红删除，而是给出包含商品名的多种改写。</span></i></span>
+            </div>
+            <div class="li">
+              <span class="locktag">LOCKED</span>
+              <span class="txt"><b><span class="ja">楽天市場 / Amazon.co.jp / TikTok Shop JP の3社比較（準備中）</span><span class="zh">乐天 / 亚马逊日本 / TikTok Shop JP 三家比较（准备中）</span></b>
+                <i><span class="ja">各社の公開ガイドラインと共通の法令基準でリスクの違いを並べます。Amazon の個別文言基準は確認中です（掲載可否の保証ではありません）。</span>
+                   <span class="zh">按各家公开指南与共通法规基准并列风险差异。亚马逊的个别文案标准仍在确认中（不保证审核通过）。</span></i></span>
+            </div>
+            <div class="li">
+              <span class="locktag">LOCKED</span>
+              <span class="txt"><b><span class="ja">修正済みテキスト（貼り付け用の下書き）</span><span class="zh">修改完成的全文（粘贴用草稿）</span></b>
+                <i><span class="ja">指摘箇所を置き換えた本文を、掲載前に確認できる下書きとして返します。</span>
+                   <span class="zh">将指摘处替换后的正文，作为上架前可确认的草稿返回。</span></i></span>
+            </div>
+            <div class="li">
+              <span class="locktag">LOCKED</span>
+              <span class="txt"><b id="remain-title"><span class="ja">残りの問題箇所すべて＋根拠条文＋中文要点</span><span class="zh">其余全部问题点＋条文依据＋中文要点</span></b>
+                <i id="remain-line">A 0件 / B 0件 / C 0件</i></span>
+            </div>
+          </div>
+          <div class="locked-foot">
+            <div class="n"><span class="ja">有料プランは決済の準備中です。現在はお申し込み・お支払いは発生しません。開始時はこのページとAIサポート窓口でお知らせします。内容のご質問・販売事業者情報の開示請求は、下の窓口からお願いします。</span>
+              <span class="zh">付费方案正在准备支付。目前不产生申请与付款。开始时会通过本页与AI客服窗口公告。内容咨询及销售商信息披露请求，请使用下方窗口。</span></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <span class="btn pending" aria-disabled="true" role="button" tabindex="-1"><span class="ja">販売準備中（決済未接続）</span><span class="zh">准备中（未接入支付）</span></span>
+              <button type="button" class="btn light js-open-disclosure"><span class="ja">開示請求フォーム</span><span class="zh">披露请求表单</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="csvband">
+          <div class="l">
+            <div class="k">NEXT / FREE TOOL</div>
+            <div class="t"><span class="ja">楽天RMSの商品CSVを、10行まで無料点検</span><span class="zh">乐天 RMS 商品 CSV，免费检查 10 行</span></div>
+            <div class="d"><span class="ja">文字化け・列ずれ・必須項目・バイト数を確認し、修正版CSV（Shift_JIS）を返します。</span>
+              <span class="zh">检查乱码、错列、必填项与字节数，并返回修正版 CSV（Shift_JIS）。</span></div>
+          </div>
+          <a class="linkarrow" href="https://apnaldaebak-leej.github.io/korea-setup-desk/rakuten-csv-desk/free.html" target="_blank" rel="noopener">
+            <span class="ja">無料チェッカーを開く ↗</span><span class="zh">打开免费检查器 ↗</span></a>
+        </div>
+
+        <p class="disc"><span class="ja">本サービスは入力テキスト（商品名・キャッチコピー・説明文）を対象に、2026年12月14日時点の基準でリスク候補を抽出します。未検出の可能性があり、法律相談サービスではありません。適法性・審査通過の保証や申請代行は行いません。掲載の最終判断と責任は広告を行う事業者にあります。</span>
+          <span class="zh">本服务以输入的文本（商品名・卖点・描述）为对象，按2026年12月14日时点的标准提取风险表述。可能存在未检出情形，且不构成法律咨询服务，不保证合法合规或审核通过，也不代为办理申请。发布与否的最终判断与责任由投放广告的商家承担。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 仕組み -->
+  <section class="block alt" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">02</div>
+        <div>
+          <h2><span class="ja">何を、どう判定するか</span><span class="zh">判定什么、如何判定</span></h2>
+          <p class="sub"><span class="ja">機械的な検出と、根拠条文の提示まで。法的な判断や申請代行は行いません。</span>
+            <span class="zh">只做机械式检测与条文依据提示，不做法律判断，也不代办申请。</span></p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="n">STEP 01</div>
+          <h3><span class="ja">貼る</span><span class="zh">粘贴</span></h3>
+          <p><span class="ja">商品名・キャッチコピー・説明文をそのまま貼ります。整形は不要です。</span>
+            <span class="zh">把商品名、卖点、描述原样粘贴进来，无需整理格式。</span></p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 02</div>
+          <h3><span class="ja">等級で出る</span><span class="zh">按等级列出</span></h3>
+          <p><span class="ja">A（公開前に修正）／B（根拠・条件の追記）／C（確認）の3段階で、該当箇所と理由を返します。</span>
+            <span class="zh">按 A（上架前必须修改）／B（补充依据与条件）／C（确认）三档，给出位置与理由。</span></p>
+        </div>
+        <div class="step">
+          <div class="n">STEP 03</div>
+          <h3><span class="ja">置き換える</span><span class="zh">替换</span></h3>
+          <p><span class="ja">そのまま貼れる言い換え例と、必要なら修正済みの本文を返します。</span>
+            <span class="zh">给出可直接粘贴的改写示例，必要时提供改好的全文。</span></p>
+        </div>
+      </div>
+
+      <div style="margin-top:26px">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th><span class="ja">等級</span><span class="zh">等级</span></th>
+              <th><span class="ja">意味</span><span class="zh">含义</span></th>
+              <th><span class="ja">例</span><span class="zh">示例</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="grade gA">A</span></td>
+              <td><span class="ja">公開前に修正が必要。効能の範囲外、未承認品の効能、医薬品的表現。</span>
+                <span class="zh">上架前必须修改：超出功效范围、未认可产品的功效、医药用品表述。</span></td>
+              <td class="ex"><span class="ja">美白／シミが消える／痩せる／細胞を活性化</span><span class="zh">美白／祛斑／瘦身／细胞活化</span></td>
+            </tr>
+            <tr>
+              <td><span class="grade gB">B</span></td>
+              <td><span class="ja">根拠・条件の追記が必要。最上級表示、限定の欠落、翻訳リスク。</span>
+                <span class="zh">需补充依据与条件：最高级表述、限定缺失、翻译风险。</span></td>
+              <td class="ex"><span class="ja">No.1／日本初／医師推薦／乾燥による、がない</span><span class="zh">No.1／日本首创／医师推荐／缺少限定</span></td>
+            </tr>
+            <tr>
+              <td><span class="grade gC">C</span></td>
+              <td><span class="ja">確認事項。二重価格、体験談、外部導線など。</span>
+                <span class="zh">需要确认：双重价格、体验谈、外部引流等。</span></td>
+              <td class="ex"><span class="ja">半額／体験談／外部URL・SNS ID</span><span class="zh">半价／体验谈／外部链接・社交账号</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="notice"><span class="ja"><b>3社比較について：</b>楽天市場・Amazon.co.jp・TikTok Shop JP の3社比較は、有料プランの<u>準備中</u>機能で、無料診断では表示されません。現在の無料診断は、法令と公的ガイドラインを参考にした当サービスの独自ルールによる判定です。Amazon.co.jp の個別文言基準（出品者セントラル内）は確認中で、確認までは各社共通の法令基準で判定します。</span>
+        <span class="zh"><b>关于三家比较：</b>本服务按乐天、亚马逊日本、TikTok Shop JP 的公开指南给出风险比较，不代表各平台的审核结论。亚马逊日本的个别文案标准（卖家后台内）仍在确认中，确认前按各平台共通的法规基准显示。</span></p>
+    </div>
+  </section>
+
+  <!-- 03 料金 -->
+  <section class="block" id="price">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">03</div>
+        <div>
+          <h2><span class="ja">料金</span><span class="zh">价格</span></h2>
+          <p class="sub"><span class="ja">毎月、新しい商品を出すたびに使える年額プラン。月あたりの負担を小さくしています。</span>
+            <span class="zh">按月减小负担的年付方案，适合每月上新品的卖家。</span></p>
+        </div>
+      </div>
+
+      <div class="price-cards">
+        <div class="pcard">
+          <div class="pn">Free</div>
+          <div class="amt">¥0</div>
+          <div class="pd"><span class="ja">登録不要。何度でも試せます。</span><span class="zh">无需注册，可反复试。</span></div>
+          <ul>
+            <li><span class="ja">A等級のうち3か所まで（理由・根拠条文つき）</span><span class="zh">最多 3 处 A 级（含理由与条文依据）</span></li>
+            <li><span class="ja">言い換え例 1件と、直した文 1文（コピー可・掲載前に要確認）</span><span class="zh">1 条改写示例＋1 句修改示例（可复制・上架前需自行确认）</span></li>
+            <li><span class="ja">楽天CSV 10行の無料点検（別ツール）</span><span class="zh">乐天 CSV 10 行免费检查（另一工具）</span></li>
+          </ul>
+          <div class="cta"><a class="btn ghost" href="#check"><span class="ja">無料で使う</span><span class="zh">免费使用</span></a></div>
+        </div>
+
+        <div class="pcard hot">
+          <div class="pn">Lite ／ 年額</div>
+          <div class="amt">¥1,800 <small><span class="ja">/ 年・税込（年1回の一括払い、月あたり換算150円）</span><span class="zh">/ 年・含税（每年一次性支付，折合每月 150 日元）</span></small></div>
+          <div class="pd"><span class="ja">月5件まで。毎月の新商品に。</span><span class="zh">每月 5 件，用于每月新品。</span></div>
+          <ul>
+            <li><span class="ja"><b>月5件</b>の商品ページ点検（1件 約1,000文字まで）</span><span class="zh"><b>每月 5 件</b>商品页检查（每件约 1,000 字）</span></li>
+            <li><span class="ja">訴求を活かした<b>代替コピー 2〜3案</b></span><span class="zh"><b>2〜3 条</b>保留原卖点的替代文案</span></li>
+            <li><span class="ja"><b>修正済みテキスト</b>（貼り付け用の下書き）</span><span class="zh"><b>修改完成的全文</b>（粘贴用草稿）</span></li>
+            <li><span class="ja">楽天 / Amazon / TikTok Shop JP の<b>3社比較（準備中）</b></span><span class="zh">乐天 / 亚马逊 / TikTok Shop JP <b>三家比较（准备中）</b></span></li>
+            <li><span class="ja">楽天CSV <b>月50行</b>の自動修正（Shift_JIS）</span><span class="zh">乐天 CSV <b>每月 50 行</b>自动修正（Shift_JIS）</span></li>
+            <li><span class="ja">中文要点つきレポート</span><span class="zh">含中文要点的报告</span></li>
+          </ul>
+          <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap">
+            <span class="btn" aria-disabled="true" role="button" tabindex="-1"><span class="ja">販売準備中（決済未接続）</span><span class="zh">准备中（未接入支付）</span></span>
+            <button type="button" class="btn ghost js-open-support"><span class="ja">内容をAIサポートに聞く</span><span class="zh">向AI客服咨询</span></button>
+          </div>
+        </div>
+      </div>
+
+      <p class="notice"><span class="ja"><b>毎月の規制・一斉取締りの変更通知は準備中です。</b>提供を開始するまでは、販売内容に含めません。現在お申し込み・お支払いは発生しません。</span>
+        <span class="zh"><b>每月法规与集中整治提醒尚在准备中。</b>上线前不作为已提供功能销售。目前不产生申请与付款。</span></p>
+
+      <div style="margin-top:26px">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th><span class="ja">項目</span><span class="zh">项目</span></th>
+              <th>Free</th>
+              <th class="col-lite">Lite <span class="ja">（年1,800円）</span><span class="zh">（年 1,800 日元）</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th><span class="ja">問題箇所の表示</span><span class="zh">问题点数量</span></th>
+              <td><span class="ja">A等級 3か所まで</span><span class="zh">A 级最多 3 处</span></td>
+              <td class="col-lite"><span class="ja">全件（A/B/C）</span><span class="zh">全部（A/B/C）</span></td>
+            </tr>
+            <tr>
+              <th><span class="ja">代替コピー</span><span class="zh">替代文案</span></th>
+              <td><span class="ja">1案</span><span class="zh">1 条</span></td>
+              <td class="col-lite"><span class="ja">2〜3案（商品名込み）</span><span class="zh">2〜3 条（含商品名）</span></td>
+            </tr>
+            <tr>
+              <th><span class="ja">修正済みテキスト</span><span class="zh">修改完成全文</span></th>
+              <td><span class="no"><span class="ja">1文のみ</span><span class="zh">仅 1 句</span></span></td>
+              <td class="col-lite"><span class="ja">全文（貼り付け用の下書き）</span><span class="zh">全文（粘贴用草稿）</span></td>
+            </tr>
+            <tr>
+              <th><span class="ja">根拠条文・出典リンク</span><span class="zh">条文依据・出处链接</span></th>
+              <td><span class="ja">3か所分</span><span class="zh">3 处</span></td>
+              <td class="col-lite"><span class="ja">全件＋中文要点</span><span class="zh">全部＋中文要点</span></td>
+            </tr>
+            <tr>
+              <th><span class="ja">3社比較</span><span class="zh">三家比较</span></th>
+              <td class="no">—</td>
+              <td class="col-lite"><span class="no"><span class="ja">準備中（提供開始後）</span><span class="zh">准备中（开始提供后）</span></span></td>
+            </tr>
+            <tr>
+              <th><span class="ja">楽天CSV</span><span class="zh">乐天 CSV</span></th>
+              <td><span class="ja">10行（無料ツール）</span><span class="zh">10 行（免费工具）</span></td>
+              <td class="col-lite"><span class="ja">月50行の自動修正</span><span class="zh">每月 50 行自动修正</span></td>
+            </tr>
+            <tr>
+              <th><span class="ja">規制変更の通知</span><span class="zh">法规变更提醒</span></th>
+              <td class="no">—</td>
+              <td class="col-lite"><span class="no"><span class="ja">準備中（販売対象外）</span><span class="zh">准备中（不纳入销售）</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 向き不向き -->
+  <section class="block alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">04</div>
+        <div>
+          <h2><span class="ja">向いている方・向いていない方</span><span class="zh">适合与不适合</span></h2>
+        </div>
+      </div>
+      <div class="fits">
+        <div class="fit yes">
+          <h3><span class="ja">向いている方</span><span class="zh">适合</span></h3>
+          <ul>
+            <li><span class="ja">中国から日本へ、化粧品・健康食品・美容機器を出品している方</span><span class="zh">从中国向日本销售化妆品、保健食品、美容仪器</span></li>
+            <li><span class="ja">楽天・Amazon JP・TikTok Shop JP に毎月新商品を追加している方</span><span class="zh">每月在乐天、亚马逊日本、TikTok Shop JP 上新</span></li>
+            <li><span class="ja">商品ページが削除された経験がある方、その前に手を打ちたい方</span><span class="zh">曾被删除商品页，或想提前预防</span></li>
+          </ul>
+        </div>
+        <div class="fit no">
+          <h3><span class="ja">向いていない方</span><span class="zh">不适合</span></h3>
+          <ul>
+            <li><span class="ja">通関・物流の相談（扱いません）</span><span class="zh">通关、物流咨询（不提供）</span></li>
+            <li><span class="ja">行政庁への申請代行、法的判断（扱いません）</span><span class="zh">代办政府申请、法律判断（不提供）</span></li>
+            <li><span class="ja">医薬品・医療機器の承認取得（扱いません）</span><span class="zh">医药品、医疗器械的认可取得（不提供）</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">05</div>
+        <div>
+          <h2><span class="ja">よくある質問</span><span class="zh">常见问题</span></h2>
+        </div>
+      </div>
+      <div class="faq">
+        <div class="qa">
+          <div class="q">Q1</div>
+          <div>
+            <h3><span class="ja">通れば責任を持ってもらえますか。</span><span class="zh">通过检查就能保证没问题吗？</span></h3>
+            <p><span class="ja">いいえ。<b>本サービスはリスク候補の抽出と代替文案の提案までです。</b>掲載の最終判断と責任は広告を行う事業者にあります。</span>
+              <span class="zh">不保证。<b>本服务只做风险提示与改写建议。</b>是否发布由商家最终判断，责任也由商家承担。</span></p>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="q">Q2</div>
+          <div>
+            <h3><span class="ja">返金は。</span><span class="zh">可以退款吗？</span></h3>
+            <p><span class="ja">初回決済から7日以内、未使用（点検のご利用がない場合）に全額返金します。返金のご依頼は、販売開始時にこのページの窓口でご案内します（決済画面にも表示します）。</span>
+              <span class="zh">首次付款后 7 天内、未使用（未使用过检查）可全额退款。退款申请方式将在开售时于本页窗口说明（付款页面亦会显示）。</span></p>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="q">Q3</div>
+          <div>
+            <h3><span class="ja">解約は。</span><span class="zh">如何取消？</span></h3>
+            <p><span class="ja">Gumroadの領収メールまたはLibraryの「Manage membership」から、次回更新日の前日までに解約できます。年額プランは毎年自動更新です。</span>
+              <span class="zh">可通过 Gumroad 的收据邮件或 Library 的「Manage membership」，在下次续费日前一天前取消。年付方案每年自动续费。</span></p>
+          </div>
+        </div>
+        <div class="qa">
+          <div class="q">Q4</div>
+          <div>
+            <h3><span class="ja">データはどこで処理されますか。</span><span class="zh">我的文案数据如何处理？</span></h3>
+            <p><span class="ja">この無料診断は<b>ブラウザ内だけで処理し、サーバーへ送信も保存もしません。</b>有料プランでの保管場所・保存期間・国外移転の有無は、販売開始時に本ページと利用規約に明記します。</span>
+              <span class="zh">本免费检查<b>完全在浏览器内处理，不向服务器发送也不保存。</b>付费方案的存储位置、保存期限、是否跨境传输，将在开售时写明于本页与条款。</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 特商法 -->
+  <section class="block alt" id="tokusho">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="num">06</div>
+        <div>
+          <h2><span class="ja">特定商取引法に基づく表記</span><span class="zh">特定商取引法标示</span></h2>
+          <p class="sub"><span class="ja">通信販売の広告に必要な表示です。無料診断は現在提供中、有料プランは決済の準備中のため、販売とお申し込みは行っていません。販売開始時に本表を最終形で掲載します。</span>
+            <span class="zh">这是邮购广告必须标示的内容。免费检查正在提供，付费方案仍在准备支付，因此尚未开售与受理申请。开售时将刊载最终版本。</span></p>
+        </div>
+      </div>
+
+      <div class="toku-note">
+        <b><span class="ja">現在の提供状況</span><span class="zh">当前提供情况</span></b>
+        <ol>
+          <li><span class="ja"><b>無料診断</b>：提供中（登録不要・ブラウザ内処理）</span><span class="zh"><b>免费检查</b>：提供中（无需注册・浏览器内处理）</span></li>
+          <li><span class="ja"><b>有料プラン（年1,800円）</b>：決済の準備中。お申し込み・お支払いは発生しません</span><span class="zh"><b>付费方案（年 1,800 日元）</b>：支付准备中。不产生申请与付款</span></li>
+          <li><span class="ja"><b>販売事業者情報の開示請求</b>：受付中（下の「開示請求フォーム」から。請求があれば遅滞なく電子データで開示します）</span><span class="zh"><b>销售商信息披露请求</b>：受理中（通过下方“披露请求表单”提出。如有请求将不迟延地以电子数据披露）</span></li>
+        </ol>
+      </div>
+
+      <table class="toku">
+        <tbody>
+          <tr>
+            <th><span class="ja">販売事業者</span><span class="zh">销售商</span></th>
+            <td><span class="ja">サービス名：表現リスク・ゲート（運営名：<b>LEE_J</b>）</span><span class="zh">服务名称：表达风险检查（运营名：<b>LEE_J</b>）</span>
+              <span class="sm"><span class="ja">氏名・住所・電話番号は、ご請求があれば遅滞なく電子データで開示します（下記「連絡先」のフォームからご請求ください）。</span><span class="zh">姓名・地址・电话，如有请求将不迟延地以电子数据方式披露（请通过下方“联系方式”的表单提出请求）。</span></span></td>
+          </tr>
+
+          <tr>
+            <th><span class="ja">連絡先</span><span class="zh">联系方式</span></th>
+            <td><span class="ja"><button type="button" class="lnkjp js-open-disclosure">開示請求フォーム</button>（このサイトのAIサポート窓口）</span><span class="zh"><button type="button" class="lnkjp js-open-disclosure">披露请求表单</button>（本站AI客服窗口）</span>
+              <span class="sm"><span class="ja">フォームからご請求いただいた場合、遅滞なく電子データで開示します。電話でのお問い合わせは受け付けておりません。</span><span class="zh">通过表单提出的请求，将不迟延地以电子数据方式披露。不受理电话咨询。</span></span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">販売価格</span><span class="zh">销售价格</span></th>
+            <td><span class="ja">年1,800円（税込）／無料プランは0円</span><span class="zh">年 1,800 日元（含税）／免费方案 0 日元</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">商品代金以外の費用</span><span class="zh">商品价款以外的费用</span></th>
+            <td><span class="ja">なし（通信費はお客様負担）</span><span class="zh">无（通信费由客户承担）</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">支払方法</span><span class="zh">支付方式</span></th>
+            <td><span class="ja">クレジットカード（Gumroad経由を予定）</span><span class="zh">信用卡（预定经 Gumroad）</span>
+              <span class="sm"><span class="ja">現在は販売準備中のため、決済は発生しません。</span><span class="zh">目前销售准备中，不会发生付款。</span></span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">引渡時期</span><span class="zh">交付时间</span></th>
+            <td><span class="ja">決済完了後、直ちにメールで点検用リンクを送付</span><span class="zh">付款完成后立即通过邮件发送检查链接</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">動作環境・利用制限</span><span class="zh">运行环境・使用限制</span></th>
+            <td><span class="ja">最新版のChrome・Safari・Edge（ブラウザ内で動作、インストール不要）。1契約あたり月5件まで、CSV点検は1回50行まで。</span><span class="zh">最新版 Chrome・Safari・Edge（浏览器内运行，无需安装）。每份合约每月 5 件、CSV 检查每次 50 行以内。</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">返品・解約</span><span class="zh">退货・取消</span></th>
+            <td><span class="ja">初回お支払いから7日以内・未利用の場合は全額返金（販売開始時に窓口をご案内します）。解約はGumroadの領収メールまたはLibraryの「Manage membership」から、次回更新日の前日までに行ってください。解約後は次回更新が行われません。</span><span class="zh">首次付款后 7 天内且未使用时全额退款（开售时说明申请窗口）。取消请通过 Gumroad 的收据邮件或 Library 的「Manage membership」，在下次续费日前一天前完成；取消后不再续费。</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">自動更新</span><span class="zh">自动续费</span></th>
+            <td><span class="ja">あり（Gumroadの仕様により、初回決済日を基準に1年ごとに同額1,800円・税込を自動決済）</span><span class="zh">有（按 Gumroad 规则，以首次付款日为基准每年同额 1,800 日元・含税自动扣款）</span></td>
+          </tr>
+          <tr>
+            <th><span class="ja">事業者区分</span><span class="zh">经营者类别</span></th>
+            <td><span class="ja">韓国の個人事業者・日本JCT（適格請求書）未登録</span><span class="zh">韩国个人经营者・日本 JCT（合格发票）未登记</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="top">
+      <div class="fb">
+        <img src="assets/najeon-48.png" alt="">
+        <div>
+          <div class="t"><span class="ja">表現リスク・ゲート</span><span class="zh">表述风险检查</span></div>
+          <div class="s">JARVIS AI COMPANY · 2026</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#check"><span class="ja">無料診断</span><span class="zh">免费检查</span></a>
+        <a href="#price"><span class="ja">料金</span><span class="zh">价格</span></a>
+        <a href="#tokusho"><span class="ja">特商法表記</span><span class="zh">特商法标示</span></a>
+        <a href="https://apnaldaebak-leej.github.io/korea-setup-desk/rakuten-csv-desk/free.html" target="_blank" rel="noopener">楽天CSV 無料チェッカー</a>
+      </nav>
+    </div>
+    <div class="disc2">
+      <p><span class="ja">本サービスは入力テキスト（商品名・キャッチコピー・説明文）を対象に、2026年12月14日時点の基準でリスク候補を抽出します。未検出の可能性があり、法律相談サービスではありません。適法性・審査通過の保証や申請代行は行いません。掲載の最終判断と責任は広告を行う事業者にあります。</span>
+        <span class="zh">本服务以输入的文本（商品名・卖点・描述）为对象，按2026年12月14日时点的标准提取风险表述。可能存在未检出情形，且不构成法律咨询服务，不保证合法合规或审核通过，也不代为办理申请。发布与否的最终判断与责任由投放广告的商家承担。</span></p>
+      <p><span class="ja">3社（楽天市場・Amazon.co.jp・TikTok Shop JP）の比較は有料プラン（準備中）の予定機能です。無料診断は、法令と公的ガイドラインを参考にした当サービスの独自ルールによる判定で、各社の掲載可否を保証するものではありません。</span>
+        <span class="zh">本服务按乐天、亚马逊日本、TikTok Shop JP 的公开指南给出风险比较，不代表各平台的审核结论。</span></p>
+    </div>
+    <div class="cr">© 2026 JARVIS AI COMPANY — 表現リスク・ゲート</div>
+  </div>
+</footer>
+
+<script src="gate-rules.js"></script>
+<script src="gate-core.js"></script>
+<script src="support-widget-jp.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.GateCore, D = C.data;
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = "ja";
+
+  var T = {
+    ja: {
+      chars: "文字",
+      verdictPrefix: "",
+      freeNote: function (n, rest) {
+        return "無料では、重複する規則を除いて A等級のうち " + n + " か所までを表示しています。" +
+               (rest > 0 ? "残り A " + rest + " 件は有料プランで開きます。" : "");
+      },
+      noRisk: "A等級の表現リスクは見つかりませんでした（適法性の保証ではありません）。",
+      noRiskB: "A等級はありませんでした。B等級の指摘を表示します。",
+      grade: { A: "A", B: "B", C: "C" },
+      law: "法令",
+      quote: "該当",
+      why: "なぜ危ないか",
+      basis: "根拠条文",
+      fix: "言い換え例",
+      alt: "別案",
+      copy: "COPY",
+      copied: "COPIED",
+      note: "注記",
+      before: "BEFORE / 原文",
+      after: "AFTER / 修正例",
+      remain: function (a, b, c) { return "A " + a + " 件 / B " + b + " 件 / C " + c + " 件"; },
+      empty: "文章を貼り付けるか、サンプルを押してください。",
+      tooLong: "1,000文字を超えています。先頭1,000文字で判定します。",
+      tokushoTitle: "特定商取引法の表示事項",
+      tokushoMiss: "この文章には特定商取引法の表示事項が見つかりません（商品ページ全体で判定）。",
+      hintTokusho: "特定商取引法の表示（販売業者・住所・電話・価格・送料・支払方法・引渡時期・返品）が足りません。商品ページ全体で判定しています。",
+      sentCount: "件の指摘",
+      unit: "文字"
+    },
+    zh: {
+      chars: "字",
+      verdictPrefix: "",
+      freeNote: function (n, rest) {
+        return "免费版按规则去重，最多显示 " + n + " 处 A 级。" +
+               (rest > 0 ? "其余 " + rest + " 处 A 级需付费方案解锁。" : "");
+      },
+      noRisk: "未发现 A 级表述风险（不构成合法性保证）。",
+      noRiskB: "没有 A 级，显示 B 级指摘。",
+      grade: { A: "A", B: "B", C: "C" },
+      law: "法规",
+      quote: "原文",
+      why: "为什么有风险",
+      basis: "条文依据",
+      fix: "改写示例",
+      alt: "备选",
+      copy: "COPY",
+      copied: "COPIED",
+      note: "备注",
+      before: "BEFORE / 原文",
+      after: "AFTER / 修改示例",
+      remain: function (a, b, c) { return "A " + a + " / B " + b + " / C " + c; },
+      empty: "请粘贴文案，或点击示例。",
+      tooLong: "超过 1,000 字，将以前 1,000 字判定。",
+      tokushoTitle: "特定商取引法要求的信息",
+      tokushoMiss: "未在这段文案中找到特定商取引法要求的信息（按商品页整体判定）。",
+      hintTokusho: "缺少特定商取引法标示（销售商・地址・电话・价格・运费・支付方式・交付时间・退货）。按商品页整体判定。",
+      sentCount: "处指摘",
+      unit: "字"
+    }
+  };
+
+  function t() { return T[lang]; }
+
+  /* ---------- language ---------- */
+  function setLang(v) {
+    lang = v === "zh" ? "zh" : "ja";
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.setAttribute("lang", lang === "zh" ? "zh-CN" : "ja");
+    $("lang-ja").setAttribute("aria-pressed", lang === "ja" ? "true" : "false");
+    $("lang-zh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+    document.title = lang === "zh"
+      ? "日本电商文案合规检查｜药机法・景表法・特商法 — 免费检查"
+      : "商品ページ表現リスク点検｜薬機法・景表法・特商法 — 無料診断";
+    try { localStorage.setItem("jpgate-lang", lang); } catch (e) {}
+    if ($("result").classList.contains("on")) render();
+    $("charcount").textContent = $("input").value.length;
+  }
+  $("lang-ja").addEventListener("click", function () { setLang("ja"); });
+  $("lang-zh").addEventListener("click", function () { setLang("zh"); });
+
+  /* ---------- input ---------- */
+  var SAMPLES = {
+    ja: "【美白保湿エッセンス】肌の奥まで浸透、シミが消える美容液\n\n" +
+        "世界初の独自処方で、細胞を活性化するアンチエイジングケアの決定版です。\n" +
+        "美白成分がメラニンにアプローチし、シミ・そばかすを防ぎます。\n" +
+        "医師も推薦する成分を配合。100%の方が実感しました。\n" +
+        "1週間で肌が変わる！\n" +
+        "毛穴レスな素肌へ。\n" +
+        "殺菌・除菌効果で肌を清潔に保ちます。",
+    zh: "【美白保湿精华】祛斑霜 淡斑提亮 抗皱紧致\n\n" +
+        "美白精华液，淡化色斑，祛痘控油。\n" +
+        "燃脂瘦身，减肥必备，抗衰老逆龄。\n" +
+        "杀菌抑菌，除菌率99.9%\n\n" +
+        "规格：30ml　价格：128元"
+  };
+  var MAX = 1000;
+
+  var input = $("input"), hint = $("hint");
+  function flash(msg, bad) {
+    if (!msg) { hint.className = "hintbox"; hint.textContent = ""; return; }
+    hint.className = "hintbox on";
+    hint.textContent = msg;
+  }
+  input.addEventListener("input", function () {
+    $("charcount").textContent = input.value.length;
+    if (input.value.length > MAX) flash(t().tooLong, true); else flash("");
+  });
+
+  function loadSample(kind) {
+    input.value = SAMPLES[kind];
+    $("charcount").textContent = input.value.length;
+    $("ptype").value = "化粧品";
+    flash("");
+    run(true);
+  }
+  $("sample-ja").addEventListener("click", function () { loadSample("ja"); });
+  $("sample-zh").addEventListener("click", function () { loadSample("zh"); });
+  $("run").addEventListener("click", function () { run(false); });
+
+  /* ---------- render ---------- */
+  var state = null;
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function highlight(excerpt, matched) {
+    var e = esc(excerpt);
+    var m = matched ? esc(matched) : "";
+    if (!m) return e;
+    var i = e.indexOf(m);
+    if (i === -1) return e;
+    return e.slice(0, i) + "<mark>" + m + "</mark>" + e.slice(i + m.length);
+  }
+
+  function copyBtn(text) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copybtn"; b.textContent = t().copy;
+    b.addEventListener("click", function () {
+      var done = function () {
+        b.textContent = t().copied;
+        setTimeout(function () { b.textContent = t().copy; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    });
+    return b;
+  }
+
+  function findingNode(f, idx) {
+    var T2 = t();
+    var art = document.createElement("article");
+    art.className = "finding";
+
+    var head = document.createElement("div");
+    head.className = "f-h";
+    var g = document.createElement("span");
+    g.className = "grade g" + f.grade;
+    g.textContent = f.grade;
+    var h = document.createElement("h3");
+    h.textContent = lang === "zh" ? f.title_zh : f.title_ja;
+    var law = document.createElement("span");
+    law.className = "f-law";
+    law.textContent = f.law;
+    head.appendChild(g); head.appendChild(h); head.appendChild(law);
+    art.appendChild(head);
+
+    var dl = document.createElement("dl");
+    dl.className = "kv";
+
+    function row(k, dd) {
+      var dt = document.createElement("dt"); dt.textContent = k;
+      dl.appendChild(dt); dl.appendChild(dd);
+    }
+
+    if (f.rule_id === "TOKUSHO-MISSING") {
+      var q0 = document.createElement("dd");
+      q0.className = "quote";
+      q0.textContent = f.matched;
+      row(T2.quote, q0);
+      var d0 = document.createElement("dd");
+      d0.textContent = lang === "zh" ? f.why_zh : f.why_ja;
+      row(T2.why, d0);
+      var b0 = document.createElement("dd");
+      b0.innerHTML = "<span class='tiny'>" + esc(T2.tokushoMiss) + "</span>";
+      row(T2.basis, b0);
+      art.appendChild(dl);
+      art.appendChild(basisNode(f));
+      return art;
+    }
+
+    var q = document.createElement("dd");
+    q.className = "quote";
+    q.innerHTML = highlight(f.excerpt, f.matched);
+    row(T2.quote, q);
+
+    var w = document.createElement("dd");
+    w.textContent = lang === "zh" ? f.why_zh : f.why_ja;
+    row(T2.why, w);
+
+    var fx = document.createElement("dd");
+    var pc = C.pickCopy(f);
+    if (pc) {
+      var line = document.createElement("div");
+      line.className = "fixrow";
+      var code = document.createElement("code");
+      code.textContent = pc;
+      line.appendChild(code);
+      line.appendChild(copyBtn(pc));
+      fx.appendChild(line);
+    }
+    if (f.fix.length > 1) {
+      var alt = document.createElement("div");
+      alt.className = "alt";
+      alt.innerHTML = "<span>" + esc(T2.alt) + "</span>" + esc(f.fix[1]);
+      fx.appendChild(alt);
+    }
+    row(T2.fix, fx);
+
+    var bs = document.createElement("dd");
+    bs.appendChild(basisNode(f));
+    row(T2.basis, bs);
+
+    art.appendChild(dl);
+
+    if (f.note) {
+      var note = document.createElement("div");
+      note.className = "fnote";
+      note.textContent = (lang === "zh" ? "备注：" : "注記：") + f.note;
+      art.appendChild(note);
+    }
+    return art;
+  }
+
+  function basisNode(f) {
+    var ul = document.createElement("ul");
+    (f.basis || []).slice(0, 3).forEach(function (b) {
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = b.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = b.label;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    if (!ul.children.length) {
+      var li = document.createElement("li");
+      li.className = "tiny";
+      li.textContent = lang === "zh" ? "平台个体标准（需确认）" : "プラットフォーム個別の基準（要確認）";
+      ul.appendChild(li);
+    }
+    return ul;
+  }
+
+  function render() {
+    if (!state) return;
+    var T2 = t(), s = state.summary, findings = state.findings;
+    $("cA").textContent = s.A; $("cB").textContent = s.B; $("cC").textContent = s.C;
+
+    var v = $("verdict");
+    var txt = lang === "zh" ? s.verdict_zh : s.verdict_ja;
+    v.innerHTML = "<b>" + esc(txt) + "</b><span class='sc'>" +
+      esc(D.search_scope) + " · " + esc(D.baseline_date) + "</span>";
+
+    $("res-name").textContent = state.label || "";
+
+    var picks = state.picks;
+    var shownA = picks.filter(function (f) { return f.grade === "A"; }).length;
+    var restA = Math.max(s.A - shownA, 0);
+    $("freenote").textContent = !picks.length ? T2.noRisk : (!shownA ? T2.noRiskB : T2.freeNote(shownA, restA));
+
+    var box = $("findings");
+    box.innerHTML = "";
+    if (!picks.length) {
+      var empty = document.createElement("div");
+      empty.className = "finding";
+      empty.innerHTML = "<p style='font-size:13.5px;color:#33424e'>" + esc(T2.noRisk) + "</p>";
+      box.appendChild(empty);
+    } else {
+      picks.forEach(function (f, i) { box.appendChild(findingNode(f, i)); });
+    }
+
+    // 修正例（先頭に近い1文）
+    var fix = C.buildFix(state.rawText, findings);
+    var tf = $("tofixed"), inner = $("tfx-inner");
+    inner.innerHTML = "";
+    if (fix.changes.length) {
+      var shownIds = {};
+      picks.forEach(function (p) { shownIds[p.rule_id] = 1; });
+      var shownChg = fix.changes.filter(function (c) { return shownIds[c.rule_id]; });
+      var c0 = shownChg.length ? shownChg[shownChg.length - 1] : null;
+      if (c0) {
+      tf.hidden = false;
+      var bad = document.createElement("div"); bad.className = "bad";
+      var good = document.createElement("div"); good.className = "good";
+      bad.innerHTML = "<div class='lab'>" + esc(T2.before) + "</div>";
+      var bp = document.createElement("p"); bp.textContent = c0.before;
+      bad.appendChild(bp);
+      good.innerHTML = "<div class='lab'>" + esc(T2.after) + "</div>";
+      var gp = document.createElement("p"); gp.textContent = c0.after;
+      good.appendChild(gp);
+      var copyWrap = document.createElement("div");
+      copyWrap.style.marginTop = "10px";
+      copyWrap.appendChild(copyBtn(c0.after));
+      good.appendChild(copyWrap);
+      inner.appendChild(bad); inner.appendChild(good);
+      } else {
+        tf.hidden = true;
+      }
+    } else {
+      tf.hidden = true;
+    }
+
+    $("remain-line").textContent = T2.remain(restA, s.B, s.C);
+
+  }
+
+  function run(fromSample) {    var raw = input.value;
+    if (!raw || !raw.trim()) {
+      flash(t().empty, true);
+      input.focus();
+      return;
+    }
+    flash(raw.length > MAX ? t().tooLong : "");
+    var text = raw.length > MAX ? raw.slice(0, MAX) : raw;
+    var ptype = $("ptype").value;
+    var findings = C.checkText(text, ptype);
+    var summary = C.summarize(findings);
+    if (summary.A > 0) { summary.verdict_ja = "A等級 " + summary.A + " 件。公開前に修正が必要な箇所があります。"; }
+    state = {
+      rawText: raw,
+      findings: findings,
+      summary: summary,
+      picks: C.freePick(findings),
+      label: fromSample ? (fromSample === true ? "SAMPLE" : "") : ""
+    };
+    $("result").classList.add("on");
+    render();
+    if (!fromSample) {
+      var y = $("result").getBoundingClientRect().top + window.pageYOffset - 72;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  }
+
+  /* init */
+  var saved = null;
+  try { saved = localStorage.getItem("jpgate-lang"); } catch (e) {}
+  var qp = null;
+  try { qp = new URLSearchParams(window.location.search); } catch (e) { qp = null; }
+  var qlang = qp && qp.get("lang");
+  setLang(qlang === "zh" || qlang === "ja" ? qlang : (saved === "zh" ? "zh" : "ja"));
+  var qsample = qp && qp.get("sample");
+  if (qsample === "ja" || qsample === "zh") {
+    input.value = SAMPLES[qsample];
+    $("charcount").textContent = input.value.length;
+    run(true);
+  }
+  var qst = qp && qp.get("selftest");
+  if (qst === "1") {
+    setTimeout(function () {
+      $("sample-ja").click();
+      setTimeout(function () {
+        $("lang-zh").click();
+        setTimeout(function () {
+          var n = document.querySelectorAll("#findings .finding").length;
+          var zhOk = document.documentElement.getAttribute("data-lang") === "zh";
+          var zhTitle = (document.querySelector("#findings h3") || {}).textContent || "";
+          $("lang-ja").click();
+          setTimeout(function () {
+            var line = document.createElement("div");
+            line.id = "selftest-out";
+            line.style.cssText = "padding:8px 24px;font:13px/1.7 monospace;background:#0b1f10;color:#7fe3a0";
+            line.textContent = "SELFTEST findings=" + n + " zh=" + zhOk + " ja=" +
+              (document.documentElement.getAttribute("data-lang") === "ja") +
+              " counts=" + $("cA").textContent + "/" + $("cB").textContent + "/" + $("cC").textContent +
+              " remain=" + $("remain-line").textContent + " zhTitle=" + zhTitle.slice(0, 18);
+            document.body.insertBefore(line, document.body.firstChild);
+          }, 150);
+        }, 250);
+      }, 250);
+    }, 200);
+  }
+})();
+</script>
+</body>
+</html>
