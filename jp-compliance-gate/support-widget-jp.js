@@ -242,7 +242,6 @@
     // honeypot
     var hpWrap = el("div", "jps-hp");
     hpWrap.setAttribute("aria-hidden", "true");
-    hpWrap.setAttribute("aria-hidden", "true");
     var hp = el("input");
     hp.type = "text"; hp.id = "jps-web"; hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off";
     hp.setAttribute("aria-hidden", "true");
