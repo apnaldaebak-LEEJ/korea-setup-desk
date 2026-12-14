@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日本电商文案合规检查｜表现风险门 Lite — 免费诊断</title>
+<meta name="description" content="往日本乐天、Amazon JP、TikTok Shop JP 上架之前，先检查商品页文案。按日本厚生劳动省、消费者厅与平台公开指南的 28 条规则，指出最需要修改的表达，附条文依据与可直接替换的日语写法。免费、中文界面、输入不离开浏览器。">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/najeon-32.png">
+<link rel="icon" type="image/png" sizes="128x128" href="../assets/najeon-128.png">
+<link rel="apple-touch-icon" href="../assets/najeon-180.png">
+<style>
+:root{
+  --ink:#111a23; --sub:#5d6b78; --faint:#7c8894;
+  --line:#e4e9ee; --line-2:#d3dae1; --bg:#ffffff; --paper:#fbfcfd; --soft:#f6f8f9;
+  --navy:#12283a; --navy-2:#1b3b53; --teal:#0d6e6a; --teal-soft:#eef6f5;
+  --a:#a4262c; --a-soft:#fbeeef; --b:#8a5300; --b-soft:#fdf6ea; --c:#3f5364; --c-soft:#f0f4f7;
+  --serif:"Songti SC","Noto Serif SC","Hiragino Mincho ProN","Yu Mincho",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:15.5px;line-height:1.9;letter-spacing:.004em;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:.01em}
+p{margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink)}
+.brand img{width:24px;height:24px;border-radius:4px}
+.brand .t{font-family:var(--serif);font-size:15px;font-weight:600}
+.brand .s{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint)}
+.top-cta{font-size:13px;border:1px solid var(--line-2);border-radius:3px;padding:7px 13px;color:var(--ink)}
+.top-cta:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+
+.hero{padding:58px 0 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fafbfc,#fff 80%)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:48px;align-items:start}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--teal);text-transform:uppercase}
+h1{font-size:clamp(26px,3.3vw,34px);line-height:1.65;margin:14px 0 16px}
+h1 .k{background:linear-gradient(transparent 72%,#d9ebe8 72%)}
+.lead{font-size:15.5px;color:#3d4b57;max-width:620px}
+.lead b{color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:5px 18px;margin:20px 0 0;font-size:12.5px;color:var(--sub)}
+.facts span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin-right:6px;vertical-align:2px}
+.cta{display:flex;gap:11px;flex-wrap:wrap;margin:24px 0 44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:3px;border:1px solid transparent;
+  font:inherit;font-size:14.5px;font-weight:700;padding:12px 21px;cursor:pointer;text-align:center}
+.btn.primary{background:var(--navy);color:#fff;border-color:#0c1f2e}
+.btn.primary:hover{background:var(--navy-2);text-decoration:none}
+.btn.ghost{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+.btn.off{background:#eef1f3;color:#7b8894;border-color:#e2e7eb;cursor:default}
+.btn.off:hover{background:#eef1f3;color:#7b8894;text-decoration:none}
+
+.spec{border:1px solid var(--line);background:#fff;margin-bottom:44px}
+.spec-h{padding:9px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.spec dl{display:grid;grid-template-columns:88px 1fr;margin:0;font-size:12.5px}
+.spec dt{padding:8px 10px 8px 15px;border-bottom:1px solid var(--line);color:var(--faint);background:var(--paper)}
+.spec dd{padding:8px 15px 8px 10px;border-bottom:1px solid var(--line);margin:0;color:#33424e}
+.spec dl>*:nth-last-child(-n+2){border-bottom:0}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:0}.spec{max-width:540px}}
+
+section.block{padding:58px 0;border-bottom:1px solid var(--line)}
+section.block.alt{background:var(--paper)}
+.sec-head{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:baseline;margin-bottom:28px}
+.sec-head .num{font-family:var(--mono);font-size:12px;color:var(--faint);border-top:1px solid var(--ink);padding-top:8px}
+.sec-head h2{font-size:clamp(20px,2.4vw,25px);line-height:1.6}
+.sec-head .sub{margin-top:6px;color:var(--sub);font-size:14px}
+@media(max-width:620px){.sec-head{grid-template-columns:1fr;gap:8px}.sec-head .num{border-top:0;padding-top:0}}
+
+table.cmp{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border:1px solid var(--line)}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--navy);color:#fff;font-weight:600;font-size:12.5px;letter-spacing:.03em}
+table.cmp tr:last-child td{border-bottom:0}
+.tag{display:inline-block;min-width:20px;text-align:center;border-radius:2px;font-family:var(--mono);font-size:11px;padding:1px 5px;color:#fff}
+.tag.a{background:var(--a)}.tag.b{background:var(--b)}.tag.c{background:var(--c)}
+.no{color:var(--a);font-weight:700}
+.yes{color:var(--teal);font-weight:700}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);background:#fff;padding:20px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card .n{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.1em}
+.card p{font-size:14px;color:#46545f}
+
+.sample{border:1px solid var(--line-2);background:#fff}
+.sample-h{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--navy);color:#fff}
+.sample-h .t{font-size:13px;font-weight:700}
+.sample-h .mono{color:#9fb6c6}
+.sample-b{padding:20px 18px}
+.chip{display:inline-block;border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--sub);margin:0 6px 6px 0}
+
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.price{grid-template-columns:1fr}}
+.pcard{border:1px solid var(--line-2);background:#fff;padding:24px;display:flex;flex-direction:column}
+.pcard.lite{border-color:var(--navy);box-shadow:0 1px 0 rgba(17,26,35,.04)}
+.pcard .h{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.pcard .amt{font-family:var(--serif);font-size:32px;margin:8px 0 2px}
+.pcard .amt small{font-family:var(--sans);font-size:12.5px;color:var(--sub);font-weight:400}
+.pcard ul{margin:14px 0 20px;padding-left:18px;font-size:14px;color:#3d4b57}
+.pcard li{margin-bottom:6px}
+.pcard .btn{margin-top:auto}
+
+.note{border:1px solid #e7d3ae;background:#fdf8ee;padding:16px 18px;font-size:13.5px;color:#6b4a10}
+.disclaim{border:1px solid var(--line);background:var(--soft);padding:18px;font-size:13.5px;color:#3d4b57}
+.disclaim b{color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋";color:var(--teal);margin-right:9px;font-family:var(--mono)}
+details[open] summary::before{content:"－"}
+details p{font-size:14px;color:#3d4b57;margin-top:10px}
+footer{padding:34px 0 60px;font-size:12.5px;color:var(--faint)}
+footer a{color:var(--sub)}
+.kv{display:grid;grid-template-columns:150px 1fr;font-size:13px;border-top:1px solid var(--line);margin-top:14px}
+.kv dt{padding:9px 0;border-bottom:1px solid var(--line);color:var(--faint)}
+.kv dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0;color:#33424e}
+@media(max-width:520px){.kv{grid-template-columns:110px 1fr}}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;background:rgba(18,40,58,.97);color:#fff;
+  display:none;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;z-index:40}
+.sticky-cta .t{font-size:13px}
+.sticky-cta a{background:#fff;color:var(--navy);border-radius:3px;padding:8px 14px;font-size:13px;font-weight:700}
+@media(max-width:640px){.sticky-cta{display:flex}footer{padding-bottom:90px}}
+</style>
+</head>
+<body>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="./">
+    <img src="../assets/najeon-32.png" alt="">
+    <span><span class="t">表现风险门</span> <span class="s">JP COMPLIANCE GATE</span></span>
+  </a>
+  <a class="top-cta" href="../?lang=zh">免费诊断 →</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap"><div class="hero-grid">
+  <div>
+    <div class="eyebrow">JP EC · 文案合规 / 中文版</div>
+    <h1>上架之前，先把<span class="k">“会被下架的句子”</span>挑出来。</h1>
+    <p class="lead">把商品名、卖点和详情文案粘进检查器，按日本厚生劳动省、消费者厅与各平台公开指南的 <b>28 条规则</b>比对，指出最需要修改的表达，附条文依据和<b>可以直接替换的日语写法</b>。免费、中文界面、输入不离开浏览器。</p>
+    <div class="facts"><span>免费诊断</span><span>28 条规则</span><span>中文界面</span><span>不保证合规</span></div>
+    <div class="cta">
+      <a class="btn primary" href="../?lang=zh">立即免费诊断</a>
+      <a class="btn ghost" href="./sample.html">看一份示例报告</a>
+    </div>
+  </div>
+  <div class="spec">
+    <div class="spec-h"><span class="mono">対象 / SCOPE</span><span class="mono">v0.1</span></div>
+    <dl>
+      <dt>平台</dt><dd>乐天 / Amazon JP / TikTok Shop JP</dd>
+      <dt>品类</dt><dd>化妆品・健康食品・美容仪器・杂货</dd>
+      <dt>法域</dt><dd>药机法・景表法・健康增进法・特商法</dd>
+      <dt>输出</dt><dd>A/B/C 等级・条文链接・改写例</dd>
+      <dt>输入</dt><dd>浏览器内处理，不上传不保存</dd>
+      <dt>费用</dt><dd><b>免费</b>（付费方案准备中）</dd>
+    </dl>
+  </div>
+</div></div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="num">01</div><div>
+    <h2>“翻译一下就好”是最贵的一步</h2>
+    <div class="sub">下架、停售的通知里，原因往往不是图片、不是价格，而是功效和最高级的说法。中国卖家最容易踩的，是三个词。</div>
+  </div></div>
+
+  <table class="cmp">
+    <thead><tr><th style="width:26%">中文原词</th><th style="width:34%">直译后的日语</th><th>在日本会发生什么</th></tr></thead>
+    <tbody>
+      <tr><td>美白 / 祛斑</td><td>美白／シミが消える</td><td><span class="no">原则不可用。</span>普通化妆品可标示的功效只有厚生劳动省通知的 56 项，“美白”不在其中；色斑只能写到“防止因日晒产生的色斑、雀斑”。</td></tr>
+      <tr><td>抗衰 / 逆龄 / 激活细胞</td><td>アンチエイジング／細胞を活性化</td><td><span class="no">越界。</span>化妆品的作用被限定为“缓和”，读起来像药理作用的说法属于功效外标示。</td></tr>
+      <tr><td>No.1 / 世界首创 / 100%</td><td>No.1／世界初／100%</td><td><span class="tag b">B</span> 需要客观依据，并写明比较的时期・范围・调查主体。没有依据就是景表法上的不当标示。</td></tr>
+      <tr><td>只有详情页，没有特商法表记</td><td>—</td><td><span class="tag a">A</span> 通信贩卖必须标示 8 项（经营者名・地址・电话・价格・运费・支付方式・交付时间・退货特约）。少一项就有违规风险。</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="num">02</div><div>
+    <h2>免费诊断给什么</h2>
+    <div class="sub">不是“感觉不对”，而是能直接改的东西。一份输入，最多 3 处 A 等级 + 条依据 + 可直接粘贴的日语改写例。</div>
+  </div></div>
+  <div class="grid3">
+    <div class="card"><div class="n">01</div><h3>三级风险</h3><p>A＝上架前必须改（功效外・未认可功效）／B＝需要补依据或限定条件／C＝表达方式待确认。等级不同，处理不同。</p></div>
+    <div class="card"><div class="n">02</div><h3>条文与出处</h3><p>每一条都附厚生劳动省通知、消费者厅指南的链接。社内说明、跟工厂对齐时可以直接引用。</p></div>
+    <div class="card"><div class="n">03</div><h3>中文要点</h3><p>每条风险配一句中文说明，方便转给团队。日语改写例按 56 项范围给，不用自己再猜。</p></div>
+  </div>
+  <div class="note" style="margin-top:22px">
+    <b>免费的部分里，一定包含「修改前后对比」。</b> 原句、改后句、依据条文并排给出，方便直接交给运营或工厂。付费方案在这个基础上做全量：所有商品、所有检出项、每月一次汇总。
+  </div>
+  <div class="note" style="margin-top:22px">
+    <b>为什么先给免费的 3 处？</b> 因为 3 处正好够判断“这个工具是不是真懂日本规则”。剩下的、商品全品类、月度跟进，才是付费方案要做的事。
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="num">03</div><div>
+    <h2>示例报告（节选）</h2>
+    <div class="sub">中文商品文案「美白保湿精华／祛斑霜」的一份实际诊断结果。</div>
+  </div></div>
+  <div class="sample">
+    <div class="sample-h"><span class="t">商品页文案 风险诊断报告</span><span class="mono">SAMPLE / 2026-12</span></div>
+    <div class="sample-b">
+      <div><span class="chip">化妆品</span><span class="chip">输入 89 字</span><span class="chip">A 4 件 / B 7 件</span></div>
+      <table class="cmp" style="margin-top:14px">
+        <thead><tr><th style="width:12%">等级</th><th style="width:26%">检出</th><th>理由（中文要点）</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag a">A</span></td><td>美白</td><td>普通化妆品可标示的功效仅限 56 项，“美白”不在其中。只有明确标注为彩妆效果时才可例外。普通化妆品不能借用医药部外品的认可功效。</td></tr>
+          <tr><td><span class="tag a">A</span></td><td>祛斑 / 祛痘</td><td>化妆品对色斑只能写到“防止因日晒产生的色斑、雀斑”。“祛除”属于功效外。</td></tr>
+          <tr><td><span class="tag a">A</span></td><td>燃脂瘦身 / 减肥</td><td>化妆品不是药品，瘦身类表达属于医药品标示。</td></tr>
+          <tr><td><span class="tag a">A</span></td><td>除菌率 99.9%</td><td>除菌・杀菌是医药部外品或杂货（用途不同）的范围，普通化妆品不可标示。</td></tr>
+          <tr><td><span class="tag b">B</span></td><td>抗皱紧致</td><td>需要限定条件，例如“因干燥引起的小细纹变得不明显”。</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px;color:var(--sub);margin-top:12px">完整报告另附：每条的条文链接、日语改写例、特商法 8 项检查表。</p>
+      <div style="margin-top:14px"><a class="btn ghost" href="./sample.html">打开完整示例报告</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="num">04</div><div>
+    <h2>价格</h2>
+    <div class="sub">免费的部分一直免费。付费方案只卖“每月都要重复做的那件事”。</div>
+  </div></div>
+  <div class="price">
+    <div class="pcard">
+      <div class="h">FREE</div>
+      <div class="amt">¥0</div>
+      <ul>
+        <li>文案 1 件诊断（A 等级最多 3 处）</li>
+        <li>日语改写例 1 条 + 中文要点</li>
+        <li>条文・指南链接</li>
+        <li>无需注册，输入不上传</li>
+      </ul>
+      <a class="btn ghost" href="../?lang=zh">马上试用</a>
+    </div>
+    <div class="pcard lite">
+      <div class="h">LITE / 年额</div>
+      <div class="amt">CN¥121 <small>人民币 / 年（含税，约合 24,000 韩元）</small></div>
+      <ul>
+        <li>每月 <b>5 件</b>商品页诊断（商品名・卖点・详情）</li>
+        <li><b>全量改写</b>：不只 3 处，检出全部逐条给出可粘贴的日语写法</li>
+        <li>综合报告（等级・条文依据・修改前后对比）</li>
+        <li>中文要点，方便转给团队</li>
+        <li>乐天 CSV <b>每月 50 行</b>自动修正（Shift_JIS・字数・必填・禁止词）</li>
+        <li>每月 1 份汇总（本月问题与改法）</li>
+        <li>取消在下次更新日之前即可，不产生之后的费用</li>
+      </ul>
+      <span class="btn off">支付通道准备中</span>
+    </div>
+  </div>
+  <div class="note" style="margin-top:20px">
+    <b>为什么是年额？</b> 日本本地的文案代检行情是一件 5,000～16,500 日元（约 ¥230～760）。Lite 一整年的费用还不到一件代检的一半。按月扣款会被固定的支付手续费吃掉一大截，所以这里的价格只做年额（含税）。
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="sec-head"><div class="num">05</div><div>
+    <h2>我们不做什么</h2>
+    <div class="sub">这里的边界写清楚，合作才长。</div>
+  </div></div>
+  <div class="disclaim">
+    <p><b>本工具仅用于日本电商商品页面的广告合规风险初步筛查，结果仅供参考，不构成法律意见，亦不保证完全符合法律法规或通过平台审核；正式发布前，请咨询具备相应资质的专业人士，并自行确认相关法律法规及平台规则。</b></p>
+    <p style="margin-top:8px">是否上架、上架后如何对应，由商家自己判断并负责。判断困难的表达，请咨询日本的药事・景表・特商法专家。医药部外品的认可功效，以批准内容为准，我们不会替您写。</p>
+  </div>
+
+  <div style="margin-top:26px">
+    <details><summary>中文文案直接翻译，为什么还是不行？</summary>
+      <p>因为问题不在翻译质量，而在词的强度。“祛斑”“燃脂”在中文商品页里很常见，但换成日语后，会变成日本一般化妆品不能标示的功效。工具把这类“翻过去就超范围”的词单独标出来。</p></details>
+    <details><summary>检查器会把我的文案发给别人吗？</summary>
+      <p>不会。输入在浏览器里处理，不上传、不保存、不需要注册。付费方案的诊断通过另外的窗口提交，只在处理时需要，处理完按期限删除。</p></details>
+    <details><summary>能保证不被下架吗？</summary>
+      <p>不能保证。检查器覆盖的是公开规则里最常见的风险点，平台的判断和个别商品的情况会超出这个范围。所以报告里每条都标了等级和出处，最终判断留给商家。</p></details>
+    <details><summary>只有乐天和 Amazon JP 能用吗？</summary>
+      <p>TikTok Shop JP 的文案也能检查。平台的禁止词、外部链接、联系方式等项目，按各平台公开的规则比对。</p></details>
+  </div>
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="sec-head"><div class="num">06</div><div><h2>运营者信息</h2></div></div>
+  <dl class="kv">
+    <dt>服务名</dt><dd>表现风险门 / JP Compliance Gate（Lite）</dd>
+    <dt>运营者</dt><dd>LEE_J</dd>
+    <dt>所在地</dt><dd>大韩民国 大田广域市</dd>
+    <dt>联系方式</dt><dd>页面右下角 AI 窗口（中文・日语，24 小时）；需要书面提供经营者名・地址・电话时，请在该窗口提交请求，原则上 2 个工作日内以 PDF 回复。</dd>
+    <dt>销售主体</dt><dd>付费方案通过 Gumroad 销售（Gumroad 为 merchant of record，负责结算与税务）。</dd>
+    <dt>退款</dt><dd>年额方案按未使用部分不退款；解约请在下一次更新日之前完成。</dd>
+  </dl>
+  <p style="font-size:12.5px;color:var(--faint);margin-top:16px">本页为简体中文版。日语原文与更详细的说明在 <a href="../">日语页面</a>。</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  © 2026 表现风险门 · <a href="../">日本語</a> · <a href="./sample.html">示例报告</a>
+</div></footer>
+
+<div class="sticky-cta">
+  <div class="t">先免费检查 1 件</div>
+  <a href="../?lang=zh">免费诊断</a>
+</div>
+
+</body>
+</html>
