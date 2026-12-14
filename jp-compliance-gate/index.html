@@ -1044,6 +1044,8 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
       ? "日本电商文案合规检查｜药机法・景表法・特商法 — 免费检查"
       : "商品ページ表現リスク点検｜薬機法・景表法・特商法 — 無料診断";
     try { localStorage.setItem("jpgate-lang", lang); } catch (e) {}
+    // AIサポート窓口（support-widget-jp.js）もページの言語に合わせる
+    try { if (window.JPGATE && window.JPGATE.setLang) window.JPGATE.setLang(lang); } catch (e) {}
     if ($("result").classList.contains("on")) render();
     $("charcount").textContent = $("input").value.length;
   }
