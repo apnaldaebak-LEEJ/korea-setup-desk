@@ -96,8 +96,8 @@ table.cmp tr:last-child td{border-bottom:0}
 .sample-b{padding:20px 18px}
 .chip{display:inline-block;border:1px solid var(--line-2);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--sub);margin:0 6px 6px 0}
 
-.price{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-@media(max-width:820px){.price{grid-template-columns:1fr}}
+.price{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:18px}
+@media(max-width:960px){.price{grid-template-columns:1fr}}
 .pcard{border:1px solid var(--line-2);background:#fff;padding:24px;display:flex;flex-direction:column}
 .pcard.lite{border-color:var(--navy);box-shadow:0 1px 0 rgba(17,26,35,.04)}
 .pcard .h{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
@@ -159,7 +159,7 @@ footer a{color:var(--sub)}
       <dt>法域</dt><dd>药机法・景表法・健康增进法・特商法</dd>
       <dt>输出</dt><dd>A/B/C 等级・条文链接・改写例</dd>
       <dt>输入</dt><dd>浏览器内处理，不上传不保存</dd>
-      <dt>费用</dt><dd><b>免费</b>／Lite 年额 <b>₩24,000</b>（约 CN¥121・含税）</dd>
+      <dt>费用</dt><dd><b>免费</b>／单次 <b>₩2,900</b>（约 CN¥15）／Lite 年额 <b>₩24,000</b>（约 CN¥121・含税）</dd>
     </dl>
   </div>
 </div></div></section>
@@ -241,6 +241,19 @@ footer a{color:var(--sub)}
       </ul>
       <a class="btn ghost" href="../?lang=zh">马上试用</a>
     </div>
+    <div class="pcard">
+      <div class="h">单次 / QUICK CHECK</div>
+      <div class="amt">₩2,900 <small>1 次（约 CN¥15）</small></div>
+      <ul>
+        <li><b>1 个商品页</b>（商品名・卖点・详情文）2 个工作日内点检</li>
+        <li><b>全部问题（A/B/C）</b>＋条文依据与公开指南链接</li>
+        <li>可直接使用的<b>日语改写示例</b>（每条 1 案）</li>
+        <li><b>修改后全文</b>（单页草稿・可直接粘贴）</li>
+        <li>中文要点＋<b>PDF 报告</b></li>
+        <li>一次买断，<b>无自动续费</b></li>
+      </ul>
+      <a class="btn primary" href="https://daebak7.gumroad.com/l/jp-ec-copy-check-cn-quick" target="_blank" rel="noopener">单次点检（₩2,900 / 约 CN¥15）</a>
+    </div>
     <div class="pcard lite">
       <div class="h">LITE / 年额</div>
       <div class="amt">₩24,000 <small>韩元 / 年（含税・约 CN¥121）</small></div>
@@ -257,13 +270,13 @@ footer a{color:var(--sub)}
     </div>
   </div>
   <div class="note" style="margin-top:20px">
-    <b>价格与结算：</b>按钮打开 Gumroad 的结算页面（Gumroad 为 merchant of record，负责结算与税务）。价格以韩元 <b>₩24,000</b>（年额・含税）计价，约合 <b>CN¥121</b>；实际扣款金额按发卡行的汇率与手续费换算，可能与页面显示略有差异，以 Gumroad 结算画面显示的金额为准。
+    <b>价格与结算：</b>按钮打开 Gumroad 的结算页面（Gumroad 为 merchant of record，负责结算与税务）。Lite 以韩元 <b>₩24,000</b>（年额・含税）计价，约合 <b>CN¥121</b>；单次点检为 <b>₩2,900</b>（1 次・约 CN¥15・无自动续费）。实际扣款金额按发卡行的汇率与手续费换算，可能与页面显示略有差异，以 Gumroad 结算画面显示的金额为准。
   </div>
   <div class="note" style="margin-top:14px">
-    <b>已购买？</b>在 <a href="https://jarvis-hq.tail55a5c5.ts.net/api/support-chat?page=paid&amp;lang=zh" target="_blank" rel="noopener">文案提交表</a> 填写买家邮箱和商品页文案，即可获得受付编号。每月 5 件以内，原则 2 个工作日内以 PDF 回复。
+    <b>已购买？</b>在 <a href="https://jarvis-hq.tail55a5c5.ts.net/api/support-chat?page=paid&amp;lang=zh" target="_blank" rel="noopener">文案提交表</a> 填写买家邮箱和商品页文案，即可获得受付编号。单次票为 1 页 1 次，Lite 每月 5 件以内；均原则 2 个工作日内以 PDF 回复。
   </div>
   <div class="note" style="margin-top:20px">
-    <b>为什么是年额？</b> 日本本地的文案代检行情是一件 5,000～16,500 日元（约 ¥230～760）。Lite 一整年的费用还不到一件代检的一半。按月扣款会被固定的支付手续费吃掉一大截，所以这里的价格只做年额。
+    <b>单次还是年额？</b> 日本本地的文案代检行情是一件 5,000～16,500 日元（约 ¥230～760）。单次点检 <b>₩2,900（约 CN¥15）</b> 用一次买一次；如果每月都上新，年额 Lite 每月 5 件、全年 60 件，平均每页约 <b>₩400</b>，更省钱。按月扣款会被固定的支付手续费吃掉一大截，所以订阅只做年额。
   </div>
 </div></section>
 
