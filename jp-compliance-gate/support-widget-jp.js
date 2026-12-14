@@ -46,6 +46,7 @@
       errRate: "送信が続いたため、しばらく時間をおいてからお試しください。",
       errChat: "いま回答を作成できませんでした。時間をおいて再度お試しください。",
       receiptLabel: "受付番号",
+      again: "続けて請求する",
       empty: "ご質問を入力してください。"
     },
     zh: {
@@ -81,6 +82,7 @@
       errRate: "发送过于频繁，请稍后再试。",
       errChat: "目前无法生成回答，请稍后重试。",
       receiptLabel: "受理编号",
+      again: "再次填写",
       empty: "请输入问题。"
     }
   };
@@ -136,6 +138,8 @@
     ".jps-out.on{display:block}",
     ".jps-out .rid{display:inline-block;font-family:'SFMono-Regular',Menlo,Consolas,monospace;font-size:11.5px;letter-spacing:.04em;background:#fff;border:1px solid #bcd9d5;border-radius:2px;padding:1px 6px;margin-top:4px}",
     ".jps-err{margin-top:8px;font-size:11.5px;color:#a4262c;display:none}",
+    ".jps-form.sent p.lead,.jps-form.sent .jps-f,.jps-form.sent .jps-chk,.jps-form.sent .jps-submit{display:none}",
+    ".jps-again{margin-top:8px;border:1px solid #bcd9d5;background:#fff;color:#0d6e6a;font:inherit;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:2px;cursor:pointer}",
     ".jps-err.on{display:block}",
     ".lnkjp{font:inherit;font-size:inherit;color:#0d6e6a;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}",
     "@media(max-width:520px){.jps{right:12px;bottom:12px}.jps-panel{width:calc(100vw - 20px);max-height:82vh}.jps-log{padding:12px}}"
@@ -237,11 +241,11 @@
 
     // honeypot
     var hpWrap = el("div", "jps-hp");
-    var hpLab = el("label", null, "website");
-    hpLab.setAttribute("for", "jps-web");
+    hpWrap.setAttribute("aria-hidden", "true");
     var hp = el("input");
     hp.type = "text"; hp.id = "jps-web"; hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off";
-    hpWrap.appendChild(hpLab); hpWrap.appendChild(hp);
+    hp.setAttribute("aria-hidden", "true");
+    hpWrap.appendChild(hp);
 
     var chkWrap = el("label", "jps-chk");
     var chk = el("input");
@@ -452,9 +456,22 @@
             out.appendChild(document.createElement("br"));
             out.appendChild(tag);
           }
+          var again = el("button", "jps-again", t().again);
+          again.type = "button";
+          again.addEventListener("click", function () {
+            form.classList.remove("sent");
+            out.className = "jps-out";
+            out.textContent = "";
+            err.className = "jps-err";
+            chk.checked = false;
+            try { fName.input.focus(); } catch (e) {}
+          });
+          out.appendChild(again);
           out.className = "jps-out on";
+          form.classList.add("sent");
           form.reset();
           chk.checked = false;
+          try { out.scrollIntoView({ block: "nearest" }); } catch (e) {}
         }).catch(function () {
           done();
           err.textContent = t().errNet;
