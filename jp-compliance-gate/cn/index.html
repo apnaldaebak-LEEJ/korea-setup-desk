@@ -159,6 +159,23 @@ footer a{color:var(--sub)}
 .sticky-cta .t{font-size:13px}
 .sticky-cta a{background:#fff;color:var(--navy);border-radius:3px;padding:8px 14px;font-size:13px;font-weight:700}
 @media(max-width:640px){.sticky-cta{display:flex}footer{padding-bottom:90px}}
+/* 事件型フック + 結果サンプルカード */
+.hook{font-size:clamp(16px,2vw,19px);font-weight:700;line-height:1.6;color:var(--navy);
+  margin:16px 0 0;padding-left:11px;border-left:3px solid var(--a)}
+.hook .q{display:block;font-size:.84em;font-weight:600;color:var(--sub);margin-top:2px}
+.cc{border:1px solid var(--line-2);background:var(--paper);margin:22px 0 0;overflow:hidden}
+.cc-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 15px;
+  border-bottom:1px solid var(--line);background:#fff}
+.cc-h .t{font-size:13.5px;font-weight:700}
+.cc-b{display:grid;grid-template-columns:86px 1fr}
+.cc-b .k{padding:10px 13px;border-bottom:1px solid var(--line);background:#fff;
+  color:var(--sub);font-size:12.5px;font-weight:600}
+.cc-b .v{padding:10px 15px;border-bottom:1px solid var(--line);font-size:14.5px}
+.cc-b .v code{font-family:var(--mono);font-size:12.5px;background:var(--teal-soft);padding:2px 6px}
+.cc-b .v .g{color:var(--a);font-weight:700;margin-right:6px}
+.cc-b .v mark{background:#fbe6ee;color:#8f2026;padding:1px 2px;font-weight:700}
+.cc-f{padding:10px 15px;font-size:12.5px;color:var(--sub);background:#fff}
+@media(max-width:640px){.cc-b{grid-template-columns:1fr}.cc-b .k{border-bottom:0;padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -176,8 +193,9 @@ footer a{color:var(--sub)}
   <div>
     <div class="eyebrow">JP EC · 文案合规 / 中文版</div>
     <h1>上架之前，先把<span class="k">“会被下架的句子”</span>挑出来。</h1>
+    <p class="hook">收到乐天的违规通知，却不知道是哪一句？<span class="q">日本站商品文案哪里有风险？免费检查并提供日语修改示例。</span></p>
     <p class="lead">把商品名、卖点和详情文案粘进检查器，按日本厚生劳动省、消费者厅与各平台公开指南的 <b>28 条规则</b>比对，指出最需要修改的表达，附条文依据和<b>可以直接替换的日语写法</b>。免费、中文界面、输入不离开浏览器。</p>
-    <div class="facts"><span>免费诊断</span><span>28 条规则</span><span>中文界面</span><span>不保证合规</span></div>
+    <div class="facts"><span>免费诊断</span><span>28 条规则</span><span>中文界面</span><span>不保证合规</span><span>自动检查（非人工审核）</span></div>
     <div class="cta">
       <a class="btn primary" href="../?lang=zh">立即免费诊断</a>
       <a class="btn ghost" href="./sample.html">看一份示例报告</a>
@@ -228,6 +246,27 @@ footer a{color:var(--sub)}
   </div>
   <div class="note" style="margin-top:22px">
     <b>为什么先给免费的 3 处？</b> 因为 3 处正好够判断“这个工具是不是真懂日本规则”。剩下的全量检出，交给一次买断的离线版（₩7,900），不用再付月费。
+  </div>
+
+  <div class="cc">
+    <div class="cc-h">
+      <span class="t">一条的检出到改写（实际输出示例）</span>
+      <span class="mono">SAMPLE / 原文 → 检出 → 修改 → 依据</span>
+    </div>
+    <div class="cc-b">
+      <div class="k">原文</div>
+      <div class="v">【美白保湿エッセンス】<mark>シミが消える</mark>美容液</div>
+      <div class="k">检出</div>
+      <div class="v"><span class="g">A</span>“消除・去除色斑”超出普通化妆品可标示的功效范围（药机法）</div>
+      <div class="k">日语修改</div>
+      <div class="v"><code>日やけによるシミ・ソバカスを防ぐ</code>（仅限具紫外线防护效果的产品）</div>
+      <div class="k">依据</div>
+      <div class="v">厚生劳动省 药食发0721第1号 别表第1（56 项）</div>
+    </div>
+    <div class="cc-f">这一条是从免费检查实际返回的内容里取出的一条：原文、等级、日语改写、条文依据并排给出。判定为自动检查，不是人工审核或代办。付款后 30 天内无论理由全额退款。</div>
+  </div>
+  <div class="cta" style="margin:20px 0 0">
+    <a class="btn primary" href="../?lang=zh">立即免费诊断（1 件・3 处）</a>
   </div>
 </div></section>
 
@@ -399,5 +438,6 @@ footer a{color:var(--sub)}
   <a href="../?lang=zh">免费诊断</a>
 </div>
 
+<script src="../gate-track.js?v=20261215"></script>
 </body>
 </html>
