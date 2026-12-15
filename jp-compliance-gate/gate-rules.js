@@ -4,10 +4,11 @@ root.GATE_RULES = {
  "version": "0.1.0",
  "baseline_date": "2026年12月14日",
  "search_scope": "入力テキスト（商品名・キャッチコピー・説明文）",
- "disclaimer_ja": "本サービスは入力テキスト（商品名・キャッチコピー・説明文）を対象に、2026年12月14日時点の基準でリスク候補を抽出します。未検出の可能性があり、法律相談サービスではありません。適法性・審査通過の保証や申請代行は行いません。掲載の最終判断と責任は広告を行う事業者にあります。",
- "disclaimer_zh": "本服务以输入的文本（商品名・卖点・描述）为对象，按2026年12月14日时点的标准提取风险表述。可能存在未检出情形，且不构成法律咨询服务，不保证合法合规或审核通过，也不代为办理申请。发布与否的最终判断与责任由投放广告的商家承担。",
+ "search_scope_zh": "输入的文本（商品名称・卖点・描述）",
+ "disclaimer_ja": "本ツールは入力テキスト（商品名・キャッチコピー・説明文）を対象に、2026年12月14日時点の基準でリスク候補を抽出します。未検出の可能性があり、法律相談サービスではありません。適法性・審査通過の保証や申請代行は行いません。掲載の最終判断と責任は広告を行う事業者にあります。",
+ "disclaimer_zh": "本工具以输入的文本（商品名・卖点・描述）为对象，按2026年12月14日时点的标准提取风险表述。可能存在未检出情形，且不构成法律咨询服务，不保证合法合规或审核通过，也不代为办理申请。发布与否的最终判断与责任由投放广告的商家承担。",
  "report_head_ja": "検査範囲：入力テキスト（商品名・キャッチコピー・説明文）のみ／法令基準日：2026年12月14日／指摘がなくても適法とは限らず、未検出があり得ます／本書は法律相談ではありません。最終判断は事業者の責任で、必要に応じ専門家にご確認ください。",
- "cta_ja": "全件・根拠条文・中国語注記つきの完全レポートは有料プラン（年1,800円／月あたり150円・月5件まで）でご利用いただけます（詳細は販売ページへ）。",
+ "cta_ja": "全件・根拠条文・中国語注記つきの完全レポートは買い切り版（880円・利用期限なし・自動更新なし）でご利用いただけます。",
  "product_types": [
   "化粧品",
   "医薬部外品",
@@ -89,6 +90,15 @@ root.GATE_RULES = {
    ]
   },
   {
+   "ja": "支払時期",
+   "zh": "支付时间",
+   "pats": [
+    "(支払|お支払|決済)(時期|日|タイミング)",
+    "前払い",
+    "注文(確定|完了)(後|時)[^。]{0,20}(支払|決済)"
+   ]
+  },
+  {
    "ja": "引渡時期",
    "zh": "交货时间",
    "pats": [
@@ -142,7 +152,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、キメを整える"
   },
   {
    "id": "YAKKI-SHIMI",
@@ -174,7 +185,8 @@ root.GATE_RULES = {
      "label": "薬機法.com「美白の表現範囲」／国民生活センター 化粧品広告の解説（2024年2月）",
      "url": "https://www.yakujihou.com/rule/bihaku/"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-SHIMI-COND",
@@ -207,7 +219,8 @@ root.GATE_RULES = {
      "label": "京都府「化粧品の効能効果の範囲について」（56項目一覧）",
      "url": "https://www.pref.kyoto.jp/yakumu/koukoku/kesyouhin-kounou.html"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-SHIWA",
@@ -240,7 +253,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-KOJIWA",
@@ -273,7 +287,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-AGING",
@@ -312,7 +327,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-CELL",
@@ -353,7 +369,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-SAIKIN",
@@ -391,7 +408,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "清潔に保つ"
   },
   {
    "id": "YAKKI-SHINTO",
@@ -432,7 +450,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
     }
-   ]
+   ],
+   "copy": "角質層にうるおいを与える"
   },
   {
    "id": "YAKKI-PORE",
@@ -466,7 +485,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "肌をひきしめる"
   },
   {
    "id": "YAKKI-DIET",
@@ -510,7 +530,8 @@ root.GATE_RULES = {
      "label": "東京都保健医療局「雑貨等の広告について（薬事該当性）」",
      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/yakuzaishi/kanshi/kokoku/zakka.html"
     }
-   ]
+   ],
+   "copy": "毎日のケアを続けやすくする"
   },
   {
    "id": "YAKKI-BODY",
@@ -550,7 +571,8 @@ root.GATE_RULES = {
      "label": "東京都保健医療局「雑貨等の広告について（薬事該当性）」",
      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/yakuzaishi/kanshi/kokoku/zakka.html"
     }
-   ]
+   ],
+   "copy": "使用感（温感・振動・押圧）を確かめながらお使いいただけます"
   },
   {
    "id": "YAKKI-DATSUMO",
@@ -583,7 +605,8 @@ root.GATE_RULES = {
      "label": "東京都保健医療局「雑貨等の広告について（薬事該当性）」",
      "url": "https://www.hokeniryo.metro.tokyo.lg.jp/yakuzaishi/kanshi/kokoku/zakka.html"
     }
-   ]
+   ],
+   "copy": "日々のお手入れに"
   },
   {
    "id": "YAKKI-DISEASE",
@@ -635,7 +658,8 @@ root.GATE_RULES = {
      "label": "消費者庁「健康増進法（誇大表示の禁止）」・健康食品に関する景表法及び健康増進法上の留意事項",
      "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/"
     }
-   ]
+   ],
+   "copy": "肌をすこやかに保つ"
   },
   {
    "id": "YAKKI-ISHI",
@@ -665,7 +689,8 @@ root.GATE_RULES = {
      "label": "薬機法第66条（虚偽・誇大な広告の禁止）",
      "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
     }
-   ]
+   ],
+   "copy": ""
   },
   {
    "id": "KEIHYO-NO1",
@@ -715,7 +740,8 @@ root.GATE_RULES = {
      "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
      "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
     }
-   ]
+   ],
+   "copy": ""
   },
   {
    "id": "KEIHYO-CHO",
@@ -761,7 +787,8 @@ root.GATE_RULES = {
      "label": "薬機法第66条（虚偽・誇大な広告の禁止）",
      "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌のキメを整えます"
   },
   {
    "id": "KEIHYO-NIJU",
@@ -798,7 +825,8 @@ root.GATE_RULES = {
      "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
      "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
     }
-   ]
+   ],
+   "copy": ""
   },
   {
    "id": "KEIHYO-TAIKEN",
@@ -836,7 +864,8 @@ root.GATE_RULES = {
      "label": "消費者庁「打消し表示に関する表示方法及び表示内容に関する留意点」",
      "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/pdf/fair_labeling_180607_0004.pdf"
     }
-   ]
+   ],
+   "copy": "個人の感想です"
   },
   {
    "id": "KEIHYO-SUCHI",
@@ -869,7 +898,8 @@ root.GATE_RULES = {
      "label": "消費者庁「健康増進法（誇大表示の禁止）」・健康食品に関する景表法及び健康増進法上の留意事項",
      "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/"
     }
-   ]
+   ],
+   "copy": "使い続けることで、うるおいを実感いただけます"
   },
   {
    "id": "KENZO-SHINTAI",
@@ -919,7 +949,8 @@ root.GATE_RULES = {
      "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
      "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
     }
-   ]
+   ],
+   "copy": "栄養補給・健康維持に"
   },
   {
    "id": "CN-QUBAN",
@@ -953,7 +984,8 @@ root.GATE_RULES = {
      "label": "薬機法.com「美白の表現範囲」／国民生活センター 化粧品広告の解説（2024年2月）",
      "url": "https://www.yakujihou.com/rule/bihaku/"
     }
-   ]
+   ],
+   "copy": "日やけによるシミ・ソバカスを防ぐ"
   },
   {
    "id": "CN-QUDOU",
@@ -986,7 +1018,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "肌荒れを防ぐ"
   },
   {
    "id": "CN-JIANFEI",
@@ -1022,7 +1055,8 @@ root.GATE_RULES = {
      "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
      "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
     }
-   ]
+   ],
+   "copy": "毎日の健康維持に"
   },
   {
    "id": "CN-KANGLAO",
@@ -1059,7 +1093,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
   },
   {
    "id": "CN-KANGJUN",
@@ -1093,7 +1128,8 @@ root.GATE_RULES = {
      "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
     }
-   ]
+   ],
+   "copy": "清潔に保つ"
   },
   {
    "id": "PLAT-CONTACT",
@@ -1103,7 +1139,7 @@ root.GATE_RULES = {
    "title_zh": "商品页内的电话、邮箱、外部链接、社交账号",
    "patterns": [
     "0\\d{1,4}-\\d{2,4}-\\d{3,4}",
-    "[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}",
+    "[A-Za-z0-9._%+\\-]{1,64}@[A-Za-z0-9.\\-]{1,255}\\.[A-Za-z]{2,}",
     "https?://",
     "www\\.",
     "LINE\\s?(ID|@|で)",
@@ -1124,7 +1160,8 @@ root.GATE_RULES = {
     "問い合わせ導線はプラットフォームの機能を使う",
     "ストア情報ページへ移す"
    ],
-   "basis": []
+   "basis": [],
+   "copy": ""
   },
   {
    "id": "PLAT-OTHERMALL",
@@ -1153,7 +1190,8 @@ root.GATE_RULES = {
     "モール名を削る",
     "「各種ECモールでも販売」など固有名を避ける"
    ],
-   "basis": []
+   "basis": [],
+   "copy": ""
   }
  ]
 };
