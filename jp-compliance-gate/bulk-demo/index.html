@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表現リスク・ゲート — 商品ファイル一括検査（試作 v1.2-demo）</title>
+<style>
+:root{
+  --bg:#f7f7f5; --card:#fff; --ink:#1c1c1e; --sub:#5c5c60; --line:#e3e3de;
+  --a:#c0392b; --b:#b7791f; --c:#3a6ea5; --ok:#1f7a4d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,-apple-system,"Malgun Gothic",sans-serif;
+  font-size:14px;line-height:1.6}
+header{padding:18px 24px 10px;border-bottom:1px solid var(--line);background:#fff}
+h1{font-size:17px;margin:0 0 4px;font-weight:650;letter-spacing:.01em}
+header .sub{color:var(--sub);font-size:12px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:1px 7px;
+  font-size:11px;color:var(--sub);margin-left:6px;vertical-align:2px}
+main{max-width:1180px;margin:0 auto;padding:18px 20px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:14px}
+h2{font-size:14px;margin:0 0 10px;font-weight:650}
+h2 .n{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;
+  background:#1c1c1e;color:#fff;font-size:11px;margin-right:7px;vertical-align:1px}
+.drop{border:1.5px dashed #c9c9c2;border-radius:8px;padding:26px;text-align:center;color:var(--sub);cursor:pointer}
+.drop.over{border-color:#1c1c1e;background:#fafaf7}
+.drop b{color:var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 6px;font-size:12.5px}
+.meta div span{color:var(--sub);margin-right:6px}
+table.prev{border-collapse:collapse;width:100%;font-size:12px;table-layout:fixed}
+table.prev th,table.prev td{border:1px solid var(--line);padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+table.prev th{background:#fafaf7;color:var(--sub);font-weight:500}
+.cols{display:flex;flex-wrap:wrap;gap:6px 14px}
+label.col{display:flex;align-items:center;gap:6px;font-size:13px;background:#fafaf7;border:1px solid var(--line);
+  border-radius:6px;padding:4px 9px;cursor:pointer}
+.tag{font-size:10.5px;color:#fff;background:#7a7a76;border-radius:8px;padding:0 6px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+select,input[type=file]{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button{font:inherit;padding:7px 14px;border-radius:6px;border:1px solid #1c1c1e;background:#1c1c1e;color:#fff;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+button.link{background:none;border:none;color:var(--c);padding:0;text-decoration:underline;cursor:pointer}
+.progwrap{height:6px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}
+.prog{height:100%;width:0;background:#1c1c1e;transition:width .08s linear}
+.status{font-size:12.5px;color:var(--sub);margin-top:8px}
+.status.ok{color:var(--ok)} .status.bad{color:var(--a)}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.kpi{border:1px solid var(--line);border-radius:7px;padding:7px 13px;min-width:96px}
+.kpi b{display:block;font-size:19px;font-weight:650}
+.kpi span{font-size:11.5px;color:var(--sub)}
+.kpi.a b{color:var(--a)} .kpi.b b{color:var(--b)} .kpi.c b{color:var(--c)}
+table.res{border-collapse:collapse;width:100%;font-size:12.5px}
+table.res th,table.res td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+table.res th{background:#fafaf7;color:var(--sub);font-weight:500;position:sticky;top:0}
+td.c{width:28px} td.num{width:52px;color:var(--sub)} .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px}
+.g{font-weight:700} .g.A{color:var(--a)} .g.B{color:var(--b)} .g.C{color:var(--c)}
+td.fix{color:var(--sub);max-width:280px}
+.warn{font-size:10.5px;color:#fff;background:var(--b);border-radius:8px;padding:0 6px}
+.empty{color:var(--sub);text-align:center;padding:18px}
+.detail{border:1px solid var(--line);border-radius:7px;padding:12px 14px;margin-top:12px;background:#fcfcfa}
+.dhead{font-weight:650;margin-bottom:8px}
+.dlabel{font-size:11.5px;color:var(--sub);margin-top:8px}
+.dtext{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre-wrap;word-break:break-word}
+mark{background:#ffe58a;padding:0 1px}
+.note{font-size:12.5px;padding:9px 12px;border-radius:6px;margin-top:10px}
+.okbox{background:#eef7f1;color:#1f6b45} .warnbox{background:#fdf6e7;color:#7a5410} .badbox{background:#fdeeec;color:#8d2b20}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.foot{color:var(--sub);font-size:11.5px;margin-top:14px}
+body.no1b th.c,body.no1b td.c{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>表現リスク・ゲート <span style="font-weight:400">商品ファイル一括検査</span>
+      <span class="badge">試作 v1.2-demo</span><span class="badge">LOCAL／このツールは入力内容を外部へ送信しません</span></h1>
+  <div class="sub">商品CSV/TSVを丸ごと検査し、指摘行・セル単位の修正案・検査記録を出力します。判定は自動チェックで、人による確認を経たものではありません。検出されなかった＝問題なし、ではありません。</div>
+</header>
+<main>
+  <section>
+    <h2><span class="n">1</span>ファイルを選ぶ（.csv / .tsv / .txt）</h2>
+    <div class="drop" id="drop"><b>ここにファイルをドロップ</b> またはクリックして選択<br>
+      <span style="font-size:12px">文字コード・区切りは自動判別します。内容はサーバーに送信しません。</span>
+      <input id="file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></div>
+    <div id="fmtCard" hidden>
+      <div class="meta">
+        <div><span>文字コード</span><b id="fmtEnc">-</b></div>
+        <div><span>区切り</span><b id="fmtDelim">-</b></div>
+        <div><span>データ行</span><b id="fmtRows">-</b></div>
+        <div><span>列</span><b id="fmtCols">-</b></div>
+      </div>
+      <div class="row">
+        <label>文字コード <select id="encSel">
+          <option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS</option>
+          <option value="utf-16le">UTF-16LE</option></select></label>
+        <label>区切り <select id="delimSel">
+          <option value=",">カンマ (,)</option><option value="&#9;">タブ</option><option value=";">セミコロン (;)</option></select></label>
+        <span class="status" style="margin:0">自動判別が違う場合だけ変更してください（再読込します）。</span>
+      </div>
+      <div id="preview" style="margin-top:10px;overflow:auto"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>検査する列と商品類型</h2>
+    <div id="colList" class="cols"><span class="status">先にファイルを選んでください。</span></div>
+    <div class="row">
+      <label>商品類型 <select id="ptype">
+        <option>化粧品</option><option>医薬部外品</option><option>健康食品</option>
+        <option>機能性表示食品</option><option>トクホ</option><option>美容機器</option>
+        <option>雑貨</option><option>その他</option></select></label>
+      <button id="run" disabled>検査する</button>
+      <button id="cancel" class="ghost" disabled>中断</button>
+      <span id="progText" class="status" style="margin:0"></span>
+    </div>
+    <div class="progwrap"><div class="prog" id="prog"></div></div>
+    <div id="status" class="status">待機中。</div>
+  </section>
+
+  <section id="results" hidden>
+    <h2><span class="n">3</span>結果</h2>
+    <div class="kpis" id="sum"></div>
+    <div class="status" id="topRules" style="margin:0 0 8px"></div>
+    <div id="formulaWarn" class="note warnbox" hidden></div>
+    <div class="row" style="margin-top:0">
+      <label>等級で絞る <select id="gradeFilter">
+        <option value="">すべて</option><option value="A">A のみ</option>
+        <option value="B">B のみ</option><option value="C">C のみ</option></select></label>
+      <span class="status" id="shownNote" style="margin:0"></span>
+    </div>
+    <div style="max-height:420px;overflow:auto;margin-top:10px">
+      <table class="res"><thead><tr>
+        <th class="c">適用</th><th>行</th><th>商品管理番号</th><th>列</th><th>等級</th>
+        <th>規則ID</th><th>該当表現</th><th>修正案</th><th></th></tr></thead>
+        <tbody id="fbody"></tbody></table>
+    </div>
+    <div id="detail" class="detail" hidden><div id="detailBody"></div></div>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>出力</h2>
+    <div class="dl">
+      <button id="dlResult" class="ghost">検査結果.csv</button>
+      <button id="dlRecord" class="ghost">検査記録.csv</button>
+      <button id="buildFixed" class="ghost">修正版CSVを作成（チェックしたセルだけ）</button>
+      <button id="dlQueue" class="ghost">要対応リスト.csv</button>
+    </div>
+    <div id="fixedNote" class="note" hidden></div>
+    <div class="foot">修正版は「適用」にチェックしたセルだけを置き換えます。チェックがなければファイルは変更されません。元ファイルは上書きしません。<br>
+      本ツールの判定は自動チェックであり、適法性の証明・認証・監査ではありません。検出されなかった＝問題なし、を意味しません。検査結果CSVには原文セルが含まれるため、ローカル保存・取り扱いにご注意ください。掲載の最終判断は事業者にあります。</div>
+  </section>
+</main>
+<script>
+/* gate-rules.js */
+/* 自動生成: build_rules_data.py — 手で編集しない（gate_checker.py を直す） */
+(function (root) {
+root.GATE_RULES = {
+ "version": "0.1.0",
+ "baseline_date": "2026年12月14日",
+ "search_scope": "入力テキスト（商品名・キャッチコピー・説明文）",
+ "search_scope_zh": "输入的文本（商品名称・卖点・描述）",
+ "disclaimer_ja": "本ツールは入力テキスト（商品名・キャッチコピー・説明文）を対象に、2026年12月14日時点の基準でリスク候補を抽出します。未検出の可能性があり、法律相談サービスではありません。適法性・審査通過の保証や申請代行は行いません。掲載の最終判断と責任は広告を行う事業者にあります。",
+ "disclaimer_zh": "本工具以输入的文本（商品名・卖点・描述）为对象，按2026年12月14日时点的标准提取风险表述。可能存在未检出情形，且不构成法律咨询服务，不保证合法合规或审核通过，也不代为办理申请。发布与否的最终判断与责任由投放广告的商家承担。",
+ "report_head_ja": "検査範囲：入力テキスト（商品名・キャッチコピー・説明文）のみ／法令基準日：2026年12月14日／指摘がなくても適法とは限らず、未検出があり得ます／本書は法律相談ではありません。最終判断は事業者の責任で、必要に応じ専門家にご確認ください。",
+ "cta_ja": "全件・根拠条文・中国語注記つきの完全レポートは買い切り版（880円・利用期限なし・自動更新なし）でご利用いただけます。",
+ "product_types": [
+  "化粧品",
+  "医薬部外品",
+  "健康食品",
+  "機能性表示食品",
+  "トクホ",
+  "美容機器",
+  "雑貨",
+  "その他"
+ ],
+ "type_exceptions": {
+  "医薬部外品": [
+   "YAKKI-BIHAKU",
+   "YAKKI-CELL",
+   "YAKKI-DIET",
+   "YAKKI-SAIKIN",
+   "YAKKI-SHIMI",
+   "YAKKI-SHIMI-COND"
+  ],
+  "医療機器": [
+   "YAKKI-BODY",
+   "YAKKI-CELL",
+   "YAKKI-DATSUMO",
+   "YAKKI-DIET",
+   "YAKKI-SAIKIN"
+  ]
+ },
+ "tokusho_items": [
+  {
+   "ja": "販売業者名",
+   "zh": "销售商名称",
+   "pats": [
+    "(販売業者|販売元|会社名|屋号|事業者名|ショップ名)"
+   ]
+  },
+  {
+   "ja": "住所",
+   "zh": "地址",
+   "pats": [
+    "住所",
+    "所在地"
+   ]
+  },
+  {
+   "ja": "電話番号",
+   "zh": "电话号码",
+   "pats": [
+    "電話番号",
+    "TEL",
+    "電話[:：]"
+   ]
+  },
+  {
+   "ja": "販売価格",
+   "zh": "销售价格",
+   "pats": [
+    "販売価格",
+    "価格[:：]",
+    "￥\\s?\\d",
+    "\\d[\\d,]*\\s?円"
+   ]
+  },
+  {
+   "ja": "送料",
+   "zh": "运费",
+   "pats": [
+    "送料"
+   ]
+  },
+  {
+   "ja": "支払方法",
+   "zh": "支付方式",
+   "pats": [
+    "(支払|お支払)(方法|手段)",
+    "クレジットカード",
+    "代金引換",
+    "コンビニ(払|決済)",
+    "後払い"
+   ]
+  },
+  {
+   "ja": "引渡時期",
+   "zh": "交货时间",
+   "pats": [
+    "(引渡|発送|お届け)(時期|まで|日)",
+    "即日発送",
+    "\\d+\\s?日以内に(発送|お届け)"
+   ]
+  },
+  {
+   "ja": "返品特約",
+   "zh": "退货条款",
+   "pats": [
+    "返品"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "YAKKI-BIHAKU",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "「美白」— 一般化粧品では原則使えない効能表現",
+   "title_zh": "“美白”——普通化妆品原则上不可使用的功效表述",
+   "patterns": [
+    "美白"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [
+    "(メーキャップ|化粧)効果",
+    "化粧くずれ"
+   ],
+   "only_types": [],
+   "why_ja": "一般化粧品で表示できる効能は厚労省通知の56項目に限られ、「美白」は含まれません。メーキャップ効果（塗ったときに明るく見える）と明示する場合に限り例外的に使えます。医薬部外品の承認効能（メラニンの生成を抑え、しみ・そばかすを防ぐ）を一般化粧品が借りることはできません。",
+   "why_zh": "普通化妆品可标示的功效仅限日本厚生劳动省通知的56项，“美白”不在其中。只有明确标注为彩妆效果（涂上后看起来明亮）时才可例外使用。普通化妆品不能借用医药部外品的认可功效（抑制黑色素生成、防止色斑雀斑）。",
+   "fix": [
+    "うるおいを与え、キメを整える（56項(20)(24)）",
+    "明るい印象に見せるメーキャップ効果",
+    "日やけによるシミ・ソバカスを防ぐ（日やけ止めの場合のみ・56項(37)）"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "薬機法.com「美白の表現範囲」／国民生活センター 化粧品広告の解説（2024年2月）",
+     "url": "https://www.yakujihou.com/rule/bihaku/"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "うるおいを与え、キメを整える"
+  },
+  {
+   "id": "YAKKI-SHIMI",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "シミを「消す・取る・なくす・薄くする」— 効能の範囲外",
+   "title_zh": "“祛斑/去斑/淡斑”——超出功效范围",
+   "patterns": [
+    "(シミ|しみ|そばかす|ソバカス)[^。！？\\n]{0,8}(消|取|と|なく|無く|薄く|落と|抜|撃退|除去)"
+   ],
+   "allows": [
+    "日やけによるシミ[、,・]?\\s*ソバカスを防ぐ"
+   ],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "化粧品でシミに触れられるのは56項(37)「日やけによるシミ、ソバカスを防ぐ」だけです。「消える・取れる」は肌の状態そのものが変わる表現で、範囲を超えます。",
+   "why_zh": "化妆品能涉及色斑的只有第56项(37)“防止因日晒产生的色斑、雀斑”。“消除/去掉”表示肌肤本身发生变化，超出范围。",
+   "fix": [
+    "日やけによるシミ・ソバカスを防ぐ（紫外線防止効果のある製品のみ）",
+    "色ムラを目立たなく見せるメーキャップ効果"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "薬機法.com「美白の表現範囲」／国民生活センター 化粧品広告の解説（2024年2月）",
+     "url": "https://www.yakujihou.com/rule/bihaku/"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-SHIMI-COND",
+   "law": "薬機法",
+   "grade": "B",
+   "title_ja": "「シミ・ソバカスを防ぐ」に『日やけによる』の限定がない",
+   "title_zh": "“防止色斑”缺少“因日晒产生”的限定",
+   "patterns": [
+    "(シミ|しみ|ソバカス|そばかす)[^。！？\\n]{0,6}を防(ぐ|ぎ|げ|い)"
+   ],
+   "allows": [
+    "日やけによるシミ[、,・]?\\s*ソバカスを防ぐ"
+   ],
+   "require": [
+    "日やけ(による)?"
+   ],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "56項(37)は「日やけによる」の限定つきです。限定を省いたり注釈に回したりする書き方は認められない例とされています（平成23年課長通知の別添）。",
+   "why_zh": "第56项(37)的原文「日やけによるシミ、ソバカスを防ぐ」本身就含“因日晒产生”的限定（平成23年7月21日 药食发0721第1号 别表第1）。只写“防止色斑”就脱离了56项原文。",
+   "fix": [
+    "日やけによるシミ・ソバカスを防ぐ（限定を本文に置く）"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "京都府「化粧品の効能効果の範囲について」（56項目一覧）",
+     "url": "https://www.pref.kyoto.jp/yakumu/koukoku/kesyouhin-kounou.html"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-SHIWA",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "シワを「消す・伸ばす・なくす・予防する」— 効能の範囲外",
+   "title_zh": "“去皱/抚平皱纹/预防皱纹”——超出功效范围",
+   "patterns": [
+    "(シワ|しわ|皺)[^。！？\\n]{0,8}(消|取|と|伸|なく|無く|予防|改善|解消|撃退|ゼロ)"
+   ],
+   "allows": [
+    "(小ジワ|小じわ)[^。！？\\n]{0,4}目立たなく(見せ|し)"
+   ],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "昭和62年通知は、しわを解消する効果・しわを予防する効果の標ぼうを範囲逸脱としています。56項でシワに触れるのは(56)「乾燥による小ジワを目立たなくする」だけです。",
+   "why_zh": "昭和62年通知将“消除皱纹”“预防皱纹”的宣传列为超出范围。56项中涉及皱纹的只有(56)“使因干燥产生的小细纹不显眼”。",
+   "fix": [
+    "乾燥による小ジワを目立たなくする（(56)・試験で効果を確認した製品のみ）",
+    "うるおいを与え、キメを整える",
+    "小ジワを目立たなく見せるメーキャップ効果"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-KOJIWA",
+   "law": "薬機法",
+   "grade": "B",
+   "title_ja": "「小ジワを目立たなくする」に『乾燥による』がない",
+   "title_zh": "“使小细纹不显眼”缺少“因干燥产生”的限定",
+   "patterns": [
+    "(小ジワ|小じわ)[^。！？\\n]{0,6}目立たなくする"
+   ],
+   "allows": [
+    "乾燥による(小ジワ|小じわ)を目立たなくする"
+   ],
+   "require": [
+    "乾燥による"
+   ],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "56項(56)は「乾燥による」を本文に置く必要があり、注釈に回す書き方は認められない例です。また、日本香粧品学会ガイドライン等の試験で効果を確認した製品に限られます。",
+   "why_zh": "第56项(56)必须把“因干燥产生”写在正文，放进脚注属于不被认可的示例。并且仅限已按日本香妆品学会指南等试验确认效果的产品。",
+   "fix": [
+    "乾燥による小ジワを目立たなくする（本文に限定を明記）"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-AGING",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "アンチエイジング・若返り・老化防止・肌の生まれ変わり",
+   "title_zh": "抗衰老、返老还童、防止老化、肌肤重生",
+   "patterns": [
+    "アンチエイジング",
+    "アンチエイジ",
+    "若返",
+    "老化(を)?(防|防止|予防|させない)",
+    "エイジングケア",
+    "肌(が)?生まれ変わ",
+    "生まれ変わる",
+    "肌年齢",
+    "肌質改善"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "昭和62年通知は素肌の若返り効果・老化防止効果を範囲逸脱とし、業界自主基準も「アンチエイジングケア」を認められない例に挙げています。",
+   "why_zh": "昭和62年通知将“素肌返老还童”“防止老化”列为超出范围，行业自律标准也把“抗衰老护理”列为不被认可的示例。",
+   "fix": [
+    "うるおいを与え、肌をすこやかに保つ（56項(21)(24)）",
+    "肌のキメを整える（56項(20)）",
+    "乾燥による小ジワを目立たなくする（(56)・条件を満たす場合のみ）"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-CELL",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "細胞の活性化・再生・修復・DNA・幹細胞 — 薬理作用の表示",
+   "title_zh": "细胞活化、再生、修复、DNA、干细胞——药理作用表述",
+   "patterns": [
+    "細胞(を)?(活性|再生|賦活|修復)",
+    "活性化",
+    "肌(を)?再生",
+    "再生(美容|医療)",
+    "修復",
+    "DNA",
+    "幹細胞",
+    "遺伝子",
+    "コラーゲン(を)?(生成|増や|増加)",
+    "エラスチン(を)?(生成|増や)",
+    "サーチュイン"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "化粧品は「人体に対する作用が緩和なもの」であり、細胞・遺伝子レベルで作用するかの表現は薬理作用の標ぼうとして56項の範囲を超えます。",
+   "why_zh": "化妆品被定义为“对人体作用缓和之物”，宣称在细胞或基因层面起作用，属于药理作用宣传，超出56项范围。",
+   "fix": [
+    "うるおいを与え、肌をすこやかに保つ",
+    "肌のキメを整える",
+    "有効成分の配合目的を事実として書く"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-SAIKIN",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "殺菌・除菌・消毒・抗菌・ウイルス対策 — 医薬品/医薬部外品の領域",
+   "title_zh": "杀菌、除菌、消毒、抗菌、抗病毒——属医药部外品/医药品领域",
+   "patterns": [
+    "殺菌",
+    "除菌",
+    "消毒",
+    "抗菌",
+    "ウイルス(を)?(除去|不活化|殺|除去)",
+    "インフルエンザ",
+    "コロナ",
+    "菌(を)?(減ら|除去|やっつけ)",
+    "無菌"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "殺菌・除菌・抗菌を効能としてうたうには、医薬品・医薬部外品・抗菌加工製品などの区分と承認・認証が必要です。化粧品・雑貨の効能表現としては使えません。",
+   "why_zh": "要宣称杀菌、除菌、抗菌功效，必须属于医药品、医药部外品或抗菌加工产品等类别并取得认可/认证。不能作为化妆品或杂货的功效表述使用。",
+   "fix": [
+    "清潔に保つ（56項(17)汚れをおとすことにより皮膚を清浄にする）",
+    "洗浄する"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "清潔に保つ"
+  },
+  {
+   "id": "YAKKI-SHINTO",
+   "law": "薬機法",
+   "grade": "B",
+   "title_ja": "「肌の奥まで浸透」「真皮まで」— 浸透表現の限界",
+   "title_zh": "“渗透到肌肤深层”“到达真皮”——渗透表述的界限",
+   "patterns": [
+    "(肌|皮膚|お肌)の奥(まで|深く)",
+    "真皮(まで)?(浸透|届)",
+    "浸透(力|します|する)",
+    "角層の奥",
+    "深層(まで)?浸透",
+    "浸透.*(奥|深)"
+   ],
+   "allows": [
+    "角質層まで(浸透|届)"
+   ],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "業界自主基準は、肌への浸透表現を原則行わず、「角質層」と明記した場合に限り認めています。「奥まで」「真皮」は届かない部位を示すため、事実と異なる場合は景表法の優良誤認にもなります。",
+   "why_zh": "行业自律标准原则上不使用“渗透”表述，仅在明确写明“角质层”时才被认可。“深层”“真皮”指向无法到达的部位，与事实不符时会构成景表法的优良误认。",
+   "fix": [
+    "角質層まで浸透する",
+    "角質層にうるおいを与える"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    },
+    {
+     "label": "日本化粧品工業会「化粧品等の適正広告ガイドライン」（浸透表現は角質層の明記が原則）",
+     "url": "https://www.jcia.org/"
+    },
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    }
+   ],
+   "copy": "角質層にうるおいを与える"
+  },
+  {
+   "id": "YAKKI-PORE",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "「毛穴が消える」「毛穴レス」— 効能の範囲外",
+   "title_zh": "“毛孔消失”“零毛孔”——超出功效范围",
+   "patterns": [
+    "毛穴[^。！？\\n]{0,6}(消|なく|無く|レス|ゼロ|0|目立たなすぎ)",
+    "毛穴レス",
+    "毛穴ゼロ"
+   ],
+   "allows": [
+    "毛穴[^。！？\\n]{0,4}目立たなく見せ"
+   ],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "56項に毛穴の効能はありません。「肌をひきしめる」（(23)）か、メーキャップ効果として「毛穴を目立たなく見せる」に言い換えます。",
+   "why_zh": "56项中没有关于毛孔的功效。应改为“紧致肌肤”（(23)），或作为彩妆效果写“让毛孔不显眼”。",
+   "fix": [
+    "肌をひきしめる（56項(23)）",
+    "毛穴を目立たなく見せるメーキャップ効果"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "肌をひきしめる"
+  },
+  {
+   "id": "YAKKI-DIET",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "痩身・脂肪燃焼・小顔 — 化粧品/一般美容機器では使えない",
+   "title_zh": "瘦身、燃烧脂肪、小脸——化妆品/普通美容仪器不可使用",
+   "patterns": [
+    "痩せ(る|ます|た|られる)",
+    "やせ(る|ます)",
+    "減量",
+    "ダイエット効果",
+    "脂肪(を|が)?(燃焼|分解|落ち|減|吸引)",
+    "部分痩せ",
+    "小顔(に|へ)?なる",
+    "セルライト",
+    "リンパ(を)?(流|ドレナージュ|マッサージで流)",
+    "むくみ(を)?(取|解消|改善)"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "化粧品・医療機器でない美容機器が脂肪や体型への作用をうたうと、化粧品の効能範囲を超え、未承認医療機器の広告（薬機法68条）になるおそれがあります。",
+   "why_zh": "化妆品及非医疗器械的美容仪器若宣称对脂肪或体型起作用，既超出化妆品功效范围，也可能构成未认可医疗器械广告（药机法第68条）。",
+   "fix": [
+    "肌をひきしめる（肌の話として）",
+    "使用感・温感・振動など確認できる機能の説明",
+    "フェイスラインをすっきり見せるメーキャップ効果"
+   ],
+   "basis": [
+    {
+     "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    },
+    {
+     "label": "東京都保健医療局「雑貨等の広告について（薬事該当性）」",
+     "url": "https://www.hokeniryo.metro.tokyo.lg.jp/yakuzaishi/kanshi/kokoku/zakka.html"
+    }
+   ],
+   "copy": "毎日のケアを続けやすくする"
+  },
+  {
+   "id": "YAKKI-BODY",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "血行促進・肩こり/腰痛・骨盤矯正 — 医療機器・医薬品の効能",
+   "title_zh": "促进血液循环、肩颈腰痛、骨盆矫正——医疗器械/医药品功效",
+   "patterns": [
+    "血行(を)?(促進|改善|よく)",
+    "肩こり",
+    "腰痛",
+    "骨盤(矯正|調整)",
+    "体質改善",
+    "新陳代謝(を)?(高|促進|アップ)",
+    "自律神経",
+    "免疫力(を)?(高|アップ|上げ)",
+    "冷え(性)?(を)?(改善|解消)",
+    "疲労回復"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "疾病の治療・予防や身体の構造・機能への作用を示す表現は、医薬品または医療機器の効能です。未承認品では広告できません（薬機法68条）。",
+   "why_zh": "表示疾病治疗、预防或对身体结构、机能起作用的表述，属于医药品或医疗器械的功效。未获认可的产品不得广告（药机法第68条）。",
+   "fix": [
+    "使用感（温感・振動・押圧）の説明",
+    "操作方法と使用シーンの説明",
+    "リラックスタイムの提案"
+   ],
+   "basis": [
+    {
+     "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    },
+    {
+     "label": "東京都保健医療局「雑貨等の広告について（薬事該当性）」",
+     "url": "https://www.hokeniryo.metro.tokyo.lg.jp/yakuzaishi/kanshi/kokoku/zakka.html"
+    }
+   ],
+   "copy": "使用感（温感・振動・押圧）を確かめながらお使いいただけます"
+  },
+  {
+   "id": "YAKKI-DATSUMO",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "永久脱毛・脱毛効果 — 医療機器/医薬品の領域",
+   "title_zh": "永久脱毛、脱毛效果——属医疗器械/医药品领域",
+   "patterns": [
+    "永久脱毛",
+    "脱毛(効果|器)",
+    "ムダ毛(を)?(処理|なく|除去)",
+    "産毛(を)?(なく|除去)"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "脱毛を目的とする光・レーザー機器は原則として医療機器に該当し、承認前の効能広告は薬機法68条で禁じられます。",
+   "why_zh": "以脱毛为目的的光学/激光设备原则上属医疗器械，认可前的功效广告被药机法第68条禁止。",
+   "fix": [
+    "ケア（お手入れ）の説明にとどめる",
+    "使用感・肌触りの説明"
+   ],
+   "basis": [
+    {
+     "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    },
+    {
+     "label": "東京都保健医療局「雑貨等の広告について（薬事該当性）」",
+     "url": "https://www.hokeniryo.metro.tokyo.lg.jp/yakuzaishi/kanshi/kokoku/zakka.html"
+    }
+   ],
+   "copy": "日々のお手入れに"
+  },
+  {
+   "id": "YAKKI-DISEASE",
+   "law": "薬機法",
+   "grade": "A",
+   "title_ja": "疾病名・治療/予防/改善の断定 — 医薬品的な効能",
+   "title_zh": "疾病名称、治疗/预防/改善的断言——医药用品功效",
+   "patterns": [
+    "アトピー",
+    "アレルギー(を)?(治|改善|防)",
+    "花粉症",
+    "高血圧",
+    "糖尿病",
+    "血糖値",
+    "中性脂肪",
+    "コレステロール",
+    "便秘(を)?(治|改善|解消)",
+    "不眠",
+    "うつ(病)?",
+    "ガン|癌",
+    "関節痛",
+    "更年期",
+    "病気(を)?(治|防|予防)",
+    "(治療|治癒)(する|します|できる|効果)",
+    "ニキビ(を)?(治|改善)",
+    "肌荒れ(を)?(治|改善)"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "疾病の治療・予防、身体機能の増強を目的とする効能効果は医薬品的な表現です。食品・化粧品・雑貨では標ぼうできず、医薬品該当性が問題になります。",
+   "why_zh": "以疾病治疗、预防或增强身体机能为目的的功效，属于医药用品表述。食品、化妆品、杂货不得宣传，会引发是否属医药品的判定问题。",
+   "fix": [
+    "肌荒れを防ぐ（56項(22)・化粧品）",
+    "（洗浄により）ニキビ、アセモを防ぐ（56項(18)・洗顔料のみ）",
+    "栄養補給・健康維持の範囲にとどめる（食品）"
+   ],
+   "basis": [
+    {
+     "label": "薬機法第66条（虚偽・誇大な広告の禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    },
+    {
+     "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    },
+    {
+     "label": "消費者庁「健康増進法（誇大表示の禁止）」・健康食品に関する景表法及び健康増進法上の留意事項",
+     "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/"
+    }
+   ],
+   "copy": "肌をすこやかに保つ"
+  },
+  {
+   "id": "YAKKI-ISHI",
+   "law": "薬機法",
+   "grade": "B",
+   "title_ja": "医師・薬剤師の「推薦・保証」— 保証と誤解させる表示",
+   "title_zh": "医师、药师的“推荐、保证”——使人误解为权威保证的表述",
+   "patterns": [
+    "医師(が|も|は|の)?(推薦|推奨|認め|保証|太鼓判)",
+    "薬剤師(が|も|は)?(推薦|推奨|認め|保証)",
+    "皮膚科医(が|も|は)?(推薦|推奨|認め)",
+    "クリニック(でも)?(使用|推奨)",
+    "医療(レベル|グレード)"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "薬機法66条2項は、医師等が保証したと誤解させるおそれがある記事を禁じています。「監修」は事実であれば使えますが、「推薦・認めた・保証」は根拠の提示が必要です。",
+   "why_zh": "药机法第66条第2项禁止使人误以为经医师等保证的表述。“监修”若为事实可以使用，但“推荐、认可、保证”需要出示依据。",
+   "fix": [
+    "専門家の監修（事実である場合のみ、氏名・肩書きを明記）",
+    "試験結果の出典を明記"
+   ],
+   "basis": [
+    {
+     "label": "薬機法第66条（虚偽・誇大な広告の禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    }
+   ],
+   "copy": ""
+  },
+  {
+   "id": "KEIHYO-NO1",
+   "law": "景表法",
+   "grade": "B",
+   "title_ja": "No.1・日本一・世界初・唯一 — 合理的根拠が必要な最上級表示",
+   "title_zh": "No.1、日本第一、世界首创、唯一——需要合理依据的最高级表述",
+   "patterns": [
+    "No\\.?\\s?1(?!\\d)",
+    "ナンバーワン",
+    "No1",
+    "日本一",
+    "世界一",
+    "業界一",
+    "国内一",
+    "世界初",
+    "日本初",
+    "業界初",
+    "国内初",
+    "唯一",
+    "第1位",
+    "1位(?!を目指)"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [
+    "出典",
+    "調べ",
+    "調査",
+    "20\\d\\d年",
+    "当社比"
+   ],
+   "only_types": [],
+   "why_ja": "No.1表示は合理的根拠が必要です。満足度など主観的評価によるNo.1は、比較対象の選定・調査対象者・調査方法・表示内容との対応の4点を満たす必要があります（消費者庁 No.1表示実態調査 令和6年9月）。売上額などの客観的数値でも、出典・集計範囲・期間の明記が要ります。出典と調査条件を同じ画面に出せない場合は使わないのが安全です。",
+   "why_zh": "No.1表述需在比较对象选定、调查对象、调查方法、与表述的对应这4点上具备合理依据（消费者厅2024年9月No.1表述实态调查）。若无法在同一画面标明出处与调查条件，建议不要使用。",
+   "fix": [
+    "◯◯調べ（20XX年X月・n=XXX）と出典を併記する",
+    "「当社調べ」＋調査概要へのリンクを置く",
+    "順位表現を削り、事実（成分・容量・試験結果）で語る"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「No.1表示に関する実態調査報告書」（令和6年9月26日）",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/survey/assets/representation_cms216_240926_02.pdf"
+    },
+    {
+     "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
+    }
+   ],
+   "copy": ""
+  },
+  {
+   "id": "KEIHYO-CHO",
+   "law": "景表法",
+   "grade": "B",
+   "title_ja": "最高・最強・絶対・必ず・100% — 断定・最上級表現",
+   "title_zh": "最高、最强、绝对、必定、100%——断言与最高级表述",
+   "patterns": [
+    "最高(級|峰|水準)",
+    "最強",
+    "最安(値)?",
+    "究極",
+    "完璧",
+    "絶対(に)?",
+    "必ず",
+    "確実に",
+    "100\\s?[%％]",
+    "完全(に)?",
+    "どんな(肌|人|方)でも",
+    "誰でも",
+    "すべての(方|人)に",
+    "永久(に)?",
+    "一生もの",
+    "リピート率100"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "効果・安全性の最大級表現や保証表現は、客観的な立証が難しく、景表法の優良誤認および薬機法66条の誇大広告になり得ます。",
+   "why_zh": "效果与安全性的最高级表述或保证性表述难以客观举证，可能构成景表法优良误认及药机法第66条夸大广告。",
+   "fix": [
+    "うるおいを与え、肌のキメを整えます（保証表現を外し、事実で語る）",
+    "試験結果がある場合は、数値と条件（n数・期間・方法）を同じ画面に併記する",
+    "「〜と感じた方が◯%」を使う場合は調査条件を明記する"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
+    },
+    {
+     "label": "薬機法第66条（虚偽・誇大な広告の禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    }
+   ],
+   "copy": "うるおいを与え、肌のキメを整えます"
+  },
+  {
+   "id": "KEIHYO-NIJU",
+   "law": "景表法",
+   "grade": "C",
+   "title_ja": "通常価格・◯%OFF・期間限定 — 二重価格・有利誤認の確認",
+   "title_zh": "原价、折扣、限时——双重价格与有利误认的确认",
+   "patterns": [
+    "通常価格",
+    "定価",
+    "半額",
+    "\\d+\\s?[%％]\\s?OFF",
+    "OFF価格",
+    "今だけ",
+    "期間限定",
+    "本日限り",
+    "販売終了間近",
+    "残りわずか",
+    "在庫限り",
+    "モニター価格"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "比較対照価格（通常価格・定価）を置く場合は、実際にその価格で販売していた期間・事実の裏付けが必要です。根拠のない二重価格は有利誤認になります。",
+   "why_zh": "设置比较价格（原价、定价）时，需有该价格实际销售期间与事实的证明。无依据的双重价格构成有利误认。",
+   "fix": [
+    "通常価格 9,800円（2026年10月1日〜11月30日に販売）／現在 4,900円",
+    "過去8週間のうち4週間以上その価格で販売した事実を用意してから表示する"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
+    }
+   ],
+   "copy": ""
+  },
+  {
+   "id": "KEIHYO-TAIKEN",
+   "law": "景表法",
+   "grade": "C",
+   "title_ja": "体験談・モニター・ビフォーアフター — 効果の保証と読まれる危険",
+   "title_zh": "体验谈、试用、前后对比——可能被读作效果保证",
+   "patterns": [
+    "体験談",
+    "モニター(の)?(声|感想)",
+    "使用前",
+    "使用後",
+    "ビフォーアフター",
+    "Before.{0,4}After",
+    "実感(しました|した|できます)",
+    "個人の感想",
+    "愛用者"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "体験談は客観的な裏付けになりません。使用感・香りなど事実に基づく感想の範囲を超え、効能効果の保証と読まれると薬機法・景表法の両方で問題になります。",
+   "why_zh": "体验谈不构成客观依据。若超出使用感、香气等基于事实的感受范围，被理解为功效保证时，将同时触犯药机法与景表法。",
+   "fix": [
+    "モニターの感想です。個人の感想であり、効果を保証するものではありません（体験談の直近に表示）",
+    "使用感・テクスチャ・香りの感想にとどめる"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
+    },
+    {
+     "label": "消費者庁「打消し表示に関する表示方法及び表示内容に関する留意点」",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/pdf/fair_labeling_180607_0004.pdf"
+    }
+   ],
+   "copy": "個人の感想です"
+  },
+  {
+   "id": "KEIHYO-SUCHI",
+   "law": "景表法",
+   "grade": "B",
+   "title_ja": "「◯日で実感」「◯kg減」— 期間・数値による効果の断定",
+   "title_zh": "“几天见效”“减几公斤”——以期间与数值断言效果",
+   "patterns": [
+    "\\d+\\s?(日|週間|ヶ月|か月)(で|後には?)[^。！？\\n]{0,12}(変|減|増|消|改善|実感|なった)",
+    "たった\\s?\\d+\\s?(日|週間|ヶ月)",
+    "\\d+(\\.\\d+)?\\s?kg\\s?(減|痩|落)",
+    "-\\s?\\d+(\\.\\d+)?\\s?kg"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "期間と数値を組み合わせた効果表示は、消費者の期待を直接形成するため、試験条件（被験者数・使用条件・測定方法）を併記しない限り優良誤認のリスクが高くなります。",
+   "why_zh": "将期间与数值组合的效果表述会直接影响消费者预期，若不一并注明试验条件（受试人数、使用条件、测量方法），优良误认风险很高。",
+   "fix": [
+    "使い続けることで、うるおいを実感いただけます（試験概要: n=◯、◯週間、◯◯法）",
+    "数値・期間の表現を削り、使用感の説明に置き換える"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「優良誤認とは」（景品表示法第5条第1号）",
+     "url": "https://www.caa.go.jp/policies/policy/representation/fair_labeling/representation_regulation/misleading_representation/"
+    },
+    {
+     "label": "消費者庁「健康増進法（誇大表示の禁止）」・健康食品に関する景表法及び健康増進法上の留意事項",
+     "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/"
+    }
+   ],
+   "copy": "使い続けることで、うるおいを実感いただけます"
+  },
+  {
+   "id": "KENZO-SHINTAI",
+   "law": "健康増進法",
+   "grade": "A",
+   "title_ja": "食品で痩身・血圧・血糖値・免疫力 — 医薬品的効能／誇大表示",
+   "title_zh": "食品宣称瘦身、血压、血糖、免疫力——医药用品功效／夸大表示",
+   "patterns": [
+    "痩せ(る|ます|た)",
+    "やせ(る|ます)",
+    "ダイエット(効果|サポート)",
+    "脂肪(を)?(燃焼|分解)",
+    "血圧(を)?(下げ|改善|正常)",
+    "血糖値(を)?(下げ|改善|正常)",
+    "中性脂肪(を)?(減|下げ)",
+    "コレステロール(を)?(下げ|改善)",
+    "免疫力(を)?(高|アップ)",
+    "疲労回復",
+    "デトックス",
+    "便秘(を)?(治|改善|解消)",
+    "整腸(作用|効果)",
+    "代謝(アップ|を上げ)",
+    "食べた(カロリー|糖)(を)?(なかった|抑)",
+    "飲むだけ",
+    "飲むだけで"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [
+    "健康食品",
+    "その他"
+   ],
+   "why_ja": "一般食品（いわゆる健康食品）は、疾病の治療・予防や身体機能の増強を目的とする効能を標ぼうできません（薬機法68条・健康増進法65条）。「飲むだけ」「脂肪燃焼」は消費者庁の留意事項が虚偽誇大表示等の例に挙げる表現です。",
+   "why_zh": "普通食品（所谓健康食品）不得宣传以疾病治疗、预防或增强身体机能为目的的功效（药机法第68条、健康增进法第65条）。“只喝就行”“燃烧脂肪”是消费者厅注意事项中列为虚假夸大表示的例子。",
+   "fix": [
+    "栄養補給・健康維持の範囲にとどめる",
+    "原材料・栄養成分・味・携帯性・摂取シーンで語る",
+    "機能性表示食品なら届出表示の範囲内で書く"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「健康増進法（誇大表示の禁止）」・健康食品に関する景表法及び健康増進法上の留意事項",
+     "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/"
+    },
+    {
+     "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    }
+   ],
+   "copy": "栄養補給・健康維持に"
+  },
+  {
+   "id": "CN-QUBAN",
+   "law": "中文原文（翻訳リスク）",
+   "grade": "B",
+   "title_ja": "中文「祛斑/淡斑」→ 日本語にすると「シミを消す」になりがち",
+   "title_zh": "中文“祛斑/淡斑”——译成日文常变成“祛除色斑”，超出功效范围",
+   "patterns": [
+    "祛斑",
+    "淡斑",
+    "去斑",
+    "斑点淡化",
+    "淡化色斑"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "中国語の標準的な商品名「祛斑霜」をそのまま訳すと「シミを取るクリーム」になります。化粧品で使えるのは「日やけによるシミ、ソバカスを防ぐ」だけです。",
+   "why_zh": "中文常规品名“祛斑霜”直译就是“去除色斑的霜”，而化妆品只能说“防止因日晒产生的色斑、雀斑”。",
+   "fix": [
+    "日やけによるシミ・ソバカスを防ぐ（日やけ止め）",
+    "色ムラを目立たなく見せるメーキャップ効果"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "薬機法.com「美白の表現範囲」／国民生活センター 化粧品広告の解説（2024年2月）",
+     "url": "https://www.yakujihou.com/rule/bihaku/"
+    }
+   ],
+   "copy": "日やけによるシミ・ソバカスを防ぐ"
+  },
+  {
+   "id": "CN-QUDOU",
+   "law": "中文原文（翻訳リスク）",
+   "grade": "B",
+   "title_ja": "中文「祛痘/抗痘」→ 日本語にすると「ニキビを治す」になりがち",
+   "title_zh": "中文“祛痘/抗痘”——译成日文常变成“治疗痘痘”",
+   "patterns": [
+    "祛痘",
+    "抗痘",
+    "去痘",
+    "痘痘"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "化粧品でニキビに触れられるのは「（洗浄により）ニキビ、アセモを防ぐ」で、しかも洗顔料に限られます。化粧水・クリームで「ニキビを防ぐ」は範囲外です。",
+   "why_zh": "化妆品涉及痘痘只能说“（通过清洁）防止痘痘、痱子”，且仅限洗面产品。化妆水、面霜宣传“防痘”属超范围。",
+   "fix": [
+    "肌荒れを防ぐ（56項(22)）",
+    "（洗浄により）ニキビ、アセモを防ぐ（洗顔料のみ）"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "肌荒れを防ぐ"
+  },
+  {
+   "id": "CN-JIANFEI",
+   "law": "中文原文（翻訳リスク）",
+   "grade": "B",
+   "title_ja": "中文「减肥/瘦身/燃脂」→ 食品・化粧品では医薬品的表現",
+   "title_zh": "中文“减肥/瘦身/燃脂”——在食品、化妆品中属医药用品表述",
+   "patterns": [
+    "减肥",
+    "瘦身",
+    "燃脂",
+    "减脂",
+    "甩脂",
+    "瘦腿",
+    "瘦脸"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "食品・化粧品・一般美容機器では、痩身・脂肪燃焼を効能として標ぼうできません。日本語化すると「痩せる」「脂肪燃焼」となり、薬機法68条・健康増進法65条の問題になります。",
+   "why_zh": "食品、化妆品及普通美容仪器不得宣传瘦身、燃烧脂肪。译成日文即“瘦身”“燃脂”，会触犯药机法第68条与健康增进法第65条。",
+   "fix": [
+    "栄養補給・健康維持の範囲にとどめる（食品）",
+    "使用感・温感・振動の説明（機器）"
+   ],
+   "basis": [
+    {
+     "label": "消費者庁「健康増進法（誇大表示の禁止）」・健康食品に関する景表法及び健康増進法上の留意事項",
+     "url": "https://www.caa.go.jp/policies/policy/representation/extravagant_advertisement/"
+    },
+    {
+     "label": "薬機法第68条（承認前の医薬品・医療機器等の広告禁止）",
+     "url": "https://elaws.e-gov.go.jp/document?lawid=335AC0000000145"
+    }
+   ],
+   "copy": "毎日の健康維持に"
+  },
+  {
+   "id": "CN-KANGLAO",
+   "law": "中文原文（翻訳リスク）",
+   "grade": "B",
+   "title_ja": "中文「抗老/抗衰/逆龄」→ 日本語の「アンチエイジング」は範囲外",
+   "title_zh": "中文“抗老/抗衰/逆龄”——日文“抗衰老”超范围",
+   "patterns": [
+    "抗老",
+    "抗衰",
+    "逆龄",
+    "除皱",
+    "去皱",
+    "抗皱",
+    "淡纹"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "素肌の若返り・老化防止は化粧品の効能範囲外です（昭和62年通知）。「除皱/抗皱」も「シワを消す」に訳されると同じく範囲外になります。",
+   "why_zh": "素肌返老还童、防止老化均超出化妆品功效范围（昭和62年通知）。“除皱/抗皱”译成“消除皱纹”同样超范围。",
+   "fix": [
+    "うるおいを与え、肌をすこやかに保つ",
+    "肌のキメを整える",
+    "乾燥による小ジワを目立たなくする（条件を満たす場合）"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "うるおいを与え、肌をすこやかに保つ"
+  },
+  {
+   "id": "CN-KANGJUN",
+   "law": "中文原文（翻訳リスク）",
+   "grade": "B",
+   "title_ja": "中文「杀菌/除菌/抑菌」→ 医薬部外品・雑貨の領域",
+   "title_zh": "中文“杀菌/除菌/抑菌”——属医药部外品/杂货领域",
+   "patterns": [
+    "杀菌",
+    "除菌",
+    "抑菌",
+    "抗菌",
+    "消毒"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "殺菌・除菌・抗菌を効能としてうたうには商品区分と承認・認証が必要です。化粧品・雑貨の広告では使えません。",
+   "why_zh": "宣传杀菌、除菌、抗菌功效需要相应商品类别与认可/认证，化妆品、杂货广告不可使用。",
+   "fix": [
+    "清潔に保つ",
+    "洗浄する"
+   ],
+   "basis": [
+    {
+     "label": "厚生労働省「化粧品の効能の範囲の改正について」薬食発0721第1号（平成23年7月21日）別表第1",
+     "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb7518&dataType=1"
+    },
+    {
+     "label": "厚生労働省「医薬品等適正広告基準の解説及び留意事項等について」薬生監麻発0929第5号（平成29年9月29日）",
+     "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11120000-Iyakushokuhinkyoku/0000180961.pdf"
+    }
+   ],
+   "copy": "清潔に保つ"
+  },
+  {
+   "id": "PLAT-CONTACT",
+   "law": "プラットフォーム規約",
+   "grade": "C",
+   "title_ja": "商品ページ内の電話番号・メール・外部URL・SNS ID",
+   "title_zh": "商品页内的电话、邮箱、外部链接、社交账号",
+   "patterns": [
+    "0\\d{1,4}-\\d{2,4}-\\d{3,4}",
+    "[A-Za-z0-9._%+\\-]{1,64}@[A-Za-z0-9.\\-]{1,255}\\.[A-Za-z]{2,}",
+    "https?://",
+    "www\\.",
+    "LINE\\s?(ID|@|で)",
+    "WeChat|微信|ウィーチャット",
+    "小红书|小紅書|タオバオ|淘宝"
+   ],
+   "allows": [
+    "(電話番号|TEL|連絡先)[:：]?\\s*0[\\d\\-]{8,}",
+    "(販売業者|事業者名|屋号|会社名)[^\\n]{0,60}",
+    "特定商取引(法)?[^\\n]{0,60}"
+   ],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "楽天・Amazon・TikTok Shopの商品ページは、外部への誘導（連絡先・URL・他モール・SNS ID）を制限しています。掲載すると商品削除・アカウント措置の対象になります。",
+   "why_zh": "乐天、亚马逊、TikTok Shop的商品页限制向外部引流（联系方式、链接、其他平台、社交账号）。刊登后可能被删除商品或处罚账号。",
+   "fix": [
+    "問い合わせ導線はプラットフォームの機能を使う",
+    "ストア情報ページへ移す"
+   ],
+   "basis": [],
+   "copy": ""
+  },
+  {
+   "id": "PLAT-OTHERMALL",
+   "law": "プラットフォーム規約",
+   "grade": "C",
+   "title_ja": "他モール名の記載（楽天・Amazon・Yahoo・Qoo10等）",
+   "title_zh": "提及其他平台名称（乐天、亚马逊、雅虎、Qoo10等）",
+   "patterns": [
+    "楽天市場",
+    "Amazon",
+    "アマゾン",
+    "Yahoo!?ショッピング",
+    "メルカリ",
+    "Qoo10",
+    "TikTok\\s?Shop",
+    "Shopee",
+    "ラザダ"
+   ],
+   "allows": [],
+   "require": [],
+   "soften": [],
+   "only_types": [],
+   "why_ja": "自店の他モール出品への言及は、外部誘導とみなされる場合があります。",
+   "why_zh": "提及本店在其他平台的商品，可能被视为外部引流。",
+   "fix": [
+    "モール名を削る",
+    "「各種ECモールでも販売」など固有名を避ける"
+   ],
+   "basis": [],
+   "copy": ""
+  }
+ ]
+};
+if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_RULES;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* gate-core.js */
+/* gate-core.js — ブラウザ内で動く表現リスク判定エンジン
+ * gate_checker.py (v0.1.0) の check_text / summarize / build_fix / pick_copy を忠実に移植。
+ * 通信は一切しない。入力テキストはページの外に出ない。
+ * 依存: gate-rules.js（gate_checker.py から自動生成）
+ */
+(function (root) {
+  "use strict";
+
+  var G = root.GATE_RULES;
+  if (!G) throw new Error("GATE_RULES missing: gate-rules.js を先に読み込んでください");
+
+  var SENT_CHARS = { "。": 1, "！": 1, "？": 1, "!": 1, "?": 1, "\n": 1 };
+  var GRADE_ORDER = { A: 0, B: 1, C: 2 };
+  var ADVICE_RE = /(する|ください|必要です|を置く|と書く|を削る|へ移す|を使う)[）)]?$/;
+
+  function splitSentences(text) {
+    var out = [], pos = 0, i;
+    for (i = 0; i < text.length; i++) {
+      if (SENT_CHARS[text.charAt(i)]) {
+        if (i + 1 > pos) out.push([pos, i + 1]);
+        pos = i + 1;
+      }
+    }
+    if (pos < text.length) out.push([pos, text.length]);
+    return out;
+  }
+
+  function overlaps(a, b) {
+    return !(a[1] <= b[0] || b[1] <= a[0]);
+  }
+
+  function sentenceOf(sentences, span) {
+    for (var i = 0; i < sentences.length; i++) {
+      var s = sentences[i];
+      if (s[0] <= span[0] && span[0] < s[1]) return s;
+    }
+    return span;
+  }
+
+  function allMatches(pat, text) {
+    var re = new RegExp(pat, "g"), m, out = [];
+    while ((m = re.exec(text)) !== null) {
+      if (m[0] === "") { re.lastIndex++; continue; }
+      out.push({ start: m.index, end: m.index + m[0].length, text: m[0] });
+    }
+    return out;
+  }
+
+  function has(pat, text) {
+    try { return new RegExp(pat).test(text); } catch (e) { return false; }
+  }
+
+  function checkText(text, productType, maxFindings) {
+    productType = productType || "化粧品";
+    var sentences = splitSentences(text);
+    var findings = [];
+    var seen = {};
+    var exceptions = (G.type_exceptions && G.type_exceptions[productType]) || [];
+
+    G.rules.forEach(function (rule) {
+      if (rule.only_types && rule.only_types.length &&
+          rule.only_types.indexOf(productType) === -1) return;
+
+      var allowSpans = [];
+      rule.allows.forEach(function (ap) {
+        allMatches(ap, text).forEach(function (m) { allowSpans.push([m.start, m.end]); });
+      });
+
+      rule.patterns.forEach(function (pat) {
+        allMatches(pat, text).forEach(function (m) {
+          var span = [m.start, m.end];
+          for (var k = 0; k < allowSpans.length; k++) {
+            if (overlaps(span, allowSpans[k])) return;
+          }
+          var sent = sentenceOf(sentences, span);
+          var sentText = text.slice(sent[0], sent[1]);
+          var grade = rule.grade;
+          var lacking = [];
+
+          (rule.require || []).forEach(function (req) {
+            if (!has(req, sentText)) {
+              lacking.push(req);
+              if (rule.grade === "B") grade = "A";
+            }
+          });
+
+          var softened = false;
+          (rule.soften || []).forEach(function (so) {
+            if (has(so, sentText)) softened = true;
+          });
+
+          var isException = exceptions.indexOf(rule.id) !== -1;
+          if (isException) {
+            grade = "C";
+            if (!lacking.length) lacking = ["承認・認証の範囲との照合"];
+          }
+          if (softened && !lacking.length) {
+            grade = { A: "B", B: "C", C: "C" }[grade];
+          }
+
+          var key = rule.id + "@" + sent[0] + "-" + sent[1];
+          if (seen[key]) return;
+          seen[key] = 1;
+
+          var note = "";
+          if (isException) {
+            note = "承認・認証の範囲内なら表示可能。承認内容または届出表示との照合が必要です";
+          } else if (lacking.length) {
+            note = "限定・条件の表記が見当たりません";
+          } else if (softened) {
+            note = "メーキャップ効果等の明示があるため等級を下げました";
+          }
+
+          findings.push({
+            rule_id: rule.id,
+            law: rule.law,
+            grade: grade,
+            title_ja: rule.title_ja,
+            title_zh: rule.title_zh,
+            matched: m.text,
+            excerpt: sentText.replace(/^\s+|\s+$/g, "").slice(0, 160),
+            span: span,
+            sent_span: [sent[0], sent[1]],
+            why_ja: rule.why_ja,
+            why_zh: rule.why_zh,
+            fix: (rule.fix || []).slice(),
+            copy: (typeof rule.copy === "string" ? rule.copy : undefined),
+            base_grade: rule.grade,
+            basis: (rule.basis || []).slice(),
+            note: note
+          });
+        });
+      });
+    });
+
+    // 特商法：表示事項の欠落（ページ全体で確認）
+    var missing = [];
+    (G.tokusho_items || []).forEach(function (item) {
+      var found = item.pats.some(function (p) { return has(p, text); });
+      if (!found) missing.push({ item_ja: item.ja, item_zh: item.zh });
+    });
+    if (missing.length) {
+      findings.push({
+        rule_id: "TOKUSHO-MISSING",
+        law: "特商法",
+        grade: missing.length < 5 ? "B" : "A",
+        title_ja: "特定商取引法の表示事項が " + missing.length + " 件見つかりません",
+        title_zh: "未找到特定商取引法要求的信息 " + missing.length + " 项",
+        matched: missing.map(function (m) { return m.item_ja; }).join(", "),
+        excerpt: "（ページ全体を走査）",
+        span: [0, 0],
+        sent_span: [0, 0],
+        why_ja: "通信販売の広告には、販売価格・送料・支払方法・引渡時期・返品特約・事業者名・住所・" +
+                "電話番号の表示が義務です（法11条・施行規則23条）。省略できるのは、請求があれば" +
+                "遅滞なく書面等で提供する旨を広告に表示している場合に限られます。",
+        why_zh: "邮购广告必须标明销售价格、运费、支付方式、交货时间、退货条款、经营者名称、地址、电话" +
+                "（法第11条・施行规则第23条）。只有在广告中注明“应要求及时以书面等提供”时才可以省略。",
+        fix: ["特定商取引法に基づく表記ページを作り、商品ページからリンクする",
+              "返品特約は「返品の可否・期間・送料負担」を具体的に書く"],
+        basis: [
+          { label: "消費者庁「特定商取引法ガイド — 通信販売の広告表示」（法第11条・施行規則第23条）",
+            url: "https://www.no-trouble.caa.go.jp/what/mailorder/advertising.html" },
+          { label: "消費者庁「通信販売」（通信販売広告の表示事項一覧）",
+            url: "https://www.no-trouble.caa.go.jp/what/mailorder/" }
+        ],
+        missing: missing,
+        note: ""
+      });
+    }
+
+    findings.sort(function (a, b) {
+      var d = (GRADE_ORDER[a.grade] === undefined ? 3 : GRADE_ORDER[a.grade]) -
+              (GRADE_ORDER[b.grade] === undefined ? 3 : GRADE_ORDER[b.grade]);
+      if (d !== 0) return d;
+      return a.span[0] - b.span[0];
+    });
+    if (maxFindings && maxFindings > 0) findings = findings.slice(0, maxFindings);
+    return findings;
+  }
+
+  function summarize(findings) {
+    var s = { A: 0, B: 0, C: 0 };
+    var laws = {};
+    findings.forEach(function (f) {
+      s[f.grade] = (s[f.grade] || 0) + 1;
+      laws[f.law] = 1;
+    });
+    s.total = findings.length;
+    s.laws = Object.keys(laws).sort();
+    if (s.A) {
+      s.verdict_ja = "A等級 " + s.A + " 件。公開前に修正が必要な箇所があります。";
+      s.verdict_zh = "A级 " + s.A + " 处。上架前需要修改。";
+    } else if (s.B) {
+      s.verdict_ja = "A等級なし。B等級 " + s.B + " 件は根拠・条件の追記を推奨します。";
+      s.verdict_zh = "无A级。B级 " + s.B + " 处建议补充依据与条件。";
+    } else {
+      s.verdict_ja = "重大な指摘はありません（適法性の保証ではありません）。";
+      s.verdict_zh = "未发现重大问题（不构成合法性保证）。";
+    }
+    return s;
+  }
+
+  function pickCopy(f) {
+    // 規則に「そのまま貼れる文案」があればそれを優先（"" は文ごと削除）
+    if (typeof f.copy === "string") return f.copy;
+    for (var i = 0; i < f.fix.length; i++) {
+      var x = f.fix[i].replace(/^\s+|\s+$/g, "");
+      if (!ADVICE_RE.test(x)) return f.fix[i];
+    }
+    // 言い換え文がなく「〜してください」型の助言しかない規則は、コピー用の文として出さない
+    return "";
+  }
+
+  function rank(g) { return g === "A" ? 0 : g === "B" ? 1 : 2; }
+
+  function buildFix(text, findings) {
+    var picks = {}, order = [];
+    findings.forEach(function (f) {
+      if (f.rule_id === "TOKUSHO-MISSING") return;
+      // C等級は原則そのまま。ただし規則そのものがCで、削除用の文案を持つもの
+      // （外部連絡先・他モール名など）は修正版から除く。
+      if (f.grade === "C" && !(f.base_grade === "C" && typeof f.copy === "string")) return;
+      var ss = f.sent_span || f.span;
+      if (!ss || (ss[0] === 0 && ss[1] === 0)) return;
+      var key = ss[0] + "-" + ss[1];
+      if (!picks[key]) { picks[key] = f; order.push(key); }
+      else if (rank(f.grade) < rank(picks[key].grade)) picks[key] = f;
+    });
+
+    order.sort(function (a, b) { return parseInt(b.split("-")[0], 10) - parseInt(a.split("-")[0], 10); });
+
+    var out = text, changes = [];
+    order.forEach(function (key) {
+      var f = picks[key];
+      var ss = f.sent_span || f.span;
+      if (!ss) return;
+      var before = text.slice(ss[0], ss[1]).replace(/^\s+|\s+$/g, "");
+      var head = "";
+      var m = before.match(/^\s*(【[^】]{1,40}】)/);
+      if (m) {
+        var at = before.indexOf(m[1]);
+        var h0 = ss[0] + at, h1 = ss[0] + at + m[1].length;
+        var risky = findings.some(function (x) {
+          return x.grade === "A" && x.span && overlaps([h0, h1], [x.span[0], x.span[1]]);
+        });
+        if (!risky) head = m[1];
+      }
+      var pc = pickCopy(f);
+      if (pc === null) return;
+      if (pc === "") {
+        out = out.slice(0, ss[0]) + out.slice(ss[1]);
+        changes.push({ rule_id: f.rule_id, grade: f.grade, before: before, after: "" });
+        return;
+      }
+      var origTail = text.charAt(ss[1] - 1);
+      if (/[。！？!?\n]/.test(origTail) && !/[。！？!?\n]$/.test(pc)) {
+        pc += origTail === "\n" ? "\n" : "。";
+      }
+      var after = (head ? head + " " : "") + pc;
+      out = out.slice(0, ss[0]) + after + out.slice(ss[1]);
+      changes.push({ rule_id: f.rule_id, grade: f.grade, before: before, after: after });
+    });
+
+    var tok = null;
+    findings.forEach(function (f) { if (f.rule_id === "TOKUSHO-MISSING" && !tok) tok = f; });
+    out = out.replace(/\n{3,}/g, "\n\n");
+    var note = tok ? ["【特定商取引法に基づく表記に追加する項目】"].concat(
+      (tok.missing || []).map(function (m) { return "- " + m.item_ja; })) : [];
+    return { text: out, changes: changes, note: note };
+  }
+
+  // 無料お試し：A等級を3か所（規則ごとに1件）。無ければB、それも無ければ全件から。
+  function freePick(findings) {
+    var expr = findings.filter(function (f) { return f.rule_id !== "TOKUSHO-MISSING"; });
+    var pools = [
+      expr.filter(function (f) { return f.grade === "A"; }),
+      expr.filter(function (f) { return f.grade === "B"; }),
+      expr
+    ];
+    var pool = pools[0].length ? pools[0] : (pools[1].length ? pools[1] : pools[2]);
+    var pick = [], ids = {};
+    for (var i = 0; i < pool.length && pick.length < 3; i++) {
+      if (ids[pool[i].rule_id]) continue;
+      ids[pool[i].rule_id] = 1;
+      pick.push(pool[i]);
+    }
+    return pick;
+  }
+
+  function firstSentence(s) {
+    var i = s.indexOf("。");
+    return i === -1 ? s : s.slice(0, i + 1);
+  }
+
+  root.GateCore = {
+    version: G.version,
+    data: G,
+    checkText: checkText,
+    summarize: summarize,
+    pickCopy: pickCopy,
+    buildFix: buildFix,
+    freePick: freePick,
+    firstSentence: firstSentence,
+    splitSentences: splitSentences
+  };
+  if (typeof module !== "undefined" && module.exports) module.exports = root.GateCore;
+
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>/* bulk-core.js — JL DESK v1.2 후보: 상품 파일 일괄 검사 코어 (DOM 없음, 외부 의존 없음)
+ *
+ * 설계: docs/jl-desk-csv-bulk-설계안-2026-12-16.md
+ * 원칙
+ *  - 바이트 단위로 CSV/TSV를 파싱하고 셀마다 원본 바이트 구간을 보존한다.
+ *    수정하지 않은 셀은 원본 바이트를 그대로 다시 쓰므로 무수정 라운드트립이 바이트 동일하다.
+ *  - Shift_JIS 쓰기는 TextEncoder가 못 하므로, 실행 시 TextDecoder('shift_jis')로
+ *    lead/trail 전 조합을 디코드해 역변환표를 만든다(외부 라이브러리 불필요).
+ *  - 규칙 판정은 GateCore.checkText만 사용한다(규칙·판정 로직 변경 없음).
+ *  - 통신 없음. 파일 내용은 브라우저 밖으로 나가지 않는다.
+ */
+(function (root) {
+  "use strict";
+
+  // ---------------------------------------------------------------- 인코딩
+
+  var SJIS_REV = null;
+  function sjisMap() {
+    if (SJIS_REV) return SJIS_REV;
+    if (typeof TextDecoder === "undefined") return null;
+    var dec;
+    try { dec = new TextDecoder("shift_jis"); } catch (e) { return null; }
+    var m = Object.create(null), lead, trail, b, ch;
+    for (lead = 0x81; lead <= 0x9F; lead++) {
+      for (trail = 0x40; trail <= 0xFC; trail++) {
+        if (trail === 0x7F) continue;
+        ch = dec.decode(new Uint8Array([lead, trail]));
+        if (ch && ch.length === 1 && ch !== "\uFFFD" && m[ch] === undefined) {
+          m[ch] = (lead << 8) | trail;
+        }
+      }
+    }
+    for (lead = 0xE0; lead <= 0xFC; lead++) {
+      for (trail = 0x40; trail <= 0xFC; trail++) {
+        if (trail === 0x7F) continue;
+        ch = dec.decode(new Uint8Array([lead, trail]));
+        if (ch && ch.length === 1 && ch !== "\uFFFD" && m[ch] === undefined) {
+          m[ch] = (lead << 8) | trail;
+        }
+      }
+    }
+    for (b = 0xA1; b <= 0xDF; b++) {
+      ch = dec.decode(new Uint8Array([b]));
+      if (ch && ch.length === 1 && ch !== "\uFFFD" && m[ch] === undefined) m[ch] = b;
+    }
+    SJIS_REV = m;
+    return m;
+  }
+
+  function sjisMapSize() {
+    var m = sjisMap();
+    return m ? Object.keys(m).length : 0;
+  }
+
+  /** 문자열 → Shift_JIS 바이트. 미지원 문자는 치환하지 않고 위치와 함께 실패를 돌려준다. */
+  function encodeSjis(str) {
+    var m = sjisMap();
+    if (!m) return { ok: false, reason: "no_decoder" };
+    var out = [], i = 0, ch, cp, v;
+    while (i < str.length) {
+      cp = str.codePointAt(i);
+      ch = String.fromCodePoint(cp);
+      if (cp < 0x80) { out.push(cp); i += 1; continue; }
+      v = m[ch];
+      if (v === undefined) {
+        return { ok: false, reason: "unsupported_char", char: ch, offset: i,
+                 codePoint: "U+" + cp.toString(16).toUpperCase() };
+      }
+      if (v > 0xFF) { out.push((v >> 8) & 0xFF, v & 0xFF); }
+      else { out.push(v & 0xFF); }
+      i += ch.length;
+    }
+    return { ok: true, bytes: new Uint8Array(out) };
+  }
+
+  function decodeBytes(bytes, encoding) {
+    var label = encoding === "shift_jis" ? "shift_jis"
+      : (encoding === "utf-16le" ? "utf-16le" : "utf-8");
+    var dec;
+    try { dec = new TextDecoder(label); } catch (e) { dec = new TextDecoder("utf-8"); }
+    return dec.decode(bytes);
+  }
+
+  /** BOM/선두 바이트로 인코딩을 판별한다. UTF-8 fatal 디코드 성공 시 UTF-8. */
+  function detectFormat(bytes) {
+    var n = bytes.length;
+    if (n >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+      return { encoding: "utf-8", bom: 3, label: "UTF-8 (BOM)" };
+    }
+    if (n >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+      return { encoding: "utf-16le", bom: 2, label: "UTF-16LE (BOM)" };
+    }
+    try {
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+      return { encoding: "utf-8", bom: 0, label: "UTF-8" };
+    } catch (e) {
+      return { encoding: "shift_jis", bom: 0, label: "Shift_JIS" };
+    }
+  }
+
+  // ---------------------------------------------------------------- 파싱
+
+  var DELIMS = { ",": 0x2C, "\t": 0x09, ";": 0x3B };
+
+  function detectDelimiter(text, maxLines) {
+    var lines = text.split(/\r\n|\n|\r/).slice(0, maxLines || 5);
+    var best = ",", bestScore = -1, keys = [",", "\t", ";"], i, k, counts;
+    for (i = 0; i < keys.length; i++) {
+      counts = {};
+      lines.forEach(function (ln) {
+        var c = ln.split(keys[i]).length;
+        counts[c] = (counts[c] || 0) + 1;
+      });
+      var top = 0, freq = 0;
+      for (k in counts) { if (counts[k] > freq) { freq = counts[k]; top = +k; } }
+      // 헤더와 같은 열 수를 가진 줄이 많은 구분자를 고른다
+      var score = freq * 100 + top;
+      if (top > 1 && score > bestScore) { bestScore = score; best = keys[i]; }
+    }
+    return best;
+  }
+
+  /**
+   * 바이트 단위 CSV 상태기계.
+   * @returns {{rows:Array, colCount:number, encoding:string, bom:number, delimiter:string,
+   *            header:Array<string>}}
+   */
+  function parseDelimited(bytes, opts) {
+    opts = opts || {};
+    var fmt = detectFormat(bytes);
+    var encoding = opts.encoding || fmt.encoding;
+    var bom = (opts.encoding && opts.encoding !== fmt.encoding) ? 0 : fmt.bom;
+    var delimChar = opts.delimiter || detectDelimiter(decodeBytes(bytes.subarray(bom, Math.min(bytes.length, bom + 4000)), encoding));
+    var delim = DELIMS[delimChar] === undefined ? 0x2C : DELIMS[delimChar];
+
+    var rows = [], row = [], cell = { start: bom, end: bom, quoted: false };
+    var inQuotes = false, cellStarted = false, i = bom, n = bytes.length, b;
+    var term = null;
+
+    function pushCell(endIdx) {
+      cell.end = endIdx;
+      cell.rawStart = cell.start;
+      cell.rawEnd = endIdx;
+      row.push(cell);
+      cell = { start: endIdx + 1, end: endIdx + 1, quoted: false };
+      cellStarted = false;
+    }
+    function pushRow(termStr, nextStart) {
+      rows.push({ cells: row, term: termStr, start: row.length ? row[0].rawStart : nextStart, end: nextStart });
+      row = [];
+      cell = { start: nextStart, end: nextStart, quoted: false };
+      cellStarted = false;
+    }
+
+    while (i < n) {
+      b = bytes[i];
+      if (inQuotes) {
+        if (b === 0x22) {
+          if (i + 1 < n && bytes[i + 1] === 0x22) { i += 2; continue; }
+          inQuotes = false; i += 1; continue;
+        }
+        i += 1; continue;
+      }
+      if (b === 0x22 && !cellStarted) {
+        inQuotes = true; cellStarted = true; cell.quoted = true; i += 1; continue;
+      }
+      if (b === delim) { pushCell(i); i += 1; continue; }
+      if (b === 0x0D || b === 0x0A) {
+        if (b === 0x0D && i + 1 < n && bytes[i + 1] === 0x0A) term = "\r\n";
+        else term = (b === 0x0D ? "\r" : "\n");
+        pushCell(i);
+        pushRow(term, i + term.length);
+        i += term.length; continue;
+      }
+      cellStarted = true; i += 1;
+    }
+    if (cell.start < n || cellStarted || row.length) {
+      pushCell(n);
+      pushRow("", n);
+    }
+
+    // 값 디코드 (셀 안쪽 바이트만)
+    rows.forEach(function (r) {
+      r.cells.forEach(function (c) {
+        var s = c.rawStart, e = c.rawEnd;
+        if (c.quoted && e - s >= 2) { s += 1; e -= 1; }
+        var inner = bytes.subarray(s, e);
+        c.value = decodeBytes(inner, encoding);
+        if (c.quoted) c.value = c.value.replace(/""/g, '"');
+      });
+    });
+
+    var colCount = rows.reduce(function (m, r) { return Math.max(m, r.cells.length); }, 0);
+    return {
+      rows: rows, colCount: colCount, encoding: encoding, bom: bom,
+      delimiter: delimChar, header: (rows[0] ? rows[0].cells.map(function (c) { return c.value; }) : [])
+    };
+  }
+
+  // ---------------------------------------------------------------- 열 추정
+
+  var COLUMN_HINTS = [
+    { name: "商品名", keys: ["商品名"] },
+    { name: "キャッチコピー", keys: ["キャッチコピー", "商品キャッチコピー"] },
+    { name: "PC用商品説明文", keys: ["PC用商品説明文", "商品説明文", "PC用商品説明"] },
+    { name: "スマートフォン用商品説明文", keys: ["スマートフォン用商品説明文", "スマホ用商品説明文", "スマートフォン用商品説明"] },
+    { name: "商品番号", keys: ["商品番号"] },
+    { name: "商品管理番号", keys: ["商品管理番号（商品URL）", "商品管理番号(商品URL)", "商品管理番号"] }
+  ];
+
+  function guessColumns(header) {
+    var out = [];
+    COLUMN_HINTS.forEach(function (h) {
+      for (var i = 0; i < header.length; i++) {
+        var v = (header[i] || "").replace(/\s/g, "");
+        for (var k = 0; k < h.keys.length; k++) {
+          if (v === h.keys[k] || v.indexOf(h.keys[k]) === 0) {
+            out.push({ index: i, name: h.name, header: header[i], score: v === h.keys[k] ? 2 : 1 });
+            return;
+          }
+        }
+      }
+    });
+    return out;
+  }
+
+  // ---------------------------------------------------------------- HTML 태그 보존
+
+  /** 태그를 제거한 텍스트와, 그 문자 위치 → 원문 위치 사상을 돌려준다. */
+  function stripTags(text) {
+    var plain = [], map = [], i = 0, n = text.length, inTag = false, ch;
+    while (i < n) {
+      ch = text.charAt(i);
+      if (!inTag && ch === "<") {
+        var close = text.indexOf(">", i);
+        if (close !== -1) { inTag = true; i = close + 1; inTag = false; continue; }
+      }
+      plain.push(ch); map.push(i); i += 1;
+    }
+    return { text: plain.join(""), map: map };
+  }
+
+  // ---------------------------------------------------------------- 검사
+
+  /**
+   * @param parsed parseDelimited 결과
+   * @param opts {columns:[int], productType:string, gate:GateCore, maxRows:number}
+   */
+  function scanRows(parsed, opts) {
+    var gate = opts.gate || (root.GateCore);
+    if (!gate) throw new Error("GateCore 없음");
+    var cols = (opts.columns && opts.columns.length) ? opts.columns
+      : guessColumns(parsed.header).map(function (c) { return c.index; });
+    var productType = opts.productType || "化粧品";
+    var startRow = opts.skipHeader === false ? 0 : 1;
+    var findings = [], rowHits = [], stats = { rows: 0, scanned: 0, risky: 0, A: 0, B: 0, C: 0 };
+    var idCol = guessColumns(parsed.header).filter(function (c) { return c.name === "商品管理番号"; })[0];
+
+    for (var r = startRow; r < parsed.rows.length; r++) {
+      var row = parsed.rows[r];
+      if (!row.cells.length) continue;
+      stats.rows += 1;
+      var hits = [];
+      for (var ci = 0; ci < cols.length; ci++) {
+        var col = cols[ci];
+        var cell = row.cells[col];
+        if (!cell || !cell.value) continue;             // 빈 셀(예: SKU행의 설명문 열)은 건너뛴다
+        var stripped = stripTags(cell.value);
+        var fs = gate.checkText(stripped.text, productType, 0);
+        for (var k = 0; k < fs.length; k++) {
+          var f = fs[k];
+          // TOKUSHO-MISSING은 페이지 전체 대상 판정이라 셀 단위 검사에서는 제외한다
+          if (f.rule_id === "TOKUSHO-MISSING") continue;
+          var span = f.span || f.range || null;
+          var plainStart = span ? span[0] : (typeof f.start === "number" ? f.start : null);
+          var plainEnd = span ? span[1] : (typeof f.end === "number" ? f.end : null);
+          var origStart = (plainStart !== null && stripped.map[plainStart] !== undefined) ? stripped.map[plainStart] : null;
+          var origEnd = (plainEnd !== null && stripped.map[plainEnd - 1] !== undefined) ? stripped.map[plainEnd - 1] + 1 : null;
+          var crossesTag = (origStart !== null && origEnd !== null &&
+                            (origEnd - origStart) !== (plainEnd - plainStart));
+          hits.push({
+            row: r, col: col, ruleId: f.rule_id || f.id,
+            law: f.law, grade: f.grade,
+            text: f.matched || "",
+            title: f.title_ja || "",
+            span: [origStart, origEnd], crossesTag: crossesTag,
+            fix: (f.fix || []).join(" / "),
+            sentence: f.excerpt || "",
+            basis: f.basis || [],
+            note: f.note || ""
+          });
+        }
+      }
+      if (hits.length) {
+        stats.risky += 1;
+        hits.forEach(function (h) { if (stats[h.grade] !== undefined) stats[h.grade] += 1; });
+        rowHits.push({
+          row: r, id: (idCol && row.cells[idCol.index]) ? row.cells[idCol.index].value : "",
+          hits: hits, grades: hits.map(function (h) { return h.grade; })
+        });
+      }
+      stats.scanned += 1;
+    }
+    stats.A = stats.A || 0;
+    return { findings: findings.concat.apply(findings, rowHits.map(function (x) { return x.hits; })),
+             rowHits: rowHits, stats: stats, columns: cols, idColumn: idCol ? idCol.index : null };
+  }
+
+  // ---------------------------------------------------------------- 재직렬화
+
+  function encodeFor(value, encoding) {
+    if (encoding === "shift_jis") return encodeSjis(value);
+    var b = [];
+    for (var i = 0; i < value.length; i++) {
+      var c = value.charCodeAt(i);
+      if (c < 0x80) { b.push(c); }
+      else if (c < 0x800) { b.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c < 0xD800 || c >= 0xE000) { b.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+      else {
+        var cp = 0x10000 + ((c - 0xD800) << 10) + (value.charCodeAt(++i) - 0xDC00);
+        b.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      }
+    }
+    return { ok: true, bytes: new Uint8Array(b) };
+  }
+
+  function quoteCell(value, encoding) {
+    var enc = encodeFor('"' + String(value).replace(/"/g, '""') + '"', encoding);
+    if (!enc.ok) return enc;
+    return enc;
+  }
+
+  /**
+   * changes: [{row, col, value}] — 사용자가 승인한 셀만 넘긴다. 나머지는 원본 바이트 그대로.
+   * @returns {{ok:true, bytes:Uint8Array, changed:number} | {ok:false, reason:string, at:object}}
+   */
+  function buildCorrectedBytes(parsed, changes, opts) {
+    opts = opts || {};
+    var encoding = opts.encoding || parsed.encoding;
+    var delim = DELIMS[parsed.delimiter] === undefined ? 0x2C : DELIMS[parsed.delimiter];
+    var map = {}, i, k;
+    for (i = 0; i < changes.length; i++) {
+      k = changes[i].row + ":" + changes[i].col;
+      map[k] = changes[i].value;
+    }
+    var chunks = [], total = 0;
+    var bom = parsed.bom || 0;
+    var bomBytes = opts.sourceBytes ? opts.sourceBytes.subarray(0, bom) : new Uint8Array(bom);
+    if (bomBytes.length) { chunks.push(bomBytes); total += bomBytes.length; }
+    var changed = 0;
+
+    for (var r = 0; r < parsed.rows.length; r++) {
+      var row = parsed.rows[r];
+      for (var c = 0; c < row.cells.length; c++) {
+        var cell = row.cells[c];
+        if (c > 0) { chunks.push(new Uint8Array([delim])); total += 1; }
+        var key = r + ":" + c;
+        if (Object.prototype.hasOwnProperty.call(map, key)) {
+          var q = quoteCell(map[key], encoding);
+          if (!q.ok) {
+            return { ok: false, reason: q.reason, at: { row: r, col: c, char: q.char,
+                     offset: q.offset, codePoint: q.codePoint } };
+          }
+          chunks.push(q.bytes); total += q.bytes.length; changed += 1;
+        } else {
+          var raw = opts.sourceBytes ? opts.sourceBytes.subarray(cell.rawStart, cell.rawEnd)
+                                     : new Uint8Array(0);
+          if (raw.length !== cell.rawEnd - cell.rawStart) {
+            return { ok: false, reason: "missing_source_bytes", at: { row: r, col: c } };
+          }
+          chunks.push(raw); total += raw.length;
+        }
+      }
+      if (row.term) {
+        var tb = new Uint8Array(row.term.length);
+        for (i = 0; i < row.term.length; i++) tb[i] = row.term.charCodeAt(i);
+        chunks.push(tb); total += tb.length;
+      }
+    }
+    var out = new Uint8Array(total), off = 0;
+    for (i = 0; i < chunks.length; i++) { out.set(chunks[i], off); off += chunks[i].length; }
+    return { ok: true, bytes: out, changed: changed };
+  }
+
+  // ---------------------------------------------------------------- SHA-256 (순수 JS)
+
+  var K256 = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function sha256Hex(bytes) {
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    var l = bytes.length, withOne = l + 1, padLen = ((withOne + 8 + 63) >> 6) << 6;
+    var buf = new Uint8Array(padLen);
+    buf.set(bytes); buf[l] = 0x80;
+    var bitLenHi = Math.floor(l / 0x20000000), bitLenLo = (l << 3) >>> 0;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, bitLenHi); dv.setUint32(padLen - 4, bitLenLo);
+    var w = new Uint32Array(64);
+    for (var off = 0; off < padLen; off += 64) {
+      var i;
+      for (i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+      for (i = 16; i < 64; i++) {
+        var s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        var s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ (~e & g);
+        var t1 = (h + S1 + ch + K256[i] + w[i]) >>> 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function (x) { return ("00000000" + x.toString(16)).slice(-8); }).join("");
+  }
+
+  // ---------------------------------------------------------------- 検査記録
+
+  function buildRecord(meta) {
+    var lines = [];
+    lines.push("項目,値");
+    lines.push('"製品","' + ("JL DESK 表現リスク・ゲート " + (meta.appVersion || "v1.2")).replace(/"/g, '""') + '"');
+    lines.push('"ルール版","' + String(meta.ruleVersion || "") + '"');
+    lines.push('"基準日","' + String(meta.baselineDate || "") + '"');
+    lines.push('"入力ファイル名","' + String(meta.fileName || "").replace(/"/g, '""') + '"');
+    lines.push('"入力SHA-256","' + String(meta.inputSha256 || "") + '"');
+    lines.push('"行数","' + (meta.rows || 0) + '"');
+    lines.push('"検査列","' + String(meta.columns || "").replace(/"/g, '""') + '"');
+    lines.push('"商品類型","' + String(meta.productType || "") + '"');
+    lines.push('"実行日時","' + String(meta.ranAt || "") + '"');
+    lines.push('"判定件数","A ' + (meta.A || 0) + ' / B ' + (meta.B || 0) + ' / C ' + (meta.C || 0) + '"');
+    lines.push('"注意","' + DISCLAIMER_JA + '"');
+    return lines;
+  }
+
+  var DISCLAIMER_JA = "本記録は検査の実施内容を残すものであり、適法性の証明・認証・監査ではありません。実行日時は端末の時計によるため変更されている可能性があります。";
+
+  var API = {
+    version: "1.2.0-bulk-1a",
+    detectFormat: detectFormat,
+    detectDelimiter: detectDelimiter,
+    parseDelimited: parseDelimited,
+    guessColumns: guessColumns,
+    stripTags: stripTags,
+    scanRows: scanRows,
+    buildCorrectedBytes: buildCorrectedBytes,
+    buildRecord: buildRecord,
+    encodeSjis: encodeSjis,
+    sjisMapSize: sjisMapSize,
+    sha256Hex: sha256Hex,
+    DISCLAIMER_JA: DISCLAIMER_JA,
+    COLUMN_HINTS: COLUMN_HINTS
+  };
+
+  root.GateBulk = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>window.DEMO_MODE = "public";</script>
+<script>/* demo-ui.js — JL DESK v1.2 商品ファイル一括検査 試作UI
+ * gate-rules.js / gate-core.js / bulk-core.js 를 그대로 사용한다(판정 로직 변경 없음).
+ * 통신 없음. 파일은 브라우저 밖으로 나가지 않는다.
+ */
+(function () {
+  "use strict";
+  var B = window.GateBulk, G = window.GateCore;
+  var state = {
+    fileName: "", bytes: null, fmt: null, parsed: null,
+    findings: [], rowHits: [], stats: null,
+    selected: {},            // "row:col:ruleId:span" -> true (1b 적용 대상)
+    lastResultCsv: null, lastRecordCsv: null, lastQueueCsv: null,
+    cancelled: false, running: false, columns: [], elapsed: []
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function fmtBytes(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  }
+  function setStatus(t, kind) {
+    var el = $("status");
+    el.textContent = t;
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+
+  // ---------------------------------------------------------------- 파일 읽기
+  function onFile(file) {
+    if (!file) return;
+    state.fileName = file.name;
+    state.selected = {};
+    var fr = new FileReader();
+    fr.onload = function () {
+      state.bytes = new Uint8Array(fr.result);
+      state.fmt = B.detectFormat(state.bytes);
+      parseAndRender(false);
+    };
+    fr.readAsArrayBuffer(file);
+  }
+
+  function parseAndRender(useSelectors) {
+    var opts = (useSelectors === false) ? {} : {
+      encoding: $("encSel").value || undefined,
+      delimiter: $("delimSel").value || undefined
+    };
+    try {
+      state.parsed = B.parseDelimited(state.bytes, opts);
+    } catch (e) {
+      setStatus("ファイルを読み取れませんでした: " + e.message, "bad");
+      return;
+    }
+    var p = state.parsed, f = state.fmt;
+    $("fmtCard").hidden = false;
+    $("fmtEnc").textContent = (f ? f.label : "?") + " / " + fmtBytes(state.bytes.length);
+    $("fmtDelim").textContent = p.delimiterDesc || ("'" + (p.delimiter || ",") + "'");
+    $("fmtRows").textContent = String(Math.max(0, p.rows.length - 1)) + " 行";
+    $("fmtCols").textContent = String(p.colCount) + " 列";
+    $("encSel").value = state.parsed.encoding || "utf-8";
+    $("delimSel").value = state.parsed.delimiter || ",";
+    // 미리보기 3행
+    var html = "<table class='prev'><thead><tr>";
+    for (var c = 0; c < Math.min(p.colCount, 12); c++) {
+      html += "<th>" + esc((p.header[c] || "").slice(0, 18)) + "</th>";
+    }
+    html += "</tr></thead><tbody>";
+    for (var r = 1; r < Math.min(4, p.rows.length); r++) {
+      html += "<tr>";
+      for (var c2 = 0; c2 < Math.min(p.colCount, 12); c2++) {
+        var cell = p.rows[r].cells[c2];
+        html += "<td>" + esc(cell ? String(cell.value).slice(0, 40) : "") + "</td>";
+      }
+      html += "</tr>";
+    }
+    html += "</tbody></table>";
+    $("preview").innerHTML = html;
+    renderColumns();
+    $("run").disabled = false;
+    setStatus("読み込み完了: " + state.fileName + " — 検査する列を確認してください。", "ok");
+  }
+
+  function renderColumns() {
+    var p = state.parsed;
+    var guessed = B.guessColumns(p.header);
+    var gmap = {};
+    guessed.forEach(function (g) { gmap[g.index] = g; });
+    var html = "";
+    for (var i = 0; i < p.colCount; i++) {
+      var g = gmap[i];
+      var isGuessed = !!g;
+      // 商品管理番号（商品URL）は識別子であり、上書き・検査対象にしない（既定OFF）
+      var checked = isGuessed && g.name !== "商品管理番号";
+      html += "<label class='col'><input type='checkbox' data-col='" + i + "'" +
+        (checked ? " checked" : "") + "> <span class='colname'>" + esc(p.header[i] || ("列" + (i + 1))) + "</span>" +
+        (isGuessed ? " <span class='tag'>自動</span>" : "") + "</label>";
+    }
+    $("colList").innerHTML = html;
+    state.columns = guessed.map(function (g) { return g.index; });
+  }
+
+  function selectedCols() {
+    var out = [];
+    document.querySelectorAll("#colList input[type=checkbox]").forEach(function (cb) {
+      if (cb.checked) out.push(+cb.getAttribute("data-col"));
+    });
+    return out;
+  }
+
+  // ---------------------------------------------------------------- 검사
+  function runScan() {
+    if (state.running || !state.parsed) return;
+    var cols = selectedCols();
+    if (!cols.length) { setStatus("検査する列を1つ以上選んでください。", "bad"); return; }
+    state.running = true; state.cancelled = false;
+    state.selected = {};
+    $("run").disabled = true; $("cancel").disabled = false;
+    $("results").hidden = true;
+    var p = state.parsed, total = p.rows.length, CHUNK = 50;
+    var acc = { rows: 0, scanned: 0, risky: 0, A: 0, B: 0, C: 0 };
+    var rowHits = [], findings = [];
+    var t0 = (window.performance || Date).now();
+    var pos = 1;
+    function step() {
+      if (state.cancelled) {
+        finish(true); return;
+      }
+      var end = Math.min(pos + CHUNK, total);
+      var slice = { rows: p.rows.slice(pos, end), header: p.header, colCount: p.colCount, delimiter: p.delimiter };
+      var r = B.scanRows(slice, {
+        columns: cols, productType: $("ptype").value, gate: G, skipHeader: false
+      });
+      var off = pos;
+      r.rowHits.forEach(function (rh) {
+        rh.row += off; rh.hits.forEach(function (h) { h.row += off; });
+        rowHits.push(rh); findings = findings.concat(rh.hits);
+      });
+      acc.rows += r.stats.rows; acc.scanned += r.stats.scanned; acc.risky += r.stats.risky;
+      acc.A += r.stats.A; acc.B += r.stats.B; acc.C += r.stats.C;
+      pos = end;
+      var pct = Math.round((pos / Math.max(1, total)) * 100);
+      $("prog").style.width = pct + "%";
+      $("progText").textContent = "検査中 " + Math.min(pos, total) + " / " + total + " 行 (" + pct + "%)";
+      if (pos < total) setTimeout(step, 0); else finish(false);
+    }
+    function finish(cancelled) {
+      var ms = Math.round((window.performance || Date).now() - t0);
+      state.running = false;
+      $("run").disabled = false; $("cancel").disabled = true;
+      state.stats = acc; state.rowHits = rowHits; state.findings = findings;
+      state.elapsed.push(ms);
+      renderResults(cancelled, ms);
+    }
+    $("prog").style.width = "0%";
+    step();
+  }
+
+  // ---------------------------------------------------------------- 결과
+  function ruleTop() {
+    var m = {};
+    state.findings.forEach(function (f) { m[f.ruleId] = (m[f.ruleId] || 0) + 1; });
+    return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; }).slice(0, 5)
+      .map(function (k) { return k + " (" + m[k] + ")"; }).join(" · ");
+  }
+  function renderResults(cancelled, ms) {
+    var s = state.stats;
+    $("results").hidden = false;
+    $("sum").innerHTML =
+      "<div class='kpi'><b>" + s.scanned + "</b><span>検査行</span></div>" +
+      "<div class='kpi'><b>" + s.risky + "</b><span>指摘のある行</span></div>" +
+      "<div class='kpi a'><b>" + s.A + "</b><span>A 修正</span></div>" +
+      "<div class='kpi b'><b>" + s.B + "</b><span>B 根拠追記</span></div>" +
+      "<div class='kpi c'><b>" + s.C + "</b><span>C 確認</span></div>" +
+      "<div class='kpi'><b>" + ms + "ms</b><span>所要時間" + (cancelled ? "（中断）" : "") + "</span></div>";
+    $("topRules").textContent = "上位規則: " + (ruleTop() || "なし");
+    var fw = 0, colsF = selectedCols(), pF = state.parsed;
+    for (var rf = 1; rf < pF.rows.length; rf++) {
+      var rowF = pF.rows[rf];
+      for (var cf = 0; cf < colsF.length; cf++) {
+        var cellF = rowF.cells[colsF[cf]];
+        if (!cellF || !cellF.value) continue;
+        if (/^[=+\-@]/.test(String(cellF.value).replace(/^\s+/, ""))) fw += 1;
+      }
+    }
+    state.formulaWarn = fw;
+    if (state.formulaWarn) {
+      $("formulaWarn").hidden = false;
+      $("formulaWarn").textContent = "= + - @ で始まるセルが " + state.formulaWarn + " 件あります。表計算ソフトで開くと数式として解釈される可能性があるため、CSVを開く前に確認してください。";
+    } else { $("formulaWarn").hidden = true; }
+    renderTable();
+    buildDownloads();
+    setStatus(cancelled ? "検査を中断しました（ここまでの結果を表示）。"
+      : "検査完了: " + state.findings.length + " 件の指摘。", "ok");
+  }
+
+  function renderTable() {
+    var g = $("gradeFilter").value;
+    var rows = [];
+    state.rowHits.forEach(function (rh) {
+      rh.hits.forEach(function (h) {
+        if (g && h.grade !== g) return;
+        rows.push(h);
+      });
+    });
+    var max = 500, shown = rows.slice(0, max);
+    var html = "";
+    shown.forEach(function (h) {
+      var key = h.row + ":" + h.col + ":" + h.ruleId + ":" + (h.span ? h.span[0] : "");
+      var p = state.parsed;
+      var colName = (p.header[h.col] || ("列" + (h.col + 1)));
+      var cellVal = (p.rows[h.row] && p.rows[h.row].cells[h.col]) ? p.rows[h.row].cells[h.col].value : "";
+      var idv = "";
+      var idc = B.guessColumns(p.header).filter(function (x) { return x.name === "商品管理番号"; })[0];
+      if (idc && p.rows[h.row] && p.rows[h.row].cells[idc.index]) idv = p.rows[h.row].cells[idc.index].value;
+      html += "<tr>" +
+        "<td class='c'><input type='checkbox' data-key='" + esc(key) + "'" + (state.selected[key] ? " checked" : "") + "></td>" +
+        "<td class='num'>" + h.row + "</td>" +
+        "<td class='mono'>" + esc(idv) + "</td>" +
+        "<td>" + esc(colName) + "</td>" +
+        "<td class='g " + h.grade + "'>" + h.grade + "</td>" +
+        "<td class='mono'>" + esc(h.ruleId) + "</td>" +
+        "<td>" + esc(h.text) + (h.crossesTag ? " <span class='warn'>タグ跨ぎ</span>" : "") + "</td>" +
+        "<td class='fix'>" + esc(h.fix) + "</td>" +
+        "<td><button class='link' data-detail='" + esc(key) + "'>原文</button></td>" +
+        "</tr>";
+      h._cell = cellVal;
+    });
+    $("fbody").innerHTML = html || "<tr><td colspan='9' class='empty'>指摘はありません。</td></tr>";
+    $("shownNote").textContent = rows.length > max ? ("表示 " + max + " / " + rows.length + " 件（CSVで全件出力）") : (rows.length + " 件");
+  }
+
+  function showDetail(key) {
+    var parts = key.split(":");
+    var row = +parts[0], col = +parts[1], rid = parts[2];
+    var h = state.findings.filter(function (x) { return x.row === row && x.col === col && x.ruleId === rid; })[0];
+    if (!h) return;
+    var cell = state.parsed.rows[row].cells[col];
+    var v = cell.value, s = h.span ? h.span[0] : -1, e = h.span ? h.span[1] : -1;
+    var before = (s >= 0 ? v.slice(0, s) : v);
+    var hit = (s >= 0 ? v.slice(s, e) : "");
+    var after = (s >= 0 ? v.slice(e) : "");
+    $("detail").hidden = false;
+    $("detailBody").innerHTML =
+      "<div class='dhead'>行 " + row + " · " + esc(state.parsed.header[col]) + " · " + esc(rid) +
+      " <span class='g " + h.grade + "'>" + h.grade + "</span></div>" +
+      "<div class='dlabel'>原文（該当箇所を強調）</div>" +
+      "<div class='dtext'>" + esc(before) + "<mark>" + esc(hit) + "</mark>" + esc(after) + "</div>" +
+      "<div class='dlabel'>判定</div><div>" + esc(h.title) + "</div>" +
+      "<div class='dlabel'>修正案</div><div class='fix'>" + esc(h.fix) + "</div>" +
+      (h.crossesTag ? "<div class='warnbox'>HTMLタグをまたぐ指摘のため、自動置換の対象外です（手動確認）。</div>" : "");
+  }
+
+  // ---------------------------------------------------------------- 다운로드
+  function csvEscape(v) {
+    var s = String(v == null ? "" : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function toCsv(rows) {
+    return "\ufeff" + rows.map(function (r) { return r.map(csvEscape).join(","); }).join("\r\n") + "\r\n";
+  }
+  function download(name, textOrBytes, mime) {
+    var blob = (textOrBytes instanceof Uint8Array)
+      ? new Blob([textOrBytes], { type: mime || "application/octet-stream" })
+      : new Blob([textOrBytes], { type: mime || "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function stamp() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+  function baseName() { return (state.fileName || "input").replace(/\.[^.]+$/, ""); }
+
+  function buildDownloads() {
+    var p = state.parsed;
+    var idc = B.guessColumns(p.header).filter(function (x) { return x.name === "商品管理番号"; })[0];
+    var rows = [["行番号", "商品管理番号", "列名", "等級", "規則ID", "該当表現", "判定", "修正案", "備考"]];
+    state.findings.forEach(function (h) {
+      var idv = (idc && p.rows[h.row] && p.rows[h.row].cells[idc.index]) ? p.rows[h.row].cells[idc.index].value : "";
+      rows.push([h.row, idv, p.header[h.col] || "", h.grade, h.ruleId, h.text, h.title || "", h.fix || "",
+        h.crossesTag ? "HTMLタグをまたぐ(手動確認)" : ""]);
+    });
+    rows.push(["#注意", "ローカル保存。取り扱いにご注意ください", "", "", "", "", "", "", ""]);
+    rows.push(["#注意", "検出されなかった＝問題なし、ではありません（検出漏れがあります）", "", "", "", "", "", "", ""]);
+    state.lastResultCsv = toCsv(rows);
+
+    var s = state.stats;
+    var rec = B.buildRecord({
+      appVersion: "v1.2-demo",
+      ruleVersion: window.GATE_RULES ? window.GATE_RULES.version : "",
+      baselineDate: window.GATE_RULES ? window.GATE_RULES.baseline_date : "",
+      fileName: state.fileName,
+      inputSha256: B.sha256Hex(state.bytes),
+      rows: s.scanned,
+      columns: selectedCols().map(function (i) { return p.header[i] || ("列" + (i + 1)); }).join(" / "),
+      productType: $("ptype").value,
+      ranAt: new Date().toISOString(),
+      A: s.A, B: s.B, C: s.C
+    });
+    // buildRecord는 이미 "項目,値" 형태의 완성된 CSV 라인 배열이다(재이스케이프 금지)
+    state.lastRecordCsv = "\ufeff" + rec.join("\r\n") + "\r\n";
+    $("dlResult").dataset.ready = "1";
+    $("dlRecord").dataset.ready = "1";
+  }
+
+  function queueCsv(warnings) {
+    var p = state.parsed;
+    var rows = [["区分", "行番号", "列名", "内容"]];
+    state.rowHits.forEach(function (rh) {
+      rh.hits.forEach(function (h) {
+        var key = h.row + ":" + h.col + ":" + h.ruleId + ":" + (h.span ? h.span[0] : "");
+        if (h.crossesTag) rows.push(["手動確認", h.row, p.header[h.col] || "", "HTMLタグ跨ぎ: " + h.ruleId]);
+        if (h.grade === "A" && !state.selected[key]) rows.push(["未修正A", h.row, p.header[h.col] || "", h.ruleId + " / " + h.text]);
+      });
+    });
+    (warnings || []).forEach(function (w) { rows.push([w.kind, w.row, w.col, w.msg]); });
+    return toCsv(rows);
+  }
+
+  // ---------------------------------------------------------------- 1b
+  var CAPS = [
+    { match: /^商品名/, limit: 255 },
+    { match: /商品説明文/, limit: 10240 }
+  ];
+  function applySelected() {
+    var p = state.parsed;
+    var byCell = {};
+    Object.keys(state.selected).forEach(function (key) {
+      if (!state.selected[key]) return;
+      var parts = key.split(":");
+      var row = +parts[0], col = +parts[1], rid = parts[2];
+      var h = state.findings.filter(function (x) {
+        return x.row === row && x.col === col && x.ruleId === rid;
+      })[0];
+      if (!h || h.crossesTag || !h.span || h.span[0] == null) return;
+      var fix = (h.fix || "").split(" / ")[0];
+      if (!fix) return;
+      var k = row + ":" + col;
+      (byCell[k] = byCell[k] || []).push({ s: h.span[0], e: h.span[1], fix: fix });
+    });
+    var changes = [], warnings = [];
+    Object.keys(byCell).forEach(function (k) {
+      var parts = k.split(":"), row = +parts[0], col = +parts[1];
+      var cell = p.rows[row].cells[col];
+      var text = cell.value;
+      var list = byCell[k].sort(function (a, b) { return b.s - a.s; });
+      var out = text, lastS = Infinity;
+      list.forEach(function (it) {
+        if (it.e > lastS) return;              // 겹치는 지적은 첫 것만
+        out = out.slice(0, it.s) + it.fix + out.slice(it.e);
+        lastS = it.s;
+      });
+      if (out === text) return;
+      changes.push({ row: row, col: col, value: out });
+      var name = p.header[col] || "";
+      var enc = p.encoding || "utf-8";
+      var bytes = enc === "shift_jis" ? B.encodeSjis(out) : new TextEncoder().encode(out);
+      var byteLen = bytes ? (bytes.length !== undefined ? bytes.length : bytes) : null;
+      CAPS.forEach(function (c) {
+        if (c.match.test(name.replace(/\s/g, "")) && byteLen != null && byteLen > c.limit) {
+          warnings.push({ kind: "バイト上限", row: row, col: name,
+            msg: name + " が " + byteLen + " バイト（上限 " + c.limit + "）" });
+        }
+      });
+    });
+    return { changes: changes, warnings: warnings };
+  }
+
+  function doBuildFixed() {
+    if (!state.parsed) return;
+    var res = applySelected();
+    if (!res.changes.length) {
+      $("fixedNote").hidden = false;
+      $("fixedNote").className = "note warnbox";
+      $("fixedNote").textContent = "適用する指摘を選んでください（行の左のチェック）。何も選ばない限りファイルは変更されません。";
+      return;
+    }
+    var out = B.buildCorrectedBytes(state.parsed, res.changes,
+      { encoding: state.parsed.encoding, sourceBytes: state.bytes });
+    $("fixedNote").hidden = false;
+    if (!out.ok) {
+      $("fixedNote").className = "note badbox";
+      $("fixedNote").textContent = "この文字は元の文字コードで保存できません（" + out.reason + "）。" +
+        (out.at ? " 行" + out.at.row + " 列" + out.at.col : "") + " — ダウンロードを中止しました。";
+      return;
+    }
+    state.lastQueueCsv = queueCsv(res.warnings);
+    download(baseName() + "_fixed_" + stamp() + ".csv", out.bytes, "text/csv");
+    $("fixedNote").className = "note okbox";
+    $("fixedNote").textContent = "修正版を出力しました（" + Object.keys(state.selected).filter(function (k) { return state.selected[k]; }).length + " 件の指摘 → " + res.changes.length + " セル変更（同一セルは1件にまとめ）" +
+      (res.warnings.length ? "・バイト上限の注意 " + res.warnings.length + " 件" : "") +
+      "）。変更したのはチェックしたセルだけです。";
+  }
+
+  // ---------------------------------------------------------------- 이벤트
+  function bind() {
+    if (window.DEMO_MODE === "public") {
+      document.body.classList.add("no1b");
+      $("buildFixed").style.display = "none";
+      $("dlQueue").style.display = "none";
+      $("fixedNote").hidden = false;
+      $("fixedNote").className = "note warnbox";
+      $("fixedNote").textContent = "修正版CSV（セル置換）は現在検証中のため、この画面では出力しません。検査結果と検査記録のみ出力できます。";
+    }
+    var drop = $("drop");
+    $("file").addEventListener("change", function (e) { onFile(e.target.files[0]); });
+    ["dragenter", "dragover"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); });
+    });
+    drop.addEventListener("drop", function (e) {
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) onFile(e.dataTransfer.files[0]);
+    });
+    drop.addEventListener("click", function () { $("file").click(); });
+    $("encSel").addEventListener("change", function () { parseAndRender(true); });
+    $("delimSel").addEventListener("change", function () { parseAndRender(true); });
+    $("run").addEventListener("click", runScan);
+    $("cancel").addEventListener("click", function () { state.cancelled = true; });
+    $("gradeFilter").addEventListener("change", renderTable);
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute("data-detail")) showDetail(t.getAttribute("data-detail"));
+      if (t && t.getAttribute && t.getAttribute("data-key") !== null) {
+        state.selected[t.getAttribute("data-key")] = t.checked;
+      }
+    });
+    $("fbody").addEventListener("change", function (e) {
+      var t = e.target;
+      if (t && t.getAttribute && t.getAttribute("data-key") !== null) state.selected[t.getAttribute("data-key")] = t.checked;
+    });
+    $("dlResult").addEventListener("click", function () {
+      if (state.lastResultCsv) download("kensa-result_" + baseName() + "_" + stamp() + ".csv", state.lastResultCsv);
+    });
+    $("dlRecord").addEventListener("click", function () {
+      if (state.lastRecordCsv) download("kensa-kiroku_" + baseName() + "_" + stamp() + ".csv", state.lastRecordCsv);
+    });
+    $("dlQueue").addEventListener("click", function () {
+      if (state.lastQueueCsv) download("kensa-queue_" + baseName() + "_" + stamp() + ".csv", state.lastQueueCsv);
+    });
+    $("buildFixed").addEventListener("click", doBuildFixed);
+  }
+
+  // ---------------------------------------------------------------- 테스트 훅
+  window.__demo = {
+    state: state,
+    loadBytes: function (b64, name) {
+      var bin = atob(b64), arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      state.fileName = name || "test.csv";
+      state.bytes = arr;
+      state.fmt = B.detectFormat(arr);
+      parseAndRender(false);
+    },
+    scan: function () { return new Promise(function (resolve) {
+      var t = setInterval(function () {
+        if (!state.running && state.stats) { clearInterval(t); resolve(state.stats); }
+      }, 30);
+      runScan();
+    }); },
+    resultCsv: function () { return state.lastResultCsv; },
+    recordCsv: function () { return state.lastRecordCsv; },
+    elided: function () { return state.elapsed; }
+  };
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
+</script>
+</body>
+</html>
