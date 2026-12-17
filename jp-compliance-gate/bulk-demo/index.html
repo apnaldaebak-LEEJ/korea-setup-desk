@@ -74,7 +74,7 @@ body.no1b th.c,body.no1b td.c{display:none}
 <header>
   <h1>表現リスク・ゲート <span style="font-weight:400">商品ファイル一括検査</span>
       <span class="badge">試作 v1.2-demo</span><span class="badge">LOCAL／このツールは入力内容を外部へ送信しません</span></h1>
-  <div class="sub">商品CSV/TSVを丸ごと検査し、指摘行・セル単位の修正案・検査記録を出力します。判定は自動チェックで、人による確認を経たものではありません。検出されなかった＝問題なし、ではありません。</div>
+  <div class="sub">商品CSV/TSVを丸ごと検査し、指摘行・セル単位の修正案・検査記録を出力します。検査するのはセルのテキストのみで、商品画像・バナー内の文字は対象外です。判定は自動チェックで、人による確認を経たものではありません。検出されなかった＝問題なし、ではありません。</div>
 </header>
 <main>
   <section>
@@ -120,6 +120,7 @@ body.no1b th.c,body.no1b td.c{display:none}
   <section id="results" hidden>
     <h2><span class="n">3</span>結果</h2>
     <div class="kpis" id="sum"></div>
+    <div class="status" id="gradeLegend" style="margin:0 0 8px">A＝公開前に修正／B＝根拠・条件の追記／C＝確認。修正案は候補で、適法性を保証するものではありません。</div>
     <div class="status" id="topRules" style="margin:0 0 8px"></div>
     <div id="formulaWarn" class="note warnbox" hidden></div>
     <div class="row" style="margin-top:0">
@@ -1858,25 +1859,40 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
   // ---------------------------------------------------------------- 열 추정
 
   var COLUMN_HINTS = [
-    { name: "商品名", keys: ["商品名"] },
+    { name: "商品名", keys: ["商品名"], exclude: ["商品名カナ", "商品名（カナ）", "商品名カナ（全角）"] },
     { name: "キャッチコピー", keys: ["キャッチコピー", "商品キャッチコピー"] },
-    { name: "PC用商品説明文", keys: ["PC用商品説明文", "商品説明文", "PC用商品説明"] },
+    { name: "PC用商品説明文", keys: ["PC用商品説明文", "商品説明文", "商品説明", "PC用商品説明"] },
     { name: "スマートフォン用商品説明文", keys: ["スマートフォン用商品説明文", "スマホ用商品説明文", "スマートフォン用商品説明"] },
     { name: "商品番号", keys: ["商品番号"] },
     { name: "商品管理番号", keys: ["商品管理番号（商品URL）", "商品管理番号(商品URL)", "商品管理番号"] }
   ];
 
+  // 完全一致を先に、次に前方一致。カナ名など紛らわしい列は除外する。
   function guessColumns(header) {
     var out = [];
+    var used = {};
     COLUMN_HINTS.forEach(function (h) {
-      for (var i = 0; i < header.length; i++) {
-        var v = (header[i] || "").replace(/\s/g, "");
-        for (var k = 0; k < h.keys.length; k++) {
-          if (v === h.keys[k] || v.indexOf(h.keys[k]) === 0) {
-            out.push({ index: i, name: h.name, header: header[i], score: v === h.keys[k] ? 2 : 1 });
-            return;
+      var found = null;
+      [2, 1].forEach(function (want) {
+        if (found) return;
+        for (var i = 0; i < header.length; i++) {
+          if (used[i]) continue;
+          var v = (header[i] || "").replace(/\s/g, "");
+          var bad = (h.exclude || []).some(function (x) { return v === x || v.indexOf(x) === 0; });
+          if (bad) continue;
+          for (var k = 0; k < h.keys.length; k++) {
+            var hit = (want === 2) ? (v === h.keys[k]) : (v.indexOf(h.keys[k]) === 0);
+            if (hit) {
+              found = { index: i, name: h.name, header: header[i], score: want };
+              break;
+            }
           }
+          if (found) break;
         }
+      });
+      if (found) {
+        used[found.index] = 1;
+        out.push(found);
       }
     });
     return out;
@@ -1911,7 +1927,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
       : guessColumns(parsed.header).map(function (c) { return c.index; });
     var productType = opts.productType || "化粧品";
     var startRow = opts.skipHeader === false ? 0 : 1;
-    var findings = [], rowHits = [], stats = { rows: 0, scanned: 0, risky: 0, A: 0, B: 0, C: 0 };
+    var findings = [], rowHits = [], stats = { rows: 0, scanned: 0, risky: 0, A: 0, B: 0, C: 0,
+      cells: 0, cellA: 0, cellB: 0, cellC: 0 };
     var idCol = guessColumns(parsed.header).filter(function (c) { return c.name === "商品管理番号"; })[0];
 
     for (var r = startRow; r < parsed.rows.length; r++) {
@@ -1952,6 +1969,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
       if (hits.length) {
         stats.risky += 1;
         hits.forEach(function (h) { if (stats[h.grade] !== undefined) stats[h.grade] += 1; });
+        // 同じセルに規則が2つ以上当たっても、セル件数は1として数える（等級はセル内で一番重いもの）
+        var rank = { A: 0, B: 1, C: 2 };
+        var cellBest = {};
+        hits.forEach(function (h) {
+          var key = h.row + ":" + h.col;
+          if (!cellBest[key] || rank[h.grade] < rank[cellBest[key]]) cellBest[key] = h.grade;
+        });
+        Object.keys(cellBest).forEach(function (key) {
+          stats.cells += 1;
+          var g = cellBest[key];
+          if (g === "A") stats.cellA += 1;
+          else if (g === "B") stats.cellB += 1;
+          else if (g === "C") stats.cellC += 1;
+        });
         rowHits.push({
           row: r, id: (idCol && row.cells[idCol.index]) ? row.cells[idCol.index].value : "",
           hits: hits, grades: hits.map(function (h) { return h.grade; })
@@ -2251,7 +2282,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
     $("run").disabled = true; $("cancel").disabled = false;
     $("results").hidden = true;
     var p = state.parsed, total = p.rows.length, CHUNK = 50;
-    var acc = { rows: 0, scanned: 0, risky: 0, A: 0, B: 0, C: 0 };
+    var acc = { rows: 0, scanned: 0, risky: 0, A: 0, B: 0, C: 0, cells: 0, cellA: 0, cellB: 0, cellC: 0 };
     var rowHits = [], findings = [];
     var t0 = (window.performance || Date).now();
     var pos = 1;
@@ -2271,6 +2302,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
       });
       acc.rows += r.stats.rows; acc.scanned += r.stats.scanned; acc.risky += r.stats.risky;
       acc.A += r.stats.A; acc.B += r.stats.B; acc.C += r.stats.C;
+      acc.cells += r.stats.cells || 0; acc.cellA += r.stats.cellA || 0;
+      acc.cellB += r.stats.cellB || 0; acc.cellC += r.stats.cellC || 0;
       pos = end;
       var pct = Math.round((pos / Math.max(1, total)) * 100);
       $("prog").style.width = pct + "%";
@@ -2298,13 +2331,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
   }
   function renderResults(cancelled, ms) {
     var s = state.stats;
+    s.findings_n = (state.findings || []).length;
     $("results").hidden = false;
     $("sum").innerHTML =
       "<div class='kpi'><b>" + s.scanned + "</b><span>検査行</span></div>" +
       "<div class='kpi'><b>" + s.risky + "</b><span>指摘のある行</span></div>" +
-      "<div class='kpi a'><b>" + s.A + "</b><span>A 修正</span></div>" +
-      "<div class='kpi b'><b>" + s.B + "</b><span>B 根拠追記</span></div>" +
-      "<div class='kpi c'><b>" + s.C + "</b><span>C 確認</span></div>" +
+      "<div class='kpi'><b>" + (s.cells || 0) + "</b><span>指摘セル</span></div>" +
+      "<div class='kpi a'><b>" + (s.cellA || 0) + "</b><span>A 修正</span></div>" +
+      "<div class='kpi b'><b>" + (s.cellB || 0) + "</b><span>B 根拠追記</span></div>" +
+      "<div class='kpi c'><b>" + (s.cellC || 0) + "</b><span>C 確認</span></div>" +
+      "<div class='kpi'><b>" + s.findings_n + "</b><span>指摘（規則単位）</span></div>" +
       "<div class='kpi'><b>" + ms + "ms</b><span>所要時間" + (cancelled ? "（中断）" : "") + "</span></div>";
     $("topRules").textContent = "上位規則: " + (ruleTop() || "なし");
     var fw = 0, colsF = selectedCols(), pF = state.parsed;

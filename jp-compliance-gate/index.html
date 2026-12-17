@@ -568,7 +568,7 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
             <span class="h"><span class="ja">商品名・キャッチコピー・説明文をまとめて貼り付け</span>
               <span class="zh">可将商品名、卖点、描述一并粘贴</span></span>
           </div>
-          <label class="sr" for="input">商品ページの文章</label>
+          <label class="sr" for="input" id="input-label">商品ページの文章</label>
           <textarea id="input" spellcheck="false" placeholder="例）【美白保湿エッセンス】肌の奥まで浸透、シミが消える美容液。世界初の独自処方で…"></textarea>
           <div class="field-foot">
             <span><b id="charcount">0</b> <span class="ja">文字</span><span class="zh">字</span></span>
@@ -1198,6 +1198,16 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
 
   function t() { return T[lang]; }
 
+  /* 中国語画面で日本語のまま残っていた法令名の対応表 */
+  var ZH_LAW = {
+    "薬機法": "药机法",
+    "景表法": "景表法",
+    "健康増進法": "健康增进法",
+    "特商法": "特商法",
+    "プラットフォーム規約": "平台规则",
+    "中文原文（翻訳リスク）": "中文原文（翻译风险）"
+  };
+
   /* ---------- language ---------- */
   function setLang(v) {
     lang = v === "zh" ? "zh" : "ja";
@@ -1213,6 +1223,12 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     try { if (window.JPGATE && window.JPGATE.setLang) window.JPGATE.setLang(lang); } catch (e) {}
     if ($("result").classList.contains("on")) render();
     $("charcount").textContent = $("input").value.length;
+    // 入力欄のプレースホルダー・読み上げラベルも画面言語に合わせる
+    $("input").setAttribute("placeholder", lang === "zh"
+      ? "例）【美白保湿精华】淡化色斑、祛痘控油，规格 30ml"
+      : "例）【美白保湿エッセンス】肌の奥まで浸透、シミが消える美容液。世界初の独自処方で…");
+    var inLab = $("input-label");
+    if (inLab) inLab.textContent = lang === "zh" ? "商品文案" : "商品ページの文章";
   }
   $("lang-ja").addEventListener("click", function () { setLang("ja"); });
   $("lang-zh").addEventListener("click", function () { setLang("zh"); });
@@ -1309,7 +1325,7 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     h.textContent = lang === "zh" ? f.title_zh : f.title_ja;
     var law = document.createElement("span");
     law.className = "f-law";
-    law.textContent = f.law;
+    law.textContent = lang === "zh" ? (ZH_LAW[f.law] || f.law) : f.law;
     head.appendChild(g); head.appendChild(h); head.appendChild(law);
     art.appendChild(head);
 
@@ -1324,7 +1340,7 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     if (f.rule_id === "TOKUSHO-MISSING") {
       var q0 = document.createElement("dd");
       q0.className = "quote";
-      q0.textContent = f.matched;
+      q0.textContent = lang === "zh" ? (f.matched_zh || f.matched) : f.matched;
       row(T2.quote, q0);
       var d0 = document.createElement("dd");
       d0.textContent = lang === "zh" ? f.why_zh : f.why_ja;
@@ -1374,7 +1390,8 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     if (f.note) {
       var note = document.createElement("div");
       note.className = "fnote";
-      note.textContent = (lang === "zh" ? "备注：" : "注記：") + f.note;
+      note.textContent = (lang === "zh" ? "备注：" : "注記：") +
+        (lang === "zh" ? (f.note_zh || f.note) : f.note);
       art.appendChild(note);
     }
     return art;
@@ -1407,7 +1424,7 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     var v = $("verdict");
     var txt = lang === "zh" ? s.verdict_zh : s.verdict_ja;
     v.innerHTML = "<b>" + esc(txt) + "</b><span class='sc'>" +
-      esc(D.search_scope) + " · " + esc(D.baseline_date) + "</span>";
+      esc(lang === "zh" ? (D.search_scope_zh || D.search_scope) : D.search_scope) + " · " + esc(D.baseline_date) + "</span>";
 
     $("res-name").textContent = state.label || "";
 

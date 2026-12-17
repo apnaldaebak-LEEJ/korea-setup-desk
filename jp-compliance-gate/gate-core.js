@@ -102,13 +102,16 @@
           if (seen[key]) return;
           seen[key] = 1;
 
-          var note = "";
+          var note = "", noteZh = "";
           if (isException) {
             note = "承認・認証の範囲内なら表示可能。承認内容または届出表示との照合が必要です";
+            noteZh = "在批准・认证范围内可以标示。需要与批准内容或申报标示核对。";
           } else if (lacking.length) {
             note = "限定・条件の表記が見当たりません";
+            noteZh = "未找到限定条件或适用范围的表述。";
           } else if (softened) {
             note = "メーキャップ効果等の明示があるため等級を下げました";
+            noteZh = "因已明示彩妆效果等，等级已下调。";
           }
 
           findings.push({
@@ -125,7 +128,8 @@
             why_zh: rule.why_zh,
             fix: (rule.fix || []).slice(),
             basis: (rule.basis || []).slice(),
-            note: note
+            note: note,
+            note_zh: noteZh
           });
         });
       });
@@ -145,6 +149,7 @@
         title_ja: "特定商取引法の表示事項が " + missing.length + " 件見つかりません",
         title_zh: "未找到特定商取引法要求的信息 " + missing.length + " 项",
         matched: missing.map(function (m) { return m.item_ja; }).join(", "),
+        matched_zh: missing.map(function (m) { return m.item_zh; }).join("、"),
         excerpt: "（ページ全体を走査）",
         span: [0, 0],
         sent_span: [0, 0],
