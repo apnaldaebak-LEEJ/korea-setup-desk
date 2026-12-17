@@ -1198,6 +1198,9 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
 
   function t() { return T[lang]; }
 
+  /* ZH結果の検査範囲ラベル（2次検収の指摘で日本語の「・」区切りを中国語の読点に） */
+  var SCOPE_ZH = "输入文本（商品名称、卖点、商品描述）";
+
   /* 中国語画面で日本語のまま残っていた法令名の対応表 */
   var ZH_LAW = {
     "薬機法": "药机法",
@@ -1225,7 +1228,7 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     $("charcount").textContent = $("input").value.length;
     // 入力欄のプレースホルダー・読み上げラベルも画面言語に合わせる
     $("input").setAttribute("placeholder", lang === "zh"
-      ? "例）【美白保湿精华】淡化色斑、祛痘控油，规格 30ml"
+      ? "例：【美白保湿精华】淡化色斑、祛痘控油，规格 30ml"
       : "例）【美白保湿エッセンス】肌の奥まで浸透、シミが消える美容液。世界初の独自処方で…");
     var inLab = $("input-label");
     if (inLab) inLab.textContent = lang === "zh" ? "商品文案" : "商品ページの文章";
@@ -1424,7 +1427,7 @@ table.grid td.ex{font-size:12.5px;color:#4b5a67}
     var v = $("verdict");
     var txt = lang === "zh" ? s.verdict_zh : s.verdict_ja;
     v.innerHTML = "<b>" + esc(txt) + "</b><span class='sc'>" +
-      esc(lang === "zh" ? (D.search_scope_zh || D.search_scope) : D.search_scope) + " · " + esc(D.baseline_date) + "</span>";
+      esc(lang === "zh" ? (SCOPE_ZH || D.search_scope_zh || D.search_scope) : D.search_scope) + " · " + esc(D.baseline_date) + "</span>";
 
     $("res-name").textContent = state.label || "";
 

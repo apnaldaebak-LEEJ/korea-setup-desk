@@ -1879,6 +1879,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
           if (used[i]) continue;
           var v = (header[i] || "").replace(/\s/g, "");
           var bad = (h.exclude || []).some(function (x) { return v === x || v.indexOf(x) === 0; });
+          if (!bad && /(カナ|かな|ヨミ|よみ|リガナ|ふりがな|フリガナ)/.test(v)) bad = true;
           if (bad) continue;
           for (var k = 0; k < h.keys.length; k++) {
             var hit = (want === 2) ? (v === h.keys[k]) : (v.indexOf(h.keys[k]) === 0);
@@ -2337,9 +2338,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = root.GATE_
       "<div class='kpi'><b>" + s.scanned + "</b><span>検査行</span></div>" +
       "<div class='kpi'><b>" + s.risky + "</b><span>指摘のある行</span></div>" +
       "<div class='kpi'><b>" + (s.cells || 0) + "</b><span>指摘セル</span></div>" +
-      "<div class='kpi a'><b>" + (s.cellA || 0) + "</b><span>A 修正</span></div>" +
-      "<div class='kpi b'><b>" + (s.cellB || 0) + "</b><span>B 根拠追記</span></div>" +
-      "<div class='kpi c'><b>" + (s.cellC || 0) + "</b><span>C 確認</span></div>" +
+      "<div class='kpi a'><b>" + (s.cellA || 0) + "</b><span>A 修正（セル）</span></div>" +
+      "<div class='kpi b'><b>" + (s.cellB || 0) + "</b><span>B 根拠追記（セル）</span></div>" +
+      "<div class='kpi c'><b>" + (s.cellC || 0) + "</b><span>C 確認（セル）</span></div>" +
       "<div class='kpi'><b>" + s.findings_n + "</b><span>指摘（規則単位）</span></div>" +
       "<div class='kpi'><b>" + ms + "ms</b><span>所要時間" + (cancelled ? "（中断）" : "") + "</span></div>";
     $("topRules").textContent = "上位規則: " + (ruleTop() || "なし");
